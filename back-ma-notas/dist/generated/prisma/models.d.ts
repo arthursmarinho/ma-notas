@@ -1,2 +1,2 @@
-export type * from './models/NewReviewInput.js';
+export type * from './models/Review.js';
 export type * from './commonInputTypes.js';

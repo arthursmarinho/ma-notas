@@ -9,6 +9,8 @@ import { ConfigModule } from '@nestjs/config';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { PrismaModule } from './prisma/prisma.module.js';
+import { ReviewService } from './review/review.service.js';
+import { ReviewController } from './review/review.controller.js';
 let AppModule = class AppModule {
 };
 AppModule = __decorate([
@@ -20,8 +22,8 @@ AppModule = __decorate([
             }),
             PrismaModule,
         ],
-        controllers: [AppController],
-        providers: [AppService],
+        controllers: [AppController, ReviewController],
+        providers: [AppService, ReviewService],
     })
 ], AppModule);
 export { AppModule };
