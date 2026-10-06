@@ -24,7 +24,7 @@ export const DbNull = runtime.DbNull;
 export const JsonNull = runtime.JsonNull;
 export const AnyNull = runtime.AnyNull;
 export const ModelName = {
-    NewReviewInput: 'NewReviewInput'
+    Review: 'Review'
 };
 export const TransactionIsolationLevel = runtime.makeStrictEnum({
     ReadUncommitted: 'ReadUncommitted',
@@ -32,11 +32,12 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
     RepeatableRead: 'RepeatableRead',
     Serializable: 'Serializable'
 });
-export const NewReviewInputScalarFieldEnum = {
+export const ReviewScalarFieldEnum = {
     id: 'id',
     title: 'title',
     score: 'score',
-    review: 'review'
+    review: 'review',
+    date: 'date'
 };
 export const SortOrder = {
     asc: 'asc',

@@ -8,9 +8,10 @@ datasource db {
   provider = "postgresql"
 }
 
-model NewReviewInput {
+model Review {
   id       Int    @id @default(autoincrement())
   title String
-  score Int
+  score String
   review String
-}
+  date DateTime @default(now())
+  }
