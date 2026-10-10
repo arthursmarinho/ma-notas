@@ -9,7 +9,8 @@ export const DbNull = runtime.DbNull;
 export const JsonNull = runtime.JsonNull;
 export const AnyNull = runtime.AnyNull;
 export const ModelName = {
-    Review: 'Review'
+    Review: 'Review',
+    User: 'User'
 };
 export const TransactionIsolationLevel = runtime.makeStrictEnum({
     ReadUncommitted: 'ReadUncommitted',
@@ -23,6 +24,11 @@ export const ReviewScalarFieldEnum = {
     score: 'score',
     review: 'review',
     date: 'date'
+};
+export const UserScalarFieldEnum = {
+    id: 'id',
+    username: 'username',
+    password: 'password'
 };
 export const SortOrder = {
     asc: 'asc',
