@@ -8,10 +8,19 @@ datasource db {
   provider = "postgresql"
 }
 
-model Review {
+model User {
   id       Int    @id @default(autoincrement())
-  title String
-  score String
+  username String @unique
+  password String
+  reviews Review[]
+}
+
+model Review {
+  id     Int      @id @default(autoincrement())
+  title  String
+  score  String
   review String
-  date DateTime @default(now())
-  }
+  date   DateTime @default(now())
+  userId Int
+  user User @relation(fields: [userId], references: [id])
+}

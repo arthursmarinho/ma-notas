@@ -24,6 +24,7 @@ export const DbNull = runtime.DbNull;
 export const JsonNull = runtime.JsonNull;
 export const AnyNull = runtime.AnyNull;
 export const ModelName = {
+    User: 'User',
     Review: 'Review'
 };
 export const TransactionIsolationLevel = runtime.makeStrictEnum({
@@ -32,6 +33,11 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
     RepeatableRead: 'RepeatableRead',
     Serializable: 'Serializable'
 });
+export const UserScalarFieldEnum = {
+    id: 'id',
+    username: 'username',
+    password: 'password'
+};
 export const ReviewScalarFieldEnum = {
     id: 'id',
     title: 'title',
