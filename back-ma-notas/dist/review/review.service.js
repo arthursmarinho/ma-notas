@@ -16,7 +16,12 @@ let ReviewService = class ReviewService {
     }
     async PostReview(data) {
         return await this.prisma.review.create({
-            data,
+            data: {
+                title: data.title,
+                score: data.score,
+                review: data.review,
+                userId: data.userId,
+            },
         });
     }
     async getAllReviews() {

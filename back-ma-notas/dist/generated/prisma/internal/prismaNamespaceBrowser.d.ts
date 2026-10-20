@@ -34,6 +34,7 @@ export declare const ReviewScalarFieldEnum: {
     readonly score: "score";
     readonly review: "review";
     readonly date: "date";
+    readonly userId: "userId";
 };
 export type ReviewScalarFieldEnum = (typeof ReviewScalarFieldEnum)[keyof typeof ReviewScalarFieldEnum];
 export declare const SortOrder: {

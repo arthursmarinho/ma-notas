@@ -1,4 +1,4 @@
-import { isInt, IsString } from 'class-validator';
+import { IsInt, IsString } from 'class-validator';
 
 export class CreateReviewDto {
   @IsString()
@@ -9,4 +9,7 @@ export class CreateReviewDto {
 
   @IsString()
   review: string;
+
+  @IsInt()
+  userId: number;
 }

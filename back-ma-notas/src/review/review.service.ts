@@ -8,7 +8,12 @@ export class ReviewService {
 
   async PostReview(data: CreateReviewDto) {
     return await this.prisma.review.create({
-      data,
+      data: {
+        title: data.title,
+        score: data.score,
+        review: data.review,
+        userId: data.userId,
+      },
     });
   }
 

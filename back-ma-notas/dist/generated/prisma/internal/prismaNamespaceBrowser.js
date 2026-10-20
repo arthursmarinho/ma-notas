@@ -28,7 +28,8 @@ export const ReviewScalarFieldEnum = {
     title: 'title',
     score: 'score',
     review: 'review',
-    date: 'date'
+    date: 'date',
+    userId: 'userId'
 };
 export const SortOrder = {
     asc: 'asc',
