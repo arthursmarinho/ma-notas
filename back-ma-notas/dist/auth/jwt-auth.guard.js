@@ -8,16 +8,25 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { Injectable, UnauthorizedException, } from '@nestjs/common';
+import { Reflector } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
+import { IS_PUBLIC_KEY } from './decorators/public.decorator.js';
 let JwtAuthGuard = class JwtAuthGuard {
     jwtService;
-    constructor(jwtService) {
+    reflector;
+    constructor(jwtService, reflector) {
         this.jwtService = jwtService;
+        this.reflector = reflector;
     }
     async canActivate(context) {
-        const request = context
-            .switchToHttp()
-            .getRequest();
+        const isPublic = this.reflector.getAllAndOverride(IS_PUBLIC_KEY, [
+            context.getHandler(),
+            context.getClass(),
+        ]);
+        if (isPublic) {
+            return true;
+        }
+        const request = context.switchToHttp().getRequest();
         const token = this.extractToken(request);
         if (!token) {
             throw new UnauthorizedException('Missing token');
@@ -37,7 +46,8 @@ let JwtAuthGuard = class JwtAuthGuard {
 };
 JwtAuthGuard = __decorate([
     Injectable(),
-    __metadata("design:paramtypes", [JwtService])
+    __metadata("design:paramtypes", [JwtService,
+        Reflector])
 ], JwtAuthGuard);
 export { JwtAuthGuard };
 //# sourceMappingURL=jwt-auth.guard.js.map

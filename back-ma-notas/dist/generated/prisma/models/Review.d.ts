@@ -10,9 +10,11 @@ export type AggregateReview = {
 };
 export type ReviewAvgAggregateOutputType = {
     id: number | null;
+    userId: number | null;
 };
 export type ReviewSumAggregateOutputType = {
     id: number | null;
+    userId: number | null;
 };
 export type ReviewMinAggregateOutputType = {
     id: number | null;
@@ -20,6 +22,7 @@ export type ReviewMinAggregateOutputType = {
     score: string | null;
     review: string | null;
     date: Date | null;
+    userId: number | null;
 };
 export type ReviewMaxAggregateOutputType = {
     id: number | null;
@@ -27,6 +30,7 @@ export type ReviewMaxAggregateOutputType = {
     score: string | null;
     review: string | null;
     date: Date | null;
+    userId: number | null;
 };
 export type ReviewCountAggregateOutputType = {
     id: number;
@@ -34,13 +38,16 @@ export type ReviewCountAggregateOutputType = {
     score: number;
     review: number;
     date: number;
+    userId: number;
     _all: number;
 };
 export type ReviewAvgAggregateInputType = {
     id?: true;
+    userId?: true;
 };
 export type ReviewSumAggregateInputType = {
     id?: true;
+    userId?: true;
 };
 export type ReviewMinAggregateInputType = {
     id?: true;
@@ -48,6 +55,7 @@ export type ReviewMinAggregateInputType = {
     score?: true;
     review?: true;
     date?: true;
+    userId?: true;
 };
 export type ReviewMaxAggregateInputType = {
     id?: true;
@@ -55,6 +63,7 @@ export type ReviewMaxAggregateInputType = {
     score?: true;
     review?: true;
     date?: true;
+    userId?: true;
 };
 export type ReviewCountAggregateInputType = {
     id?: true;
@@ -62,6 +71,7 @@ export type ReviewCountAggregateInputType = {
     score?: true;
     review?: true;
     date?: true;
+    userId?: true;
     _all?: true;
 };
 export type ReviewAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -98,6 +108,7 @@ export type ReviewGroupByOutputType = {
     score: string;
     review: string;
     date: Date;
+    userId: number;
     _count: ReviewCountAggregateOutputType | null;
     _avg: ReviewAvgAggregateOutputType | null;
     _sum: ReviewSumAggregateOutputType | null;
@@ -116,6 +127,8 @@ export type ReviewWhereInput = {
     score?: Prisma.StringFilter<"Review"> | string;
     review?: Prisma.StringFilter<"Review"> | string;
     date?: Prisma.DateTimeFilter<"Review"> | Date | string;
+    userId?: Prisma.IntFilter<"Review"> | number;
+    user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>;
 };
 export type ReviewOrderByWithRelationInput = {
     id?: Prisma.SortOrder;
@@ -123,6 +136,8 @@ export type ReviewOrderByWithRelationInput = {
     score?: Prisma.SortOrder;
     review?: Prisma.SortOrder;
     date?: Prisma.SortOrder;
+    userId?: Prisma.SortOrder;
+    user?: Prisma.UserOrderByWithRelationInput;
 };
 export type ReviewWhereUniqueInput = Prisma.AtLeast<{
     id?: number;
@@ -133,6 +148,8 @@ export type ReviewWhereUniqueInput = Prisma.AtLeast<{
     score?: Prisma.StringFilter<"Review"> | string;
     review?: Prisma.StringFilter<"Review"> | string;
     date?: Prisma.DateTimeFilter<"Review"> | Date | string;
+    userId?: Prisma.IntFilter<"Review"> | number;
+    user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>;
 }, "id">;
 export type ReviewOrderByWithAggregationInput = {
     id?: Prisma.SortOrder;
@@ -140,6 +157,7 @@ export type ReviewOrderByWithAggregationInput = {
     score?: Prisma.SortOrder;
     review?: Prisma.SortOrder;
     date?: Prisma.SortOrder;
+    userId?: Prisma.SortOrder;
     _count?: Prisma.ReviewCountOrderByAggregateInput;
     _avg?: Prisma.ReviewAvgOrderByAggregateInput;
     _max?: Prisma.ReviewMaxOrderByAggregateInput;
@@ -155,12 +173,14 @@ export type ReviewScalarWhereWithAggregatesInput = {
     score?: Prisma.StringWithAggregatesFilter<"Review"> | string;
     review?: Prisma.StringWithAggregatesFilter<"Review"> | string;
     date?: Prisma.DateTimeWithAggregatesFilter<"Review"> | Date | string;
+    userId?: Prisma.IntWithAggregatesFilter<"Review"> | number;
 };
 export type ReviewCreateInput = {
     title: string;
     score: string;
     review: string;
     date?: Date | string;
+    user: Prisma.UserCreateNestedOneWithoutReviewsInput;
 };
 export type ReviewUncheckedCreateInput = {
     id?: number;
@@ -168,12 +188,14 @@ export type ReviewUncheckedCreateInput = {
     score: string;
     review: string;
     date?: Date | string;
+    userId: number;
 };
 export type ReviewUpdateInput = {
     title?: Prisma.StringFieldUpdateOperationsInput | string;
     score?: Prisma.StringFieldUpdateOperationsInput | string;
     review?: Prisma.StringFieldUpdateOperationsInput | string;
     date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    user?: Prisma.UserUpdateOneRequiredWithoutReviewsNestedInput;
 };
 export type ReviewUncheckedUpdateInput = {
     id?: Prisma.IntFieldUpdateOperationsInput | number;
@@ -181,6 +203,7 @@ export type ReviewUncheckedUpdateInput = {
     score?: Prisma.StringFieldUpdateOperationsInput | string;
     review?: Prisma.StringFieldUpdateOperationsInput | string;
     date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    userId?: Prisma.IntFieldUpdateOperationsInput | number;
 };
 export type ReviewCreateManyInput = {
     id?: number;
@@ -188,6 +211,7 @@ export type ReviewCreateManyInput = {
     score: string;
     review: string;
     date?: Date | string;
+    userId: number;
 };
 export type ReviewUpdateManyMutationInput = {
     title?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -201,6 +225,15 @@ export type ReviewUncheckedUpdateManyInput = {
     score?: Prisma.StringFieldUpdateOperationsInput | string;
     review?: Prisma.StringFieldUpdateOperationsInput | string;
     date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    userId?: Prisma.IntFieldUpdateOperationsInput | number;
+};
+export type ReviewListRelationFilter = {
+    every?: Prisma.ReviewWhereInput;
+    some?: Prisma.ReviewWhereInput;
+    none?: Prisma.ReviewWhereInput;
+};
+export type ReviewOrderByRelationAggregateInput = {
+    _count?: Prisma.SortOrder;
 };
 export type ReviewCountOrderByAggregateInput = {
     id?: Prisma.SortOrder;
@@ -208,9 +241,11 @@ export type ReviewCountOrderByAggregateInput = {
     score?: Prisma.SortOrder;
     review?: Prisma.SortOrder;
     date?: Prisma.SortOrder;
+    userId?: Prisma.SortOrder;
 };
 export type ReviewAvgOrderByAggregateInput = {
     id?: Prisma.SortOrder;
+    userId?: Prisma.SortOrder;
 };
 export type ReviewMaxOrderByAggregateInput = {
     id?: Prisma.SortOrder;
@@ -218,6 +253,7 @@ export type ReviewMaxOrderByAggregateInput = {
     score?: Prisma.SortOrder;
     review?: Prisma.SortOrder;
     date?: Prisma.SortOrder;
+    userId?: Prisma.SortOrder;
 };
 export type ReviewMinOrderByAggregateInput = {
     id?: Prisma.SortOrder;
@@ -225,12 +261,124 @@ export type ReviewMinOrderByAggregateInput = {
     score?: Prisma.SortOrder;
     review?: Prisma.SortOrder;
     date?: Prisma.SortOrder;
+    userId?: Prisma.SortOrder;
 };
 export type ReviewSumOrderByAggregateInput = {
     id?: Prisma.SortOrder;
+    userId?: Prisma.SortOrder;
+};
+export type ReviewCreateNestedManyWithoutUserInput = {
+    create?: Prisma.XOR<Prisma.ReviewCreateWithoutUserInput, Prisma.ReviewUncheckedCreateWithoutUserInput> | Prisma.ReviewCreateWithoutUserInput[] | Prisma.ReviewUncheckedCreateWithoutUserInput[];
+    connectOrCreate?: Prisma.ReviewCreateOrConnectWithoutUserInput | Prisma.ReviewCreateOrConnectWithoutUserInput[];
+    createMany?: Prisma.ReviewCreateManyUserInputEnvelope;
+    connect?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[];
+};
+export type ReviewUncheckedCreateNestedManyWithoutUserInput = {
+    create?: Prisma.XOR<Prisma.ReviewCreateWithoutUserInput, Prisma.ReviewUncheckedCreateWithoutUserInput> | Prisma.ReviewCreateWithoutUserInput[] | Prisma.ReviewUncheckedCreateWithoutUserInput[];
+    connectOrCreate?: Prisma.ReviewCreateOrConnectWithoutUserInput | Prisma.ReviewCreateOrConnectWithoutUserInput[];
+    createMany?: Prisma.ReviewCreateManyUserInputEnvelope;
+    connect?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[];
+};
+export type ReviewUpdateManyWithoutUserNestedInput = {
+    create?: Prisma.XOR<Prisma.ReviewCreateWithoutUserInput, Prisma.ReviewUncheckedCreateWithoutUserInput> | Prisma.ReviewCreateWithoutUserInput[] | Prisma.ReviewUncheckedCreateWithoutUserInput[];
+    connectOrCreate?: Prisma.ReviewCreateOrConnectWithoutUserInput | Prisma.ReviewCreateOrConnectWithoutUserInput[];
+    upsert?: Prisma.ReviewUpsertWithWhereUniqueWithoutUserInput | Prisma.ReviewUpsertWithWhereUniqueWithoutUserInput[];
+    createMany?: Prisma.ReviewCreateManyUserInputEnvelope;
+    set?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[];
+    disconnect?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[];
+    delete?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[];
+    connect?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[];
+    update?: Prisma.ReviewUpdateWithWhereUniqueWithoutUserInput | Prisma.ReviewUpdateWithWhereUniqueWithoutUserInput[];
+    updateMany?: Prisma.ReviewUpdateManyWithWhereWithoutUserInput | Prisma.ReviewUpdateManyWithWhereWithoutUserInput[];
+    deleteMany?: Prisma.ReviewScalarWhereInput | Prisma.ReviewScalarWhereInput[];
+};
+export type ReviewUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: Prisma.XOR<Prisma.ReviewCreateWithoutUserInput, Prisma.ReviewUncheckedCreateWithoutUserInput> | Prisma.ReviewCreateWithoutUserInput[] | Prisma.ReviewUncheckedCreateWithoutUserInput[];
+    connectOrCreate?: Prisma.ReviewCreateOrConnectWithoutUserInput | Prisma.ReviewCreateOrConnectWithoutUserInput[];
+    upsert?: Prisma.ReviewUpsertWithWhereUniqueWithoutUserInput | Prisma.ReviewUpsertWithWhereUniqueWithoutUserInput[];
+    createMany?: Prisma.ReviewCreateManyUserInputEnvelope;
+    set?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[];
+    disconnect?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[];
+    delete?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[];
+    connect?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[];
+    update?: Prisma.ReviewUpdateWithWhereUniqueWithoutUserInput | Prisma.ReviewUpdateWithWhereUniqueWithoutUserInput[];
+    updateMany?: Prisma.ReviewUpdateManyWithWhereWithoutUserInput | Prisma.ReviewUpdateManyWithWhereWithoutUserInput[];
+    deleteMany?: Prisma.ReviewScalarWhereInput | Prisma.ReviewScalarWhereInput[];
 };
 export type DateTimeFieldUpdateOperationsInput = {
     set?: Date | string;
+};
+export type ReviewCreateWithoutUserInput = {
+    title: string;
+    score: string;
+    review: string;
+    date?: Date | string;
+};
+export type ReviewUncheckedCreateWithoutUserInput = {
+    id?: number;
+    title: string;
+    score: string;
+    review: string;
+    date?: Date | string;
+};
+export type ReviewCreateOrConnectWithoutUserInput = {
+    where: Prisma.ReviewWhereUniqueInput;
+    create: Prisma.XOR<Prisma.ReviewCreateWithoutUserInput, Prisma.ReviewUncheckedCreateWithoutUserInput>;
+};
+export type ReviewCreateManyUserInputEnvelope = {
+    data: Prisma.ReviewCreateManyUserInput | Prisma.ReviewCreateManyUserInput[];
+    skipDuplicates?: boolean;
+};
+export type ReviewUpsertWithWhereUniqueWithoutUserInput = {
+    where: Prisma.ReviewWhereUniqueInput;
+    update: Prisma.XOR<Prisma.ReviewUpdateWithoutUserInput, Prisma.ReviewUncheckedUpdateWithoutUserInput>;
+    create: Prisma.XOR<Prisma.ReviewCreateWithoutUserInput, Prisma.ReviewUncheckedCreateWithoutUserInput>;
+};
+export type ReviewUpdateWithWhereUniqueWithoutUserInput = {
+    where: Prisma.ReviewWhereUniqueInput;
+    data: Prisma.XOR<Prisma.ReviewUpdateWithoutUserInput, Prisma.ReviewUncheckedUpdateWithoutUserInput>;
+};
+export type ReviewUpdateManyWithWhereWithoutUserInput = {
+    where: Prisma.ReviewScalarWhereInput;
+    data: Prisma.XOR<Prisma.ReviewUpdateManyMutationInput, Prisma.ReviewUncheckedUpdateManyWithoutUserInput>;
+};
+export type ReviewScalarWhereInput = {
+    AND?: Prisma.ReviewScalarWhereInput | Prisma.ReviewScalarWhereInput[];
+    OR?: Prisma.ReviewScalarWhereInput[];
+    NOT?: Prisma.ReviewScalarWhereInput | Prisma.ReviewScalarWhereInput[];
+    id?: Prisma.IntFilter<"Review"> | number;
+    title?: Prisma.StringFilter<"Review"> | string;
+    score?: Prisma.StringFilter<"Review"> | string;
+    review?: Prisma.StringFilter<"Review"> | string;
+    date?: Prisma.DateTimeFilter<"Review"> | Date | string;
+    userId?: Prisma.IntFilter<"Review"> | number;
+};
+export type ReviewCreateManyUserInput = {
+    id?: number;
+    title: string;
+    score: string;
+    review: string;
+    date?: Date | string;
+};
+export type ReviewUpdateWithoutUserInput = {
+    title?: Prisma.StringFieldUpdateOperationsInput | string;
+    score?: Prisma.StringFieldUpdateOperationsInput | string;
+    review?: Prisma.StringFieldUpdateOperationsInput | string;
+    date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+};
+export type ReviewUncheckedUpdateWithoutUserInput = {
+    id?: Prisma.IntFieldUpdateOperationsInput | number;
+    title?: Prisma.StringFieldUpdateOperationsInput | string;
+    score?: Prisma.StringFieldUpdateOperationsInput | string;
+    review?: Prisma.StringFieldUpdateOperationsInput | string;
+    date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+};
+export type ReviewUncheckedUpdateManyWithoutUserInput = {
+    id?: Prisma.IntFieldUpdateOperationsInput | number;
+    title?: Prisma.StringFieldUpdateOperationsInput | string;
+    score?: Prisma.StringFieldUpdateOperationsInput | string;
+    review?: Prisma.StringFieldUpdateOperationsInput | string;
+    date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
 export type ReviewSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
@@ -238,6 +386,8 @@ export type ReviewSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     score?: boolean;
     review?: boolean;
     date?: boolean;
+    userId?: boolean;
+    user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
 }, ExtArgs["result"]["review"]>;
 export type ReviewSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
@@ -245,6 +395,8 @@ export type ReviewSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
     score?: boolean;
     review?: boolean;
     date?: boolean;
+    userId?: boolean;
+    user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
 }, ExtArgs["result"]["review"]>;
 export type ReviewSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
@@ -252,6 +404,8 @@ export type ReviewSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
     score?: boolean;
     review?: boolean;
     date?: boolean;
+    userId?: boolean;
+    user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
 }, ExtArgs["result"]["review"]>;
 export type ReviewSelectScalar = {
     id?: boolean;
@@ -259,17 +413,30 @@ export type ReviewSelectScalar = {
     score?: boolean;
     review?: boolean;
     date?: boolean;
+    userId?: boolean;
 };
-export type ReviewOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "score" | "review" | "date", ExtArgs["result"]["review"]>;
+export type ReviewOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "score" | "review" | "date" | "userId", ExtArgs["result"]["review"]>;
+export type ReviewInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+};
+export type ReviewIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+};
+export type ReviewIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+};
 export type $ReviewPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     name: "Review";
-    objects: {};
+    objects: {
+        user: Prisma.$UserPayload<ExtArgs>;
+    };
     scalars: runtime.Types.Extensions.GetPayloadResult<{
         id: number;
         title: string;
         score: string;
         review: string;
         date: Date;
+        userId: number;
     }, ExtArgs["result"]["review"]>;
     composites: {};
 };
@@ -322,6 +489,7 @@ export interface ReviewDelegate<ExtArgs extends runtime.Types.Extensions.Interna
 }
 export interface Prisma__ReviewClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise";
+    user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>;
     then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): runtime.Types.Utils.JsPromise<TResult1 | TResult2>;
     catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): runtime.Types.Utils.JsPromise<T | TResult>;
     finally(onfinally?: (() => void) | undefined | null): runtime.Types.Utils.JsPromise<T>;
@@ -332,20 +500,24 @@ export interface ReviewFieldRefs {
     readonly score: Prisma.FieldRef<"Review", 'String'>;
     readonly review: Prisma.FieldRef<"Review", 'String'>;
     readonly date: Prisma.FieldRef<"Review", 'DateTime'>;
+    readonly userId: Prisma.FieldRef<"Review", 'Int'>;
 }
 export type ReviewFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     select?: Prisma.ReviewSelect<ExtArgs> | null;
     omit?: Prisma.ReviewOmit<ExtArgs> | null;
+    include?: Prisma.ReviewInclude<ExtArgs> | null;
     where: Prisma.ReviewWhereUniqueInput;
 };
 export type ReviewFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     select?: Prisma.ReviewSelect<ExtArgs> | null;
     omit?: Prisma.ReviewOmit<ExtArgs> | null;
+    include?: Prisma.ReviewInclude<ExtArgs> | null;
     where: Prisma.ReviewWhereUniqueInput;
 };
 export type ReviewFindFirstArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     select?: Prisma.ReviewSelect<ExtArgs> | null;
     omit?: Prisma.ReviewOmit<ExtArgs> | null;
+    include?: Prisma.ReviewInclude<ExtArgs> | null;
     where?: Prisma.ReviewWhereInput;
     orderBy?: Prisma.ReviewOrderByWithRelationInput | Prisma.ReviewOrderByWithRelationInput[];
     cursor?: Prisma.ReviewWhereUniqueInput;
@@ -356,6 +528,7 @@ export type ReviewFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Interna
 export type ReviewFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     select?: Prisma.ReviewSelect<ExtArgs> | null;
     omit?: Prisma.ReviewOmit<ExtArgs> | null;
+    include?: Prisma.ReviewInclude<ExtArgs> | null;
     where?: Prisma.ReviewWhereInput;
     orderBy?: Prisma.ReviewOrderByWithRelationInput | Prisma.ReviewOrderByWithRelationInput[];
     cursor?: Prisma.ReviewWhereUniqueInput;
@@ -366,6 +539,7 @@ export type ReviewFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.
 export type ReviewFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     select?: Prisma.ReviewSelect<ExtArgs> | null;
     omit?: Prisma.ReviewOmit<ExtArgs> | null;
+    include?: Prisma.ReviewInclude<ExtArgs> | null;
     where?: Prisma.ReviewWhereInput;
     orderBy?: Prisma.ReviewOrderByWithRelationInput | Prisma.ReviewOrderByWithRelationInput[];
     cursor?: Prisma.ReviewWhereUniqueInput;
@@ -376,6 +550,7 @@ export type ReviewFindManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 export type ReviewCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     select?: Prisma.ReviewSelect<ExtArgs> | null;
     omit?: Prisma.ReviewOmit<ExtArgs> | null;
+    include?: Prisma.ReviewInclude<ExtArgs> | null;
     data: Prisma.XOR<Prisma.ReviewCreateInput, Prisma.ReviewUncheckedCreateInput>;
 };
 export type ReviewCreateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -387,10 +562,12 @@ export type ReviewCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensio
     omit?: Prisma.ReviewOmit<ExtArgs> | null;
     data: Prisma.ReviewCreateManyInput | Prisma.ReviewCreateManyInput[];
     skipDuplicates?: boolean;
+    include?: Prisma.ReviewIncludeCreateManyAndReturn<ExtArgs> | null;
 };
 export type ReviewUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     select?: Prisma.ReviewSelect<ExtArgs> | null;
     omit?: Prisma.ReviewOmit<ExtArgs> | null;
+    include?: Prisma.ReviewInclude<ExtArgs> | null;
     data: Prisma.XOR<Prisma.ReviewUpdateInput, Prisma.ReviewUncheckedUpdateInput>;
     where: Prisma.ReviewWhereUniqueInput;
 };
@@ -405,10 +582,12 @@ export type ReviewUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensio
     data: Prisma.XOR<Prisma.ReviewUpdateManyMutationInput, Prisma.ReviewUncheckedUpdateManyInput>;
     where?: Prisma.ReviewWhereInput;
     limit?: number;
+    include?: Prisma.ReviewIncludeUpdateManyAndReturn<ExtArgs> | null;
 };
 export type ReviewUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     select?: Prisma.ReviewSelect<ExtArgs> | null;
     omit?: Prisma.ReviewOmit<ExtArgs> | null;
+    include?: Prisma.ReviewInclude<ExtArgs> | null;
     where: Prisma.ReviewWhereUniqueInput;
     create: Prisma.XOR<Prisma.ReviewCreateInput, Prisma.ReviewUncheckedCreateInput>;
     update: Prisma.XOR<Prisma.ReviewUpdateInput, Prisma.ReviewUncheckedUpdateInput>;
@@ -416,6 +595,7 @@ export type ReviewUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type ReviewDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     select?: Prisma.ReviewSelect<ExtArgs> | null;
     omit?: Prisma.ReviewOmit<ExtArgs> | null;
+    include?: Prisma.ReviewInclude<ExtArgs> | null;
     where: Prisma.ReviewWhereUniqueInput;
 };
 export type ReviewDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -425,4 +605,5 @@ export type ReviewDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
 export type ReviewDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     select?: Prisma.ReviewSelect<ExtArgs> | null;
     omit?: Prisma.ReviewOmit<ExtArgs> | null;
+    include?: Prisma.ReviewInclude<ExtArgs> | null;
 };

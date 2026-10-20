@@ -12,10 +12,11 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 };
 import { Body, Controller, Get, HttpCode, HttpStatus, Post, UseGuards, } from '@nestjs/common';
 import { AuthService } from './auth.service.js';
-import { CurrentUser } from './current-user.decorator.js';
+import { CurrentUser } from './decorators/current-user.decorator.js';
 import { LoginDto } from './dto/login.dto.js';
 import { RegisterDto } from './dto/register.dto.js';
 import { JwtAuthGuard } from './jwt-auth.guard.js';
+import { Public } from './decorators/public.decorator.js';
 let AuthController = class AuthController {
     authService;
     constructor(authService) {
@@ -32,6 +33,7 @@ let AuthController = class AuthController {
     }
 };
 __decorate([
+    Public(),
     Post('register'),
     __param(0, Body()),
     __metadata("design:type", Function),
@@ -39,6 +41,7 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], AuthController.prototype, "register", null);
 __decorate([
+    Public(),
     Post('login'),
     HttpCode(HttpStatus.OK),
     __param(0, Body()),

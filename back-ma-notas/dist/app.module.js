@@ -12,6 +12,11 @@ import { AuthModule } from './auth/auth.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { ReviewService } from './review/review.service.js';
 import { ReviewController } from './review/review.controller.js';
+import { MovieService } from './movie/movie.service.js';
+import { MovieController } from './movie/movie.controller.js';
+import { MovieModule } from './movie/movie.module.js';
+import { APP_GUARD } from '@nestjs/core';
+import { JwtAuthGuard } from './auth/jwt-auth.guard.js';
 let AppModule = class AppModule {
 };
 AppModule = __decorate([
@@ -23,9 +28,18 @@ AppModule = __decorate([
             }),
             PrismaModule,
             AuthModule,
+            MovieModule,
         ],
-        controllers: [AppController, ReviewController],
-        providers: [AppService, ReviewService],
+        controllers: [AppController, ReviewController, MovieController],
+        providers: [AppService, ReviewService, MovieService],
+    }),
+    Module({
+        providers: [
+            {
+                provide: APP_GUARD,
+                useClass: JwtAuthGuard,
+            },
+        ],
     })
 ], AppModule);
 export { AppModule };

@@ -7,11 +7,12 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { IsString } from 'class-validator';
+import { IsInt, IsString } from 'class-validator';
 export class CreateReviewDto {
     title;
     score;
     review;
+    userId;
 }
 __decorate([
     IsString(),
@@ -25,4 +26,8 @@ __decorate([
     IsString(),
     __metadata("design:type", String)
 ], CreateReviewDto.prototype, "review", void 0);
+__decorate([
+    IsInt(),
+    __metadata("design:type", Number)
+], CreateReviewDto.prototype, "userId", void 0);
 //# sourceMappingURL=create-review.dto.js.map
