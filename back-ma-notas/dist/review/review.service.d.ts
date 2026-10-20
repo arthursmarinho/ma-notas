@@ -5,16 +5,16 @@ export declare class ReviewService {
     constructor(prisma: PrismaService);
     PostReview(data: CreateReviewDto): Promise<{
         review: string;
+        id: number;
         title: string;
         score: string;
         date: Date;
-        id: number;
     }>;
     getAllReviews(): Promise<{
         review: string;
+        id: number;
         title: string;
         score: string;
         date: Date;
-        id: number;
     }[]>;
 }

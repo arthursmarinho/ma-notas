@@ -5,16 +5,16 @@ export declare class ReviewController {
     constructor(reviewService: ReviewService);
     create(createReviewDto: CreateReviewDto): Promise<{
         review: string;
+        id: number;
         title: string;
         score: string;
         date: Date;
-        id: number;
     }>;
     getAll(): Promise<{
         review: string;
+        id: number;
         title: string;
         score: string;
         date: Date;
-        id: number;
     }[]>;
 }
