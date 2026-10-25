@@ -1,1 +1,1 @@
-{"version":3,"file":"get-movie.dto.js","sourceRoot":"","sources":["../../../src/movie/dto/get-movie.dto.ts"],"names":[],"mappings":";;;;;;;;;AAAA,OAAO,EAAS,QAAQ,EAAE,MAAM,iBAAiB,CAAC;AAElD,MAAM,OAAO,WAAW;IAEtB,KAAK,CAAS;CACf;AADC;IADC,QAAQ,EAAE;;0CACG"}
+{"version":3,"file":"get-movie.dto.js","sourceRoot":"","sources":["../../../src/movie/dto/get-movie.dto.ts"],"names":[],"mappings":";;;;;;;;;AAAA,OAAO,EAAE,QAAQ,EAAE,MAAM,iBAAiB,CAAC;AAE3C,MAAM,OAAO,WAAW;IAEtB,KAAK,CAAS;CACf;AADC;IADC,QAAQ,EAAE;;0CACG"}

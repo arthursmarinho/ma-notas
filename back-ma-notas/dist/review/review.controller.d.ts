@@ -4,19 +4,19 @@ export declare class ReviewController {
     private readonly reviewService;
     constructor(reviewService: ReviewService);
     create(createReviewDto: CreateReviewDto): Promise<{
+        review: string;
+        id: number;
         title: string;
         score: string;
-        review: string;
-        date: Date;
-        id: number;
         userId: number;
+        date: Date;
     }>;
     getAll(): Promise<{
+        review: string;
+        id: number;
         title: string;
         score: string;
-        review: string;
-        date: Date;
-        id: number;
         userId: number;
+        date: Date;
     }[]>;
 }

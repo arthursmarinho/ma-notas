@@ -4,19 +4,19 @@ export declare class ReviewService {
     private readonly prisma;
     constructor(prisma: PrismaService);
     PostReview(data: CreateReviewDto): Promise<{
+        review: string;
+        id: number;
         title: string;
         score: string;
-        review: string;
-        date: Date;
-        id: number;
         userId: number;
+        date: Date;
     }>;
     getAllReviews(): Promise<{
+        review: string;
+        id: number;
         title: string;
         score: string;
-        review: string;
-        date: Date;
-        id: number;
         userId: number;
+        date: Date;
     }[]>;
 }

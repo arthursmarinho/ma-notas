@@ -17,6 +17,8 @@ import { MovieController } from './movie/movie.controller.js';
 import { MovieModule } from './movie/movie.module.js';
 import { APP_GUARD } from '@nestjs/core';
 import { JwtAuthGuard } from './auth/jwt-auth.guard.js';
+import { MusicController } from './music/music.controller.js';
+import { MusicService } from './music/music.service.js';
 let AppModule = class AppModule {
 };
 AppModule = __decorate([
@@ -30,8 +32,8 @@ AppModule = __decorate([
             AuthModule,
             MovieModule,
         ],
-        controllers: [AppController, ReviewController, MovieController],
-        providers: [AppService, ReviewService, MovieService],
+        controllers: [AppController, ReviewController, MovieController, MusicController],
+        providers: [AppService, ReviewService, MovieService, MusicService],
     }),
     Module({
         providers: [

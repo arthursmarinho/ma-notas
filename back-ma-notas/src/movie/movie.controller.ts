@@ -6,8 +6,8 @@ import { GetMovieDto } from './dto/get-movie.dto.js';
 export class MovieController {
   constructor(private readonly movieService: MovieService) {}
 
-  @Post('get')
-  GetMovies(@Body() GetMovieDto: GetMovieDto) {
-    return this.movieService.getMovie(GetMovieDto);
+  @Post('search')
+  SearchMovie(@Body() GetMovieDto: GetMovieDto) {
+    return this.movieService.searchMovie(GetMovieDto);
   }
 }
