@@ -19,6 +19,9 @@ import { APP_GUARD } from '@nestjs/core';
 import { JwtAuthGuard } from './auth/jwt-auth.guard.js';
 import { MusicController } from './music/music.controller.js';
 import { MusicService } from './music/music.service.js';
+import { BooksModule } from './books/books.module.js';
+import { BooksController } from './books/books.controller.js';
+import { BooksService } from './books/books.service.js';
 let AppModule = class AppModule {
 };
 AppModule = __decorate([
@@ -31,9 +34,22 @@ AppModule = __decorate([
             PrismaModule,
             AuthModule,
             MovieModule,
+            BooksModule,
         ],
-        controllers: [AppController, ReviewController, MovieController, MusicController],
-        providers: [AppService, ReviewService, MovieService, MusicService],
+        controllers: [
+            AppController,
+            ReviewController,
+            MovieController,
+            MusicController,
+            BooksController,
+        ],
+        providers: [
+            AppService,
+            ReviewService,
+            MovieService,
+            MusicService,
+            BooksService,
+        ],
     }),
     Module({
         providers: [
