@@ -1,4 +1,4 @@
-import { isInt, IsString } from 'class-validator';
+import { IsString } from 'class-validator';
 
 export class GetMovieDto {
   @IsString()

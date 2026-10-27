@@ -18,17 +18,17 @@ let MovieController = class MovieController {
     constructor(movieService) {
         this.movieService = movieService;
     }
-    GetMovies(GetMovieDto) {
-        return this.movieService.getMovie(GetMovieDto);
+    SearchMovie(GetMovieDto) {
+        return this.movieService.searchMovie(GetMovieDto);
     }
 };
 __decorate([
-    Post('get'),
+    Post('search'),
     __param(0, Body()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [GetMovieDto]),
     __metadata("design:returntype", void 0)
-], MovieController.prototype, "GetMovies", null);
+], MovieController.prototype, "SearchMovie", null);
 MovieController = __decorate([
     Controller('movie'),
     __metadata("design:paramtypes", [MovieService])

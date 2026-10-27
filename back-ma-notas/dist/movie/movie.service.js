@@ -6,7 +6,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 };
 import { Injectable } from '@nestjs/common';
 let MovieService = class MovieService {
-    async getMovie(data) {
+    async searchMovie(data) {
         const apiKey = process.env.THE_MOVIE_DB_API_KEY;
         const searchTerms = encodeURIComponent(data.title);
         const response = await fetch(`https://api.themoviedb.org/3/search/movie?query=${searchTerms}&language=pt-BR&api_key=${apiKey}`);

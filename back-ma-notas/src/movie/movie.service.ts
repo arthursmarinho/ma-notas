@@ -4,7 +4,7 @@ import { GetMovieDto } from './dto/get-movie.dto.js';
 
 @Injectable()
 export class MovieService {
-  async getMovie(data: GetMovieDto) {
+  async searchMovie(data: GetMovieDto) {
     const apiKey = process.env.THE_MOVIE_DB_API_KEY;
     const searchTerms = encodeURIComponent(data.title);
     const response = await fetch(
