@@ -16,6 +16,9 @@ import { MusicService } from './music/music.service.js';
 import { BooksModule } from './books/books.module.js';
 import { BooksController } from './books/books.controller.js';
 import { BooksService } from './books/books.service.js';
+import { YoutubeService } from './youtube/youtube.service.js';
+import { YoutubeController } from './youtube/youtube.controller.js';
+import { YoutubeModule } from './youtube/youtube.module.js';
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -26,6 +29,7 @@ import { BooksService } from './books/books.service.js';
     AuthModule,
     MovieModule,
     BooksModule,
+    YoutubeModule,
   ],
   controllers: [
     AppController,
@@ -33,6 +37,7 @@ import { BooksService } from './books/books.service.js';
     MovieController,
     MusicController,
     BooksController,
+    YoutubeController,
   ],
   providers: [
     AppService,
@@ -40,6 +45,7 @@ import { BooksService } from './books/books.service.js';
     MovieService,
     MusicService,
     BooksService,
+    YoutubeService,
   ],
 })
 @Module({

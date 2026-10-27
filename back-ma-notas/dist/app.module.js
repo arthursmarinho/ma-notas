@@ -22,6 +22,9 @@ import { MusicService } from './music/music.service.js';
 import { BooksModule } from './books/books.module.js';
 import { BooksController } from './books/books.controller.js';
 import { BooksService } from './books/books.service.js';
+import { YoutubeService } from './youtube/youtube.service.js';
+import { YoutubeController } from './youtube/youtube.controller.js';
+import { YoutubeModule } from './youtube/youtube.module.js';
 let AppModule = class AppModule {
 };
 AppModule = __decorate([
@@ -35,6 +38,7 @@ AppModule = __decorate([
             AuthModule,
             MovieModule,
             BooksModule,
+            YoutubeModule,
         ],
         controllers: [
             AppController,
@@ -42,6 +46,7 @@ AppModule = __decorate([
             MovieController,
             MusicController,
             BooksController,
+            YoutubeController,
         ],
         providers: [
             AppService,
@@ -49,6 +54,7 @@ AppModule = __decorate([
             MovieService,
             MusicService,
             BooksService,
+            YoutubeService,
         ],
     }),
     Module({
