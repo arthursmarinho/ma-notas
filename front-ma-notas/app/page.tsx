@@ -1,5 +1,7 @@
-import Hero from "./(main)/Hero";
-
 export default function Home() {
-  return <Hero />;
+  return (
+    <div>
+      <h1>oi</h1>
+    </div>
+  );
 }

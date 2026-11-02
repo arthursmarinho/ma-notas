@@ -1,0 +1,19 @@
+PORT=3001
+NODE_ENV=development
+CORS_ORIGIN=http://localhost:3000
+
+#Database URL and ETC
+SUPABASE_URL=https://umwsrnswiddcfshobxss.supabase.co
+SUPABASE_ANON_KEY=sb_publishable_RTWoVboEVyCNtYUqu_YYgg_C-QXZTci
+SUPABASE_SERVICE_ROLE_KEY=sb_secret_Um2MNeuF1qtzRbOq-sHeqQ_i3wSwDHD
+SUPABASE_JWT_SECRET=
+JWT_SECRET=4e1cdfea8549c26703ff313401ce95f3265b2665a9a0cbfbbca1c725bded8c1a
+DATABASE_URL=postgresql://postgres.umwsrnswiddcfshobxss:Superpenta%289@aws-0-sa-east-1.pooler.supabase.com:6543/postgres?pgbouncer=true
+DIRECT_URL=postgresql://postgres.umwsrnswiddcfshobxss:Superpenta%289@aws-0-sa-east-1.pooler.supabase.com:5432/postgres
+
+#Movie API key
+THE_MOVIE_DB_API_KEY=d521be6a00d9d021ab45cc89a5d57bd9
+
+#GoogleAPIKEY
+
+GOOGLE_API_KEY=AIzaSyDu0auU4CwjXmvOpohQqIeX3tcZAkxoC0c
