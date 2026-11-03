@@ -3,6 +3,7 @@
 import { Input } from "@/components/ui/input";
 import { search } from "@/services/search.service";
 import { useEffect, useState } from "react";
+import { Toggle } from "@/components/ui/toggle";
 
 export default function Navbar() {
   const [input, setInput] = useState("");
@@ -13,6 +14,9 @@ export default function Navbar() {
     movies: [],
     videos: [],
   });
+
+  const [toggles, setToggles] = useState([""]);
+
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -44,6 +48,18 @@ export default function Navbar() {
     return () => clearTimeout(timer);
   }, [input]);
 
+  useEffect(() => {
+    console.log("Os toggles: ", toggles);
+  }, [toggles]);
+
+  function toggleValue(value: string) {
+    setToggles((prev) =>
+      prev.includes(value)
+        ? prev.filter((item) => item !== value)
+        : [...prev, value],
+    );
+  }
+
   return (
     <div className="p-4 max-w-xl mx-auto">
       <div>
@@ -52,6 +68,35 @@ export default function Navbar() {
           placeholder="Pesquise um livro, música, filme..."
           onChange={(e) => setInput(e.target.value)}
         />
+        <div>
+          <Toggle
+            pressed={toggles.includes("youtube")}
+            onClick={() => toggleValue("youtube")}
+          >
+            Youtube
+          </Toggle>
+          <Toggle
+            pressed={toggles.includes("musics")}
+            onClick={() => toggleValue("musics")}
+          >
+            {" "}
+            Músicas
+          </Toggle>
+          <Toggle
+            pressed={toggles.includes("books")}
+            onClick={() => toggleValue("books")}
+          >
+            {" "}
+            Livros
+          </Toggle>
+          <Toggle
+            pressed={toggles.includes("movies")}
+            onClick={() => toggleValue("movies")}
+          >
+            {" "}
+            Filmes e Séries
+          </Toggle>
+        </div>
       </div>
 
       {loading && <p className="text-sm text-gray-500 my-2">Buscando...</p>}
@@ -63,6 +108,7 @@ export default function Navbar() {
             {searchResult.books.map((item: any, id: number) => (
               <div key={id} className="p-2 border-b">
                 <p>{item.volumeInfo?.title}</p>
+                <img src={item.volumeInfo.imageLinks.smallThumbnail} />
               </div>
             ))}
           </div>
@@ -74,6 +120,7 @@ export default function Navbar() {
             {searchResult.tracks.map((item: any, id: number) => (
               <div key={id} className="p-2 border-b">
                 <p>{item.title}</p>
+                <img src={item.album.cover_small} />
               </div>
             ))}
           </div>
@@ -85,6 +132,7 @@ export default function Navbar() {
             {searchResult.albums.map((item: any, id: number) => (
               <div key={id} className="p-2 border-b">
                 <p>{item.title}</p>
+                <img src={item.cover_small} />
               </div>
             ))}
           </div>
@@ -96,6 +144,7 @@ export default function Navbar() {
             {searchResult.movies.map((item: any, id: number) => (
               <div key={id} className="p-2 border-b">
                 <p>{item.title}</p>
+                <img src={item.poster_path} />
               </div>
             ))}
           </div>
@@ -107,6 +156,7 @@ export default function Navbar() {
             {searchResult.videos.map((item: any, id: number) => (
               <div key={id} className="p-2 border-b">
                 <p>{item.snippet?.title}</p>
+                <img src={item.snippet.thumbnails.default.url} />
               </div>
             ))}
           </div>
