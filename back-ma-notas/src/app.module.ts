@@ -19,6 +19,9 @@ import { BooksService } from './books/books.service.js';
 import { YoutubeService } from './youtube/youtube.service.js';
 import { YoutubeController } from './youtube/youtube.controller.js';
 import { YoutubeModule } from './youtube/youtube.module.js';
+import { SearchController } from './search/search.controller.js';
+import { SearchService } from './search/search.service.js';
+import { SearchModule } from './search/search.module.js';
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -30,6 +33,7 @@ import { YoutubeModule } from './youtube/youtube.module.js';
     MovieModule,
     BooksModule,
     YoutubeModule,
+    SearchModule,
   ],
   controllers: [
     AppController,
@@ -38,6 +42,7 @@ import { YoutubeModule } from './youtube/youtube.module.js';
     MusicController,
     BooksController,
     YoutubeController,
+    SearchController,
   ],
   providers: [
     AppService,
@@ -46,6 +51,7 @@ import { YoutubeModule } from './youtube/youtube.module.js';
     MusicService,
     BooksService,
     YoutubeService,
+    SearchService,
   ],
 })
 @Module({
