@@ -1,6 +1,11 @@
 import api from "./api";
 
-export const search = async (query: string) => {
-  const response = await api.get(`/search?q=${query}`);
+export const search = async (query: string, categories: string[]) => {
+  const response = await api.get(`/search`, {
+    params: {
+      q: query,
+      categories: categories.length > 0 ? categories : ["youtube"],
+    },
+  });
   return response.data;
 };

@@ -19,9 +19,6 @@ import { APP_GUARD } from '@nestjs/core';
 import { JwtAuthGuard } from './auth/jwt-auth.guard.js';
 import { MusicController } from './music/music.controller.js';
 import { MusicService } from './music/music.service.js';
-import { BooksModule } from './books/books.module.js';
-import { BooksController } from './books/books.controller.js';
-import { BooksService } from './books/books.service.js';
 import { YoutubeService } from './youtube/youtube.service.js';
 import { YoutubeController } from './youtube/youtube.controller.js';
 import { YoutubeModule } from './youtube/youtube.module.js';
@@ -40,7 +37,6 @@ AppModule = __decorate([
             PrismaModule,
             AuthModule,
             MovieModule,
-            BooksModule,
             YoutubeModule,
             SearchModule,
         ],
@@ -49,7 +45,6 @@ AppModule = __decorate([
             ReviewController,
             MovieController,
             MusicController,
-            BooksController,
             YoutubeController,
             SearchController,
         ],
@@ -58,7 +53,6 @@ AppModule = __decorate([
             ReviewService,
             MovieService,
             MusicService,
-            BooksService,
             YoutubeService,
             SearchService,
         ],

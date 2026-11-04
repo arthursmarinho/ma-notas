@@ -7,6 +7,7 @@ import { Toggle } from "@/components/ui/toggle";
 
 export default function Navbar() {
   const [input, setInput] = useState("");
+  const [disableToggle, setDisableToggle] = useState(false);
   const [searchResult, setSearchResult] = useState<any>({
     tracks: [],
     albums: [],
@@ -15,7 +16,7 @@ export default function Navbar() {
     videos: [],
   });
 
-  const [toggles, setToggles] = useState([""]);
+  const [toggles, setToggles] = useState<string[]>(["youtube"]);
 
   const [loading, setLoading] = useState(false);
 
@@ -36,7 +37,7 @@ export default function Navbar() {
 
     const timer = setTimeout(async () => {
       try {
-        const data = await search(input);
+        const data = await search(input, toggles);
         setSearchResult(data);
       } catch (err) {
         console.error("Erro ao buscar dados: ", err);
@@ -46,11 +47,7 @@ export default function Navbar() {
     }, 400);
 
     return () => clearTimeout(timer);
-  }, [input]);
-
-  useEffect(() => {
-    console.log("Os toggles: ", toggles);
-  }, [toggles]);
+  }, [input, toggles]);
 
   function toggleValue(value: string) {
     setToggles((prev) =>

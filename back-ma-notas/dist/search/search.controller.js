@@ -17,15 +17,19 @@ let SearchController = class SearchController {
     constructor(searchService) {
         this.searchService = searchService;
     }
-    SearchAll(query) {
-        return this.searchService.Search(query);
+    SearchAll(query, categories = ['youtube']) {
+        const categoriesArray = Array.isArray(categories)
+            ? categories
+            : [categories];
+        return this.searchService.Search(query, categoriesArray);
     }
 };
 __decorate([
     Get(),
     __param(0, Query('q')),
+    __param(1, Query('categories')),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
+    __metadata("design:paramtypes", [String, Object]),
     __metadata("design:returntype", void 0)
 ], SearchController.prototype, "SearchAll", null);
 SearchController = __decorate([
