@@ -6,16 +6,8 @@ import { AuthModule } from './auth/auth.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { ReviewService } from './review/review.service.js';
 import { ReviewController } from './review/review.controller.js';
-import { MovieService } from './movie/movie.service.js';
-import { MovieController } from './movie/movie.controller.js';
-import { MovieModule } from './movie/movie.module.js';
 import { APP_GUARD } from '@nestjs/core';
 import { JwtAuthGuard } from './auth/jwt-auth.guard.js';
-import { MusicController } from './music/music.controller.js';
-import { MusicService } from './music/music.service.js';
-import { YoutubeService } from './youtube/youtube.service.js';
-import { YoutubeController } from './youtube/youtube.controller.js';
-import { YoutubeModule } from './youtube/youtube.module.js';
 import { SearchController } from './search/search.controller.js';
 import { SearchService } from './search/search.service.js';
 import { SearchModule } from './search/search.module.js';
@@ -27,26 +19,10 @@ import { SearchModule } from './search/search.module.js';
     }),
     PrismaModule,
     AuthModule,
-    MovieModule,
-    YoutubeModule,
     SearchModule,
   ],
-  controllers: [
-    AppController,
-    ReviewController,
-    MovieController,
-    MusicController,
-    YoutubeController,
-    SearchController,
-  ],
-  providers: [
-    AppService,
-    ReviewService,
-    MovieService,
-    MusicService,
-    YoutubeService,
-    SearchService,
-  ],
+  controllers: [AppController, ReviewController, SearchController],
+  providers: [AppService, ReviewService, SearchService],
 })
 @Module({
   providers: [
