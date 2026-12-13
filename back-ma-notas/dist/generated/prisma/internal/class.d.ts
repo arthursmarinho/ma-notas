@@ -33,6 +33,12 @@ export interface PrismaClient<in LogOpts extends Prisma.LogLevel = never, in out
     get user(): Prisma.UserDelegate<ExtArgs, {
         omit: OmitOpts;
     }>;
+    get mediaItem(): Prisma.MediaItemDelegate<ExtArgs, {
+        omit: OmitOpts;
+    }>;
+    get shelfEntry(): Prisma.ShelfEntryDelegate<ExtArgs, {
+        omit: OmitOpts;
+    }>;
     get review(): Prisma.ReviewDelegate<ExtArgs, {
         omit: OmitOpts;
     }>;

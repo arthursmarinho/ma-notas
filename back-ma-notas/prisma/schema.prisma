@@ -8,19 +8,77 @@ datasource db {
   provider = "postgresql"
 }
 
+enum MediaType {
+  BOOK
+  MOVIE
+  SERIES
+  MUSIC_ALBUM
+  MUSIC_TRACK
+  YOUTUBE
+}
+
+enum ShelfStatus {
+  WANT_TO_CONSUME
+  IN_PROGRESS
+  COMPLETED
+}
+
 model User {
-  id       Int    @id @default(autoincrement())
-  username String @unique
-  password String
-  reviews Review[]
+  id           Int          @id @default(autoincrement())
+  username     String       @unique
+  password     String
+  reviews      Review[]
+  shelfEntries ShelfEntry[]
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+}
+
+model MediaItem {
+  id             Int          @id @default(autoincrement())
+  type           MediaType
+  externalId     String
+  title          String
+  description    String?
+  imageUrl       String?
+  creator        String?
+  releaseDate    String?
+  externalRating Float?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  reviews        Review[]
+  shelfEntries   ShelfEntry[]
+
+  @@unique([type, externalId])
+  @@index([externalId])
+}
+
+model ShelfEntry {
+  id          Int         @id @default(autoincrement())
+  status      ShelfStatus
+  userId      Int
+  mediaItemId Int
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  completedAt DateTime?
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mediaItem   MediaItem   @relation(fields: [mediaItemId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, mediaItemId])
+  @@index([userId, status])
+  @@index([completedAt])
 }
 
 model Review {
-  id     Int      @id @default(autoincrement())
-  title  String
-  score  String
-  review String
-  date   DateTime @default(now())
-  userId Int
-  user User @relation(fields: [userId], references: [id])
+  id          Int       @id @default(autoincrement())
+  score       Int
+  body        String
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  userId      Int
+  mediaItemId Int
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mediaItem   MediaItem @relation(fields: [mediaItemId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, mediaItemId])
+  @@index([mediaItemId])
 }

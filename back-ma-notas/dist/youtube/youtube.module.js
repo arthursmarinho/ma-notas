@@ -13,6 +13,7 @@ YoutubeModule = __decorate([
     Module({
         controllers: [YoutubeController],
         providers: [YoutubeService],
+        exports: [YoutubeService],
     })
 ], YoutubeModule);
 export { YoutubeModule };

@@ -161,6 +161,8 @@ export type FieldRef<Model, FieldType> = runtime.FieldRef<Model, FieldType>;
 type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRef<Model, FieldType>;
 export declare const ModelName: {
     readonly User: "User";
+    readonly MediaItem: "MediaItem";
+    readonly ShelfEntry: "ShelfEntry";
     readonly Review: "Review";
 };
 export type ModelName = (typeof ModelName)[keyof typeof ModelName];
@@ -174,7 +176,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         omit: GlobalOmitOptions;
     };
     meta: {
-        modelProps: "user" | "review";
+        modelProps: "user" | "mediaItem" | "shelfEntry" | "review";
         txIsolationLevel: TransactionIsolationLevel;
     };
     model: {
@@ -249,6 +251,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
                 count: {
                     args: Prisma.UserCountArgs<ExtArgs>;
                     result: runtime.Types.Utils.Optional<Prisma.UserCountAggregateOutputType> | number;
+                };
+            };
+        };
+        MediaItem: {
+            payload: Prisma.$MediaItemPayload<ExtArgs>;
+            fields: Prisma.MediaItemFieldRefs;
+            operations: {
+                findUnique: {
+                    args: Prisma.MediaItemFindUniqueArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$MediaItemPayload> | null;
+                };
+                findUniqueOrThrow: {
+                    args: Prisma.MediaItemFindUniqueOrThrowArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$MediaItemPayload>;
+                };
+                findFirst: {
+                    args: Prisma.MediaItemFindFirstArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$MediaItemPayload> | null;
+                };
+                findFirstOrThrow: {
+                    args: Prisma.MediaItemFindFirstOrThrowArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$MediaItemPayload>;
+                };
+                findMany: {
+                    args: Prisma.MediaItemFindManyArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$MediaItemPayload>[];
+                };
+                create: {
+                    args: Prisma.MediaItemCreateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$MediaItemPayload>;
+                };
+                createMany: {
+                    args: Prisma.MediaItemCreateManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                createManyAndReturn: {
+                    args: Prisma.MediaItemCreateManyAndReturnArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$MediaItemPayload>[];
+                };
+                delete: {
+                    args: Prisma.MediaItemDeleteArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$MediaItemPayload>;
+                };
+                update: {
+                    args: Prisma.MediaItemUpdateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$MediaItemPayload>;
+                };
+                deleteMany: {
+                    args: Prisma.MediaItemDeleteManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                updateMany: {
+                    args: Prisma.MediaItemUpdateManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                updateManyAndReturn: {
+                    args: Prisma.MediaItemUpdateManyAndReturnArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$MediaItemPayload>[];
+                };
+                upsert: {
+                    args: Prisma.MediaItemUpsertArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$MediaItemPayload>;
+                };
+                aggregate: {
+                    args: Prisma.MediaItemAggregateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.AggregateMediaItem>;
+                };
+                groupBy: {
+                    args: Prisma.MediaItemGroupByArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.MediaItemGroupByOutputType>[];
+                };
+                count: {
+                    args: Prisma.MediaItemCountArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.MediaItemCountAggregateOutputType> | number;
+                };
+            };
+        };
+        ShelfEntry: {
+            payload: Prisma.$ShelfEntryPayload<ExtArgs>;
+            fields: Prisma.ShelfEntryFieldRefs;
+            operations: {
+                findUnique: {
+                    args: Prisma.ShelfEntryFindUniqueArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ShelfEntryPayload> | null;
+                };
+                findUniqueOrThrow: {
+                    args: Prisma.ShelfEntryFindUniqueOrThrowArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ShelfEntryPayload>;
+                };
+                findFirst: {
+                    args: Prisma.ShelfEntryFindFirstArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ShelfEntryPayload> | null;
+                };
+                findFirstOrThrow: {
+                    args: Prisma.ShelfEntryFindFirstOrThrowArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ShelfEntryPayload>;
+                };
+                findMany: {
+                    args: Prisma.ShelfEntryFindManyArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ShelfEntryPayload>[];
+                };
+                create: {
+                    args: Prisma.ShelfEntryCreateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ShelfEntryPayload>;
+                };
+                createMany: {
+                    args: Prisma.ShelfEntryCreateManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                createManyAndReturn: {
+                    args: Prisma.ShelfEntryCreateManyAndReturnArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ShelfEntryPayload>[];
+                };
+                delete: {
+                    args: Prisma.ShelfEntryDeleteArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ShelfEntryPayload>;
+                };
+                update: {
+                    args: Prisma.ShelfEntryUpdateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ShelfEntryPayload>;
+                };
+                deleteMany: {
+                    args: Prisma.ShelfEntryDeleteManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                updateMany: {
+                    args: Prisma.ShelfEntryUpdateManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                updateManyAndReturn: {
+                    args: Prisma.ShelfEntryUpdateManyAndReturnArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ShelfEntryPayload>[];
+                };
+                upsert: {
+                    args: Prisma.ShelfEntryUpsertArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ShelfEntryPayload>;
+                };
+                aggregate: {
+                    args: Prisma.ShelfEntryAggregateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.AggregateShelfEntry>;
+                };
+                groupBy: {
+                    args: Prisma.ShelfEntryGroupByArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.ShelfEntryGroupByOutputType>[];
+                };
+                count: {
+                    args: Prisma.ShelfEntryCountArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.ShelfEntryCountAggregateOutputType> | number;
                 };
             };
         };
@@ -361,15 +511,42 @@ export declare const UserScalarFieldEnum: {
     readonly id: "id";
     readonly username: "username";
     readonly password: "password";
+    readonly createdAt: "createdAt";
+    readonly updatedAt: "updatedAt";
 };
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum];
+export declare const MediaItemScalarFieldEnum: {
+    readonly id: "id";
+    readonly type: "type";
+    readonly externalId: "externalId";
+    readonly title: "title";
+    readonly description: "description";
+    readonly imageUrl: "imageUrl";
+    readonly creator: "creator";
+    readonly releaseDate: "releaseDate";
+    readonly externalRating: "externalRating";
+    readonly createdAt: "createdAt";
+    readonly updatedAt: "updatedAt";
+};
+export type MediaItemScalarFieldEnum = (typeof MediaItemScalarFieldEnum)[keyof typeof MediaItemScalarFieldEnum];
+export declare const ShelfEntryScalarFieldEnum: {
+    readonly id: "id";
+    readonly status: "status";
+    readonly userId: "userId";
+    readonly mediaItemId: "mediaItemId";
+    readonly createdAt: "createdAt";
+    readonly updatedAt: "updatedAt";
+    readonly completedAt: "completedAt";
+};
+export type ShelfEntryScalarFieldEnum = (typeof ShelfEntryScalarFieldEnum)[keyof typeof ShelfEntryScalarFieldEnum];
 export declare const ReviewScalarFieldEnum: {
     readonly id: "id";
-    readonly title: "title";
     readonly score: "score";
-    readonly review: "review";
-    readonly date: "date";
+    readonly body: "body";
+    readonly createdAt: "createdAt";
+    readonly updatedAt: "updatedAt";
     readonly userId: "userId";
+    readonly mediaItemId: "mediaItemId";
 };
 export type ReviewScalarFieldEnum = (typeof ReviewScalarFieldEnum)[keyof typeof ReviewScalarFieldEnum];
 export declare const SortOrder: {
@@ -382,14 +559,23 @@ export declare const QueryMode: {
     readonly insensitive: "insensitive";
 };
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode];
+export declare const NullsOrder: {
+    readonly first: "first";
+    readonly last: "last";
+};
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder];
 export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>;
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>;
 export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String'>;
 export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String[]'>;
 export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>;
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>;
+export type EnumMediaTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MediaType'>;
+export type ListEnumMediaTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MediaType[]'>;
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>;
 export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>;
+export type EnumShelfStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ShelfStatus'>;
+export type ListEnumShelfStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ShelfStatus[]'>;
 export type BatchPayload = {
     count: number;
 };
@@ -419,6 +605,8 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter;
 export type GlobalOmitConfig = {
     user?: Prisma.UserOmit;
+    mediaItem?: Prisma.MediaItemOmit;
+    shelfEntry?: Prisma.ShelfEntryOmit;
     review?: Prisma.ReviewOmit;
 };
 export type LogLevel = 'info' | 'query' | 'warn' | 'error';

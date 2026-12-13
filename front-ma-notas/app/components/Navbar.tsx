@@ -1,167 +1,65 @@
 "use client";
 
-import { Input } from "@/components/ui/input";
-import { search } from "@/services/search.service";
-import { useEffect, useState } from "react";
-import { Toggle } from "@/components/ui/toggle";
+import Link from "next/link";
+import { Lock } from "lucide-react";
+import { useAuth } from "@/app/providers/AuthProvider";
 
 export default function Navbar() {
-  const [input, setInput] = useState("");
-  const [searchResult, setSearchResult] = useState<any>({
-    tracks: [],
-    albums: [],
-    books: [],
-    movies: [],
-    videos: [],
-  });
-
-  const [toggles, setToggles] = useState([""]);
-
-  const [loading, setLoading] = useState(false);
-
-  useEffect(() => {
-    if (!input.trim()) {
-      setSearchResult({
-        tracks: [],
-        albums: [],
-        books: [],
-        movies: [],
-        videos: [],
-      });
-      setLoading(false);
-      return;
-    }
-
-    setLoading(true);
-
-    const timer = setTimeout(async () => {
-      try {
-        const data = await search(input);
-        setSearchResult(data);
-      } catch (err) {
-        console.error("Erro ao buscar dados: ", err);
-      } finally {
-        setLoading(false);
-      }
-    }, 400);
-
-    return () => clearTimeout(timer);
-  }, [input]);
-
-  useEffect(() => {
-    console.log("Os toggles: ", toggles);
-  }, [toggles]);
-
-  function toggleValue(value: string) {
-    setToggles((prev) =>
-      prev.includes(value)
-        ? prev.filter((item) => item !== value)
-        : [...prev, value],
-    );
-  }
+  const { user, status, isAuthenticated, logout } = useAuth();
 
   return (
-    <div className="p-4 max-w-xl mx-auto">
-      <div>
-        <Input
-          value={input}
-          placeholder="Pesquise um livro, música, filme..."
-          onChange={(e) => setInput(e.target.value)}
-        />
-        <div>
-          <Toggle
-            pressed={toggles.includes("youtube")}
-            onClick={() => toggleValue("youtube")}
+    <header className="border-b border-black bg-black text-[11px] text-white">
+      <div className="mx-auto flex h-7 w-full max-w-[980px] items-center justify-between gap-3 px-2 sm:px-3">
+        <nav className="flex flex-wrap items-center gap-x-3 gap-y-0.5">
+          <Link href="/" className="text-white no-underline hover:underline">
+            Home
+          </Link>
+          <Link
+            href="/#search"
+            className="text-white no-underline hover:underline"
           >
-            Youtube
-          </Toggle>
-          <Toggle
-            pressed={toggles.includes("musics")}
-            onClick={() => toggleValue("musics")}
+            Buscar
+          </Link>
+          <Link
+            href="/perfil"
+            className="text-white no-underline hover:underline"
           >
-            {" "}
-            Músicas
-          </Toggle>
-          <Toggle
-            pressed={toggles.includes("books")}
-            onClick={() => toggleValue("books")}
-          >
-            {" "}
-            Livros
-          </Toggle>
-          <Toggle
-            pressed={toggles.includes("movies")}
-            onClick={() => toggleValue("movies")}
-          >
-            {" "}
-            Filmes e Séries
-          </Toggle>
+            Estante
+          </Link>
+          <span className="hidden text-white/50 sm:inline">Shop</span>
+          <span className="hidden text-white/50 sm:inline">Mailing List</span>
+        </nav>
+
+        <div className="flex items-center gap-2">
+          {status === "loading" ? (
+            <span className="text-white/60">…</span>
+          ) : isAuthenticated && user ? (
+            <>
+              <Link
+                href="/perfil"
+                className="text-white no-underline hover:underline"
+              >
+                {user.username}
+              </Link>
+              <button
+                type="button"
+                onClick={logout}
+                className="cursor-pointer border-0 bg-transparent p-0 text-[11px] text-white underline"
+              >
+                Logout
+              </button>
+            </>
+          ) : (
+            <Link
+              href="/login"
+              className="inline-flex items-center gap-1 text-white no-underline hover:underline"
+            >
+              <Lock className="size-3" />
+              Login / Register
+            </Link>
+          )}
         </div>
       </div>
-
-      {loading && <p className="text-sm text-gray-500 my-2">Buscando...</p>}
-
-      <div className="mt-4 space-y-4">
-        {searchResult.books?.length > 0 && (
-          <div>
-            <h3 className="font-bold">Livros</h3>
-            {searchResult.books.map((item: any, id: number) => (
-              <div key={id} className="p-2 border-b">
-                <p>{item.volumeInfo?.title}</p>
-                <img src={item.volumeInfo.imageLinks.smallThumbnail} />
-              </div>
-            ))}
-          </div>
-        )}
-
-        {searchResult.tracks?.length > 0 && (
-          <div>
-            <h3 className="font-bold">Músicas</h3>
-            {searchResult.tracks.map((item: any, id: number) => (
-              <div key={id} className="p-2 border-b">
-                <p>{item.title}</p>
-                <img src={item.album.cover_small} />
-              </div>
-            ))}
-          </div>
-        )}
-
-        {searchResult.albums?.length > 0 && (
-          <div>
-            <h3 className="font-bold">Álbuns</h3>
-            {searchResult.albums.map((item: any, id: number) => (
-              <div key={id} className="p-2 border-b">
-                <p>{item.title}</p>
-                <img src={item.cover_small} />
-              </div>
-            ))}
-          </div>
-        )}
-
-        {searchResult.movies?.length > 0 && (
-          <div>
-            <h3 className="font-bold">Filmes</h3>
-            {searchResult.movies.map((item: any, id: number) => (
-              <div key={id} className="p-2 border-b">
-                <p>{item.title}</p>
-                <img src={item.poster_path} />
-              </div>
-            ))}
-          </div>
-        )}
-
-        {searchResult.videos?.length > 0 && (
-          <div>
-            <h3 className="font-bold">YouTube</h3>
-            {searchResult.videos.map((item: any, id: number) => (
-              <div key={id} className="p-2 border-b">
-                <p>{item.snippet?.title}</p>
-                <img src={item.snippet.thumbnails.default.url} />
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-    </div>
+    </header>
   );
 }

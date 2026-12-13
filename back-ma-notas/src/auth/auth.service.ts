@@ -6,7 +6,7 @@ import {
 import { JwtService } from '@nestjs/jwt';
 import { compare, hash } from 'bcryptjs';
 import { PrismaService } from '../prisma/prisma.service.js';
-import type { JwtPayload } from './auth.types.js';
+import type { AuthTokenResponse, JwtPayload, PublicUser } from './auth.types.js';
 import { LoginDto } from './dto/login.dto.js';
 import { RegisterDto } from './dto/register.dto.js';
 
@@ -22,7 +22,7 @@ export class AuthService {
     private readonly jwtService: JwtService,
   ) {}
 
-  async register(dto: RegisterDto) {
+  async register(dto: RegisterDto): Promise<AuthTokenResponse> {
     const username = dto.username.toLowerCase();
     const existing = await this.prisma.user.findUnique({ where: { username } });
 
@@ -54,7 +54,7 @@ export class AuthService {
     }
   }
 
-  async login(dto: LoginDto) {
+  async login(dto: LoginDto): Promise<AuthTokenResponse> {
     const username = dto.username.toLowerCase();
     const user = await this.prisma.user.findUnique({ where: { username } });
 
@@ -71,7 +71,7 @@ export class AuthService {
     };
   }
 
-  async me(payload: JwtPayload) {
+  async me(payload: JwtPayload): Promise<PublicUser> {
     const user = await this.prisma.user.findUnique({
       where: { id: payload.sub },
       select: publicUserSelect,

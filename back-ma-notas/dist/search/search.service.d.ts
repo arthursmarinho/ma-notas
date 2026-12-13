@@ -1,9 +1,19 @@
+import { ConfigService } from '@nestjs/config';
+import { type MediaSearchCategory, type MediaSearchResponse } from '../common/media.types.js';
+import { RedisService } from '../redis/redis.service.js';
 export declare class SearchService {
-    Search(query: string): Promise<{
-        tracks: any;
-        albums: any;
-        books: any;
-        movies: any;
-        videos: any;
-    }>;
+    private readonly redis;
+    private readonly configService;
+    private readonly logger;
+    constructor(redis: RedisService, configService: ConfigService);
+    search(query: string, type?: MediaSearchCategory): Promise<MediaSearchResponse>;
+    private buildCacheKey;
+    private fetchProviders;
+    private searchBooks;
+    private searchMovies;
+    private searchSeries;
+    private searchTracks;
+    private searchAlbums;
+    private searchYoutube;
+    private fetchJson;
 }

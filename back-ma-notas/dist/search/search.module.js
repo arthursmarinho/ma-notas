@@ -13,6 +13,7 @@ SearchModule = __decorate([
     Module({
         controllers: [SearchController],
         providers: [SearchService],
+        exports: [SearchService],
     })
 ], SearchModule);
 export { SearchModule };

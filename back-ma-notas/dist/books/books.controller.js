@@ -10,7 +10,8 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
-import { Body, Controller, Post } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post } from '@nestjs/common';
+import { Public } from '../auth/decorators/public.decorator.js';
 import { BooksService } from './books.service.js';
 import { GetBookDto } from './dto/get-book.dto.js';
 let BooksController = class BooksController {
@@ -21,6 +22,9 @@ let BooksController = class BooksController {
     searchBooks(getBookDto) {
         return this.booksService.searchBook(getBookDto);
     }
+    getById(id) {
+        return this.booksService.getById(id);
+    }
 };
 __decorate([
     Post('search'),
@@ -29,6 +33,14 @@ __decorate([
     __metadata("design:paramtypes", [GetBookDto]),
     __metadata("design:returntype", void 0)
 ], BooksController.prototype, "searchBooks", null);
+__decorate([
+    Public(),
+    Get(':id'),
+    __param(0, Param('id')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], BooksController.prototype, "getById", null);
 BooksController = __decorate([
     Controller('books'),
     __metadata("design:paramtypes", [BooksService])

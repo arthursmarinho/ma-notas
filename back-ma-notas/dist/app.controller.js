@@ -9,29 +9,32 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 import { Controller, Get } from '@nestjs/common';
 import { AppService } from './app.service.js';
+import { Public } from './auth/decorators/public.decorator.js';
 let AppController = class AppController {
     appService;
     constructor(appService) {
         this.appService = appService;
     }
     getStatus() {
-        return 'Rodando';
+        return this.appService.getStatus();
     }
     getHealth() {
         return this.appService.getStatus();
     }
 };
 __decorate([
+    Public(),
     Get(),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", []),
-    __metadata("design:returntype", String)
+    __metadata("design:returntype", void 0)
 ], AppController.prototype, "getStatus", null);
 __decorate([
+    Public(),
     Get('health'),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", []),
-    __metadata("design:returntype", String)
+    __metadata("design:returntype", void 0)
 ], AppController.prototype, "getHealth", null);
 AppController = __decorate([
     Controller(),

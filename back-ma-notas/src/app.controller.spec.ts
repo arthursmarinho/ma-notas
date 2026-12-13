@@ -17,7 +17,7 @@ describe('AppController', () => {
   describe('root', () => {
     it('should return api status', () => {
       expect(appController.getStatus()).toEqual({
-        name: 'vivo-api',
+        name: 'ma-reviews-api',
         status: 'ok',
       });
     });

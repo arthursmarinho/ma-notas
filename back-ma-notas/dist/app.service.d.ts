@@ -1,3 +1,6 @@
 export declare class AppService {
-    getStatus(): string;
+    getStatus(): {
+        readonly name: "ma-reviews-api";
+        readonly status: "ok";
+    };
 }

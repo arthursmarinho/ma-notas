@@ -5,10 +5,16 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
     return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
 import { Module } from '@nestjs/common';
+import { MovieController } from './movie.controller.js';
+import { MovieService } from './movie.service.js';
 let MovieModule = class MovieModule {
 };
 MovieModule = __decorate([
-    Module({})
+    Module({
+        controllers: [MovieController],
+        providers: [MovieService],
+        exports: [MovieService],
+    })
 ], MovieModule);
 export { MovieModule };
 //# sourceMappingURL=movie.module.js.map

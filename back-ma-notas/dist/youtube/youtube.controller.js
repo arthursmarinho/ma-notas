@@ -10,16 +10,20 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
-import { Body, Controller, Post } from '@nestjs/common';
-import { YoutubeService } from './youtube.service.js';
+import { Body, Controller, Get, Param, Post } from '@nestjs/common';
+import { Public } from '../auth/decorators/public.decorator.js';
 import { GetYoutubeVideoDto } from './dto/search-youtube-video.dto.js';
+import { YoutubeService } from './youtube.service.js';
 let YoutubeController = class YoutubeController {
     youtubeService;
     constructor(youtubeService) {
         this.youtubeService = youtubeService;
     }
-    getYoutubeVideo(getYoutubeVideo) {
+    searchVideo(getYoutubeVideo) {
         return this.youtubeService.searchVideo(getYoutubeVideo);
+    }
+    getById(id) {
+        return this.youtubeService.getById(id);
     }
 };
 __decorate([
@@ -28,7 +32,15 @@ __decorate([
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [GetYoutubeVideoDto]),
     __metadata("design:returntype", void 0)
-], YoutubeController.prototype, "getYoutubeVideo", null);
+], YoutubeController.prototype, "searchVideo", null);
+__decorate([
+    Public(),
+    Get(':id'),
+    __param(0, Param('id')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], YoutubeController.prototype, "getById", null);
 YoutubeController = __decorate([
     Controller('youtube'),
     __metadata("design:paramtypes", [YoutubeService])

@@ -10,16 +10,23 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
-import { Body, Controller, Post } from '@nestjs/common';
-import { MovieService } from './movie.service.js';
+import { Body, Controller, Get, Param, Post } from '@nestjs/common';
+import { Public } from '../auth/decorators/public.decorator.js';
 import { GetMovieDto } from './dto/get-movie.dto.js';
+import { MovieService } from './movie.service.js';
 let MovieController = class MovieController {
     movieService;
     constructor(movieService) {
         this.movieService = movieService;
     }
-    SearchMovie(GetMovieDto) {
-        return this.movieService.searchMovie(GetMovieDto);
+    searchMovie(getMovieDto) {
+        return this.movieService.searchMovie(getMovieDto);
+    }
+    getSeriesById(id) {
+        return this.movieService.getSeriesById(id);
+    }
+    getMovieById(id) {
+        return this.movieService.getMovieById(id);
     }
 };
 __decorate([
@@ -28,7 +35,23 @@ __decorate([
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [GetMovieDto]),
     __metadata("design:returntype", void 0)
-], MovieController.prototype, "SearchMovie", null);
+], MovieController.prototype, "searchMovie", null);
+__decorate([
+    Public(),
+    Get('tv/:id'),
+    __param(0, Param('id')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], MovieController.prototype, "getSeriesById", null);
+__decorate([
+    Public(),
+    Get(':id'),
+    __param(0, Param('id')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], MovieController.prototype, "getMovieById", null);
 MovieController = __decorate([
     Controller('movie'),
     __metadata("design:paramtypes", [MovieService])

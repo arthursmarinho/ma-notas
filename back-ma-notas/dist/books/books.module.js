@@ -13,6 +13,7 @@ BooksModule = __decorate([
     Module({
         controllers: [BooksController],
         providers: [BooksService],
+        exports: [BooksService],
     })
 ], BooksModule);
 export { BooksModule };

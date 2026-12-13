@@ -2,7 +2,10 @@ import { Injectable } from '@nestjs/common';
 
 @Injectable()
 export class AppService {
-  getStatus(): string {
-    return 'OK';
+  getStatus() {
+    return {
+      name: 'ma-reviews-api',
+      status: 'ok',
+    } as const;
   }
 }

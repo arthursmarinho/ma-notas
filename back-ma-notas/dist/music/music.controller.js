@@ -10,16 +10,23 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
-import { Body, Controller, Post } from '@nestjs/common';
-import { MusicService } from './music.service.js';
+import { Body, Controller, Get, Param, Post } from '@nestjs/common';
+import { Public } from '../auth/decorators/public.decorator.js';
 import { GetMusicDto } from './dto/get-music.dto.js';
+import { MusicService } from './music.service.js';
 let MusicController = class MusicController {
     musicService;
     constructor(musicService) {
         this.musicService = musicService;
     }
-    SearchMusic(getMusicDto) {
+    searchMusic(getMusicDto) {
         return this.musicService.searchMusic(getMusicDto);
+    }
+    getAlbumById(id) {
+        return this.musicService.getAlbumById(id);
+    }
+    getTrackById(id) {
+        return this.musicService.getTrackById(id);
     }
 };
 __decorate([
@@ -28,7 +35,23 @@ __decorate([
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [GetMusicDto]),
     __metadata("design:returntype", void 0)
-], MusicController.prototype, "SearchMusic", null);
+], MusicController.prototype, "searchMusic", null);
+__decorate([
+    Public(),
+    Get('album/:id'),
+    __param(0, Param('id')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], MusicController.prototype, "getAlbumById", null);
+__decorate([
+    Public(),
+    Get('track/:id'),
+    __param(0, Param('id')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], MusicController.prototype, "getTrackById", null);
 MusicController = __decorate([
     Controller('music'),
     __metadata("design:paramtypes", [MusicService])
