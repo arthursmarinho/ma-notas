@@ -1,91 +1,251 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import {
+  type MediaSearchCategory,
+  type MediaSearchResponse,
+  type NormalizedMediaItem,
+} from '../common/media.types.js';
+import { RedisService } from '../redis/redis.service.js';
+import {
+  normalizeAlbums,
+  normalizeBooks,
+  normalizeMovies,
+  normalizeSeries,
+  normalizeTracks,
+  normalizeYoutube,
+} from './search.normalizers.js';
+
+const SEARCH_CACHE_TTL_SECONDS = 300;
+const SEARCH_CACHE_PREFIX = 'search:v1';
+const RESULTS_PER_PROVIDER = 5;
+
+type ProviderName =
+  | 'books'
+  | 'movies'
+  | 'series'
+  | 'tracks'
+  | 'albums'
+  | 'youtube';
+
+type ProviderResult = {
+  name: ProviderName;
+  items: NormalizedMediaItem[];
+};
 
 @Injectable()
 export class SearchService {
-  async Search(query: string, categories: string[]) {
-    const GOOGLE_API_KEY = process.env.GOOGLE_API_KEY;
-    const MOVIE_API_KEY = process.env.THE_MOVIE_DB_API_KEY;
-    const encodedQuery = encodeURIComponent(query);
+  private readonly logger = new Logger(SearchService.name);
 
-    const requests: { category: string; promise: Promise<Response> }[] = [];
+  constructor(
+    private readonly redis: RedisService,
+    private readonly configService: ConfigService,
+  ) {}
 
-    if (categories.includes('youtube')) {
-      requests.push({
-        category: 'youtube',
-        promise: fetch(
-          `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&q=${encodedQuery}&key=${GOOGLE_API_KEY}`,
-        ),
-      });
+  async search(
+    query: string,
+    type: MediaSearchCategory = 'all',
+  ): Promise<MediaSearchResponse> {
+    const normalizedQuery = query.trim();
+    const category = type || 'all';
+    const cacheKey = this.buildCacheKey(normalizedQuery, category);
+
+    const cached = await this.redis.getJson<MediaSearchResponse>(cacheKey);
+    if (cached) {
+      return {
+        ...cached,
+        cached: true,
+        providerErrors: cached.providerErrors ?? [],
+      };
     }
 
-    if (categories.includes('musics')) {
-      requests.push(
-        {
-          category: 'tracks',
-          promise: fetch(`https://api.deezer.com/search?q=${encodedQuery}`),
-        },
-        {
-          category: 'albums',
-          promise: fetch(
-            `https://api.deezer.com/search/album?q=${encodedQuery}`,
-          ),
-        },
+    const { results, providerErrors } = await this.fetchProviders(
+      normalizedQuery,
+      category,
+    );
+
+    const response: MediaSearchResponse = {
+      query: normalizedQuery,
+      category,
+      results,
+      cached: false,
+      providerErrors,
+    };
+
+    const shouldCache = results.length > 0 || providerErrors.length === 0;
+    if (shouldCache) {
+      await this.redis.setJson(cacheKey, response, SEARCH_CACHE_TTL_SECONDS);
+    }
+
+    return response;
+  }
+
+  private buildCacheKey(query: string, category: MediaSearchCategory): string {
+    const normalized = query.toLowerCase().replace(/\s+/g, ' ').trim();
+    return `${SEARCH_CACHE_PREFIX}:${category}:${encodeURIComponent(normalized)}`;
+  }
+
+  private async fetchProviders(
+    query: string,
+    category: MediaSearchCategory,
+  ): Promise<{
+    results: NormalizedMediaItem[];
+    providerErrors: string[];
+  }> {
+    const encodedQuery = encodeURIComponent(query);
+    const googleApiKey = this.configService.get<string>('GOOGLE_API_KEY') ?? '';
+    const tmdbApiKey =
+      this.configService.get<string>('THE_MOVIE_DB_API_KEY') ?? '';
+
+    const tasks: Array<() => Promise<ProviderResult>> = [];
+
+    if (category === 'all' || category === 'books') {
+      tasks.push(() => this.searchBooks(encodedQuery, googleApiKey));
+    }
+
+    if (category === 'all' || category === 'movies') {
+      tasks.push(() => this.searchMovies(encodedQuery, tmdbApiKey));
+      tasks.push(() => this.searchSeries(encodedQuery, tmdbApiKey));
+    }
+
+    if (category === 'all' || category === 'music') {
+      tasks.push(() => this.searchTracks(encodedQuery));
+      tasks.push(() => this.searchAlbums(encodedQuery));
+    }
+
+    if (category === 'all' || category === 'youtube') {
+      tasks.push(() => this.searchYoutube(encodedQuery, googleApiKey));
+    }
+
+    const settled = await Promise.allSettled(tasks.map((task) => task()));
+    const results: NormalizedMediaItem[] = [];
+    const providerErrors: string[] = [];
+
+    for (const outcome of settled) {
+      if (outcome.status === 'fulfilled') {
+        results.push(...outcome.value.items);
+        continue;
+      }
+
+      const message =
+        outcome.reason instanceof Error
+          ? outcome.reason.message
+          : String(outcome.reason);
+      providerErrors.push(message);
+      this.logger.warn(`Search provider failed: ${message}`);
+    }
+
+    return { results, providerErrors };
+  }
+
+  private async searchBooks(
+    encodedQuery: string,
+    apiKey: string,
+  ): Promise<ProviderResult> {
+    if (!apiKey) {
+      throw new Error('books: missing GOOGLE_API_KEY');
+    }
+
+    const data = await this.fetchJson<{ items?: unknown[] }>(
+      `https://www.googleapis.com/books/v1/volumes?q=${encodedQuery}&key=${apiKey}`,
+      'books',
+    );
+
+    return {
+      name: 'books',
+      items: normalizeBooks(data.items, RESULTS_PER_PROVIDER),
+    };
+  }
+
+  private async searchMovies(
+    encodedQuery: string,
+    apiKey: string,
+  ): Promise<ProviderResult> {
+    if (!apiKey) {
+      throw new Error('movies: missing THE_MOVIE_DB_API_KEY');
+    }
+
+    const data = await this.fetchJson<{ results?: unknown[] }>(
+      `https://api.themoviedb.org/3/search/movie?query=${encodedQuery}&language=pt-BR&api_key=${apiKey}`,
+      'movies',
+    );
+
+    return {
+      name: 'movies',
+      items: normalizeMovies(data.results, RESULTS_PER_PROVIDER),
+    };
+  }
+
+  private async searchSeries(
+    encodedQuery: string,
+    apiKey: string,
+  ): Promise<ProviderResult> {
+    if (!apiKey) {
+      throw new Error('series: missing THE_MOVIE_DB_API_KEY');
+    }
+
+    const data = await this.fetchJson<{ results?: unknown[] }>(
+      `https://api.themoviedb.org/3/search/tv?query=${encodedQuery}&language=pt-BR&api_key=${apiKey}`,
+      'series',
+    );
+
+    return {
+      name: 'series',
+      items: normalizeSeries(data.results, RESULTS_PER_PROVIDER),
+    };
+  }
+
+  private async searchTracks(encodedQuery: string): Promise<ProviderResult> {
+    const data = await this.fetchJson<{ data?: unknown[] }>(
+      `https://api.deezer.com/search?q=${encodedQuery}`,
+      'tracks',
+    );
+
+    return {
+      name: 'tracks',
+      items: normalizeTracks(data.data, RESULTS_PER_PROVIDER),
+    };
+  }
+
+  private async searchAlbums(encodedQuery: string): Promise<ProviderResult> {
+    const data = await this.fetchJson<{ data?: unknown[] }>(
+      `https://api.deezer.com/search/album?q=${encodedQuery}`,
+      'albums',
+    );
+
+    return {
+      name: 'albums',
+      items: normalizeAlbums(data.data, RESULTS_PER_PROVIDER),
+    };
+  }
+
+  private async searchYoutube(
+    encodedQuery: string,
+    apiKey: string,
+  ): Promise<ProviderResult> {
+    if (!apiKey) {
+      throw new Error('youtube: missing GOOGLE_API_KEY');
+    }
+
+    const data = await this.fetchJson<{ items?: unknown[] }>(
+      `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&q=${encodedQuery}&key=${apiKey}`,
+      'youtube',
+    );
+
+    return {
+      name: 'youtube',
+      items: normalizeYoutube(data.items, RESULTS_PER_PROVIDER),
+    };
+  }
+
+  private async fetchJson<T>(url: string, provider: ProviderName): Promise<T> {
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error(
+        `${provider} returned HTTP ${response.status} ${response.statusText}`,
       );
     }
 
-    if (categories.includes('movies')) {
-      requests.push({
-        category: 'movies',
-        promise: fetch(
-          `https://api.themoviedb.org/3/search/movie?query=${encodedQuery}&language=pt-BR&api_key=${MOVIE_API_KEY}`,
-        ),
-      });
-    }
-
-    if (categories.includes('books')) {
-      requests.push({
-        category: 'books',
-        promise: fetch(
-          `https://www.googleapis.com/books/v1/volumes?q=${encodedQuery}&key=${GOOGLE_API_KEY}`,
-        ),
-      });
-    }
-
-    const responses = await Promise.all(
-      requests.map(async (req) => ({
-        category: req.category,
-        data: await req.promise.then((res) => res.json()),
-      })),
-    );
-
-    const result: Record<string, any> = {
-      tracks: [],
-      albums: [],
-      books: [],
-      movies: [],
-      videos: [],
-    };
-
-    for (const res of responses) {
-      switch (res.category) {
-        case 'tracks':
-          result.tracks = (res.data.data || []).slice(0, 5);
-          break;
-        case 'albums':
-          result.albums = (res.data.data || []).slice(0, 5);
-          break;
-        case 'books':
-          result.books = (res.data.items || []).slice(0, 5);
-          break;
-        case 'movies':
-          result.movies = (res.data.results || []).slice(0, 5);
-          break;
-        case 'youtube':
-          result.videos = (res.data.items || []).slice(0, 5);
-          break;
-      }
-    }
-
-    return result;
+    return (await response.json()) as T;
   }
 }

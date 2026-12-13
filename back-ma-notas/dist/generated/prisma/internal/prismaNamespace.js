@@ -25,6 +25,8 @@ export const JsonNull = runtime.JsonNull;
 export const AnyNull = runtime.AnyNull;
 export const ModelName = {
     User: 'User',
+    MediaItem: 'MediaItem',
+    ShelfEntry: 'ShelfEntry',
     Review: 'Review'
 };
 export const TransactionIsolationLevel = runtime.makeStrictEnum({
@@ -36,15 +38,40 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export const UserScalarFieldEnum = {
     id: 'id',
     username: 'username',
-    password: 'password'
+    password: 'password',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+export const MediaItemScalarFieldEnum = {
+    id: 'id',
+    type: 'type',
+    externalId: 'externalId',
+    title: 'title',
+    description: 'description',
+    imageUrl: 'imageUrl',
+    creator: 'creator',
+    releaseDate: 'releaseDate',
+    externalRating: 'externalRating',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+export const ShelfEntryScalarFieldEnum = {
+    id: 'id',
+    status: 'status',
+    userId: 'userId',
+    mediaItemId: 'mediaItemId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt',
+    completedAt: 'completedAt'
 };
 export const ReviewScalarFieldEnum = {
     id: 'id',
-    title: 'title',
     score: 'score',
-    review: 'review',
-    date: 'date',
-    userId: 'userId'
+    body: 'body',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt',
+    userId: 'userId',
+    mediaItemId: 'mediaItemId'
 };
 export const SortOrder = {
     asc: 'asc',
@@ -53,6 +80,10 @@ export const SortOrder = {
 export const QueryMode = {
     default: 'default',
     insensitive: 'insensitive'
+};
+export const NullsOrder = {
+    first: 'first',
+    last: 'last'
 };
 export const defineExtension = runtime.Extensions.defineExtension;
 //# sourceMappingURL=prismaNamespace.js.map

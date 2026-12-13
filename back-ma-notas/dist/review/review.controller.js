@@ -10,34 +10,65 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
-import { Body, Controller, Get, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, ParseIntPipe, Post, Put, Query, } from '@nestjs/common';
+import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
+import { Public } from '../auth/decorators/public.decorator.js';
 import { CreateReviewDto } from './dto/create-review.dto.js';
+import { ListReviewsQueryDto } from './dto/list-reviews-query.dto.js';
+import { UpdateReviewDto } from './dto/update-review.dto.js';
 import { ReviewService } from './review.service.js';
 let ReviewController = class ReviewController {
     reviewService;
     constructor(reviewService) {
         this.reviewService = reviewService;
     }
-    create(createReviewDto) {
-        return this.reviewService.PostReview(createReviewDto);
+    create(user, createReviewDto) {
+        return this.reviewService.createReview(user.sub, createReviewDto);
     }
-    getAll() {
-        return this.reviewService.getAllReviews();
+    list(query) {
+        return this.reviewService.listReviews(query);
+    }
+    update(user, id, updateReviewDto) {
+        return this.reviewService.updateReview(user.sub, id, updateReviewDto);
+    }
+    async remove(user, id) {
+        await this.reviewService.deleteReview(user.sub, id);
     }
 };
 __decorate([
-    Post('new-review'),
-    __param(0, Body()),
+    Post(),
+    __param(0, CurrentUser()),
+    __param(1, Body()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [CreateReviewDto]),
+    __metadata("design:paramtypes", [Object, CreateReviewDto]),
     __metadata("design:returntype", void 0)
 ], ReviewController.prototype, "create", null);
 __decorate([
+    Public(),
     Get(),
+    __param(0, Query()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", []),
+    __metadata("design:paramtypes", [ListReviewsQueryDto]),
     __metadata("design:returntype", void 0)
-], ReviewController.prototype, "getAll", null);
+], ReviewController.prototype, "list", null);
+__decorate([
+    Put(':id'),
+    __param(0, CurrentUser()),
+    __param(1, Param('id', ParseIntPipe)),
+    __param(2, Body()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, Number, UpdateReviewDto]),
+    __metadata("design:returntype", void 0)
+], ReviewController.prototype, "update", null);
+__decorate([
+    Delete(':id'),
+    HttpCode(HttpStatus.NO_CONTENT),
+    __param(0, CurrentUser()),
+    __param(1, Param('id', ParseIntPipe)),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, Number]),
+    __metadata("design:returntype", Promise)
+], ReviewController.prototype, "remove", null);
 ReviewController = __decorate([
     Controller('review'),
     __metadata("design:paramtypes", [ReviewService])

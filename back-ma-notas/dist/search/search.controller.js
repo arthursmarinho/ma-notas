@@ -11,27 +11,26 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
 import { Controller, Get, Query } from '@nestjs/common';
+import { Public } from '../auth/decorators/public.decorator.js';
+import { SearchQueryDto } from './dto/search-query.dto.js';
 import { SearchService } from './search.service.js';
 let SearchController = class SearchController {
     searchService;
     constructor(searchService) {
         this.searchService = searchService;
     }
-    SearchAll(query, categories = ['youtube']) {
-        const categoriesArray = Array.isArray(categories)
-            ? categories
-            : [categories];
-        return this.searchService.Search(query, categoriesArray);
+    searchAll(query) {
+        return this.searchService.search(query.q, query.type ?? 'all');
     }
 };
 __decorate([
+    Public(),
     Get(),
-    __param(0, Query('q')),
-    __param(1, Query('categories')),
+    __param(0, Query()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, Object]),
+    __metadata("design:paramtypes", [SearchQueryDto]),
     __metadata("design:returntype", void 0)
-], SearchController.prototype, "SearchAll", null);
+], SearchController.prototype, "searchAll", null);
 SearchController = __decorate([
     Controller('search'),
     __metadata("design:paramtypes", [SearchService])

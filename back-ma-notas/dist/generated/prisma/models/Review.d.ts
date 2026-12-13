@@ -10,68 +10,82 @@ export type AggregateReview = {
 };
 export type ReviewAvgAggregateOutputType = {
     id: number | null;
+    score: number | null;
     userId: number | null;
+    mediaItemId: number | null;
 };
 export type ReviewSumAggregateOutputType = {
     id: number | null;
+    score: number | null;
     userId: number | null;
+    mediaItemId: number | null;
 };
 export type ReviewMinAggregateOutputType = {
     id: number | null;
-    title: string | null;
-    score: string | null;
-    review: string | null;
-    date: Date | null;
+    score: number | null;
+    body: string | null;
+    createdAt: Date | null;
+    updatedAt: Date | null;
     userId: number | null;
+    mediaItemId: number | null;
 };
 export type ReviewMaxAggregateOutputType = {
     id: number | null;
-    title: string | null;
-    score: string | null;
-    review: string | null;
-    date: Date | null;
+    score: number | null;
+    body: string | null;
+    createdAt: Date | null;
+    updatedAt: Date | null;
     userId: number | null;
+    mediaItemId: number | null;
 };
 export type ReviewCountAggregateOutputType = {
     id: number;
-    title: number;
     score: number;
-    review: number;
-    date: number;
+    body: number;
+    createdAt: number;
+    updatedAt: number;
     userId: number;
+    mediaItemId: number;
     _all: number;
 };
 export type ReviewAvgAggregateInputType = {
     id?: true;
+    score?: true;
     userId?: true;
+    mediaItemId?: true;
 };
 export type ReviewSumAggregateInputType = {
     id?: true;
+    score?: true;
     userId?: true;
+    mediaItemId?: true;
 };
 export type ReviewMinAggregateInputType = {
     id?: true;
-    title?: true;
     score?: true;
-    review?: true;
-    date?: true;
+    body?: true;
+    createdAt?: true;
+    updatedAt?: true;
     userId?: true;
+    mediaItemId?: true;
 };
 export type ReviewMaxAggregateInputType = {
     id?: true;
-    title?: true;
     score?: true;
-    review?: true;
-    date?: true;
+    body?: true;
+    createdAt?: true;
+    updatedAt?: true;
     userId?: true;
+    mediaItemId?: true;
 };
 export type ReviewCountAggregateInputType = {
     id?: true;
-    title?: true;
     score?: true;
-    review?: true;
-    date?: true;
+    body?: true;
+    createdAt?: true;
+    updatedAt?: true;
     userId?: true;
+    mediaItemId?: true;
     _all?: true;
 };
 export type ReviewAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -104,11 +118,12 @@ export type ReviewGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 };
 export type ReviewGroupByOutputType = {
     id: number;
-    title: string;
-    score: string;
-    review: string;
-    date: Date;
+    score: number;
+    body: string;
+    createdAt: Date;
+    updatedAt: Date;
     userId: number;
+    mediaItemId: number;
     _count: ReviewCountAggregateOutputType | null;
     _avg: ReviewAvgAggregateOutputType | null;
     _sum: ReviewSumAggregateOutputType | null;
@@ -123,41 +138,49 @@ export type ReviewWhereInput = {
     OR?: Prisma.ReviewWhereInput[];
     NOT?: Prisma.ReviewWhereInput | Prisma.ReviewWhereInput[];
     id?: Prisma.IntFilter<"Review"> | number;
-    title?: Prisma.StringFilter<"Review"> | string;
-    score?: Prisma.StringFilter<"Review"> | string;
-    review?: Prisma.StringFilter<"Review"> | string;
-    date?: Prisma.DateTimeFilter<"Review"> | Date | string;
+    score?: Prisma.IntFilter<"Review"> | number;
+    body?: Prisma.StringFilter<"Review"> | string;
+    createdAt?: Prisma.DateTimeFilter<"Review"> | Date | string;
+    updatedAt?: Prisma.DateTimeFilter<"Review"> | Date | string;
     userId?: Prisma.IntFilter<"Review"> | number;
+    mediaItemId?: Prisma.IntFilter<"Review"> | number;
     user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>;
+    mediaItem?: Prisma.XOR<Prisma.MediaItemScalarRelationFilter, Prisma.MediaItemWhereInput>;
 };
 export type ReviewOrderByWithRelationInput = {
     id?: Prisma.SortOrder;
-    title?: Prisma.SortOrder;
     score?: Prisma.SortOrder;
-    review?: Prisma.SortOrder;
-    date?: Prisma.SortOrder;
+    body?: Prisma.SortOrder;
+    createdAt?: Prisma.SortOrder;
+    updatedAt?: Prisma.SortOrder;
     userId?: Prisma.SortOrder;
+    mediaItemId?: Prisma.SortOrder;
     user?: Prisma.UserOrderByWithRelationInput;
+    mediaItem?: Prisma.MediaItemOrderByWithRelationInput;
 };
 export type ReviewWhereUniqueInput = Prisma.AtLeast<{
     id?: number;
+    userId_mediaItemId?: Prisma.ReviewUserIdMediaItemIdCompoundUniqueInput;
     AND?: Prisma.ReviewWhereInput | Prisma.ReviewWhereInput[];
     OR?: Prisma.ReviewWhereInput[];
     NOT?: Prisma.ReviewWhereInput | Prisma.ReviewWhereInput[];
-    title?: Prisma.StringFilter<"Review"> | string;
-    score?: Prisma.StringFilter<"Review"> | string;
-    review?: Prisma.StringFilter<"Review"> | string;
-    date?: Prisma.DateTimeFilter<"Review"> | Date | string;
+    score?: Prisma.IntFilter<"Review"> | number;
+    body?: Prisma.StringFilter<"Review"> | string;
+    createdAt?: Prisma.DateTimeFilter<"Review"> | Date | string;
+    updatedAt?: Prisma.DateTimeFilter<"Review"> | Date | string;
     userId?: Prisma.IntFilter<"Review"> | number;
+    mediaItemId?: Prisma.IntFilter<"Review"> | number;
     user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>;
-}, "id">;
+    mediaItem?: Prisma.XOR<Prisma.MediaItemScalarRelationFilter, Prisma.MediaItemWhereInput>;
+}, "id" | "userId_mediaItemId">;
 export type ReviewOrderByWithAggregationInput = {
     id?: Prisma.SortOrder;
-    title?: Prisma.SortOrder;
     score?: Prisma.SortOrder;
-    review?: Prisma.SortOrder;
-    date?: Prisma.SortOrder;
+    body?: Prisma.SortOrder;
+    createdAt?: Prisma.SortOrder;
+    updatedAt?: Prisma.SortOrder;
     userId?: Prisma.SortOrder;
+    mediaItemId?: Prisma.SortOrder;
     _count?: Prisma.ReviewCountOrderByAggregateInput;
     _avg?: Prisma.ReviewAvgOrderByAggregateInput;
     _max?: Prisma.ReviewMaxOrderByAggregateInput;
@@ -169,63 +192,70 @@ export type ReviewScalarWhereWithAggregatesInput = {
     OR?: Prisma.ReviewScalarWhereWithAggregatesInput[];
     NOT?: Prisma.ReviewScalarWhereWithAggregatesInput | Prisma.ReviewScalarWhereWithAggregatesInput[];
     id?: Prisma.IntWithAggregatesFilter<"Review"> | number;
-    title?: Prisma.StringWithAggregatesFilter<"Review"> | string;
-    score?: Prisma.StringWithAggregatesFilter<"Review"> | string;
-    review?: Prisma.StringWithAggregatesFilter<"Review"> | string;
-    date?: Prisma.DateTimeWithAggregatesFilter<"Review"> | Date | string;
+    score?: Prisma.IntWithAggregatesFilter<"Review"> | number;
+    body?: Prisma.StringWithAggregatesFilter<"Review"> | string;
+    createdAt?: Prisma.DateTimeWithAggregatesFilter<"Review"> | Date | string;
+    updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Review"> | Date | string;
     userId?: Prisma.IntWithAggregatesFilter<"Review"> | number;
+    mediaItemId?: Prisma.IntWithAggregatesFilter<"Review"> | number;
 };
 export type ReviewCreateInput = {
-    title: string;
-    score: string;
-    review: string;
-    date?: Date | string;
+    score: number;
+    body: string;
+    createdAt?: Date | string;
+    updatedAt?: Date | string;
     user: Prisma.UserCreateNestedOneWithoutReviewsInput;
+    mediaItem: Prisma.MediaItemCreateNestedOneWithoutReviewsInput;
 };
 export type ReviewUncheckedCreateInput = {
     id?: number;
-    title: string;
-    score: string;
-    review: string;
-    date?: Date | string;
+    score: number;
+    body: string;
+    createdAt?: Date | string;
+    updatedAt?: Date | string;
     userId: number;
+    mediaItemId: number;
 };
 export type ReviewUpdateInput = {
-    title?: Prisma.StringFieldUpdateOperationsInput | string;
-    score?: Prisma.StringFieldUpdateOperationsInput | string;
-    review?: Prisma.StringFieldUpdateOperationsInput | string;
-    date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    score?: Prisma.IntFieldUpdateOperationsInput | number;
+    body?: Prisma.StringFieldUpdateOperationsInput | string;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     user?: Prisma.UserUpdateOneRequiredWithoutReviewsNestedInput;
+    mediaItem?: Prisma.MediaItemUpdateOneRequiredWithoutReviewsNestedInput;
 };
 export type ReviewUncheckedUpdateInput = {
     id?: Prisma.IntFieldUpdateOperationsInput | number;
-    title?: Prisma.StringFieldUpdateOperationsInput | string;
-    score?: Prisma.StringFieldUpdateOperationsInput | string;
-    review?: Prisma.StringFieldUpdateOperationsInput | string;
-    date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    score?: Prisma.IntFieldUpdateOperationsInput | number;
+    body?: Prisma.StringFieldUpdateOperationsInput | string;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     userId?: Prisma.IntFieldUpdateOperationsInput | number;
+    mediaItemId?: Prisma.IntFieldUpdateOperationsInput | number;
 };
 export type ReviewCreateManyInput = {
     id?: number;
-    title: string;
-    score: string;
-    review: string;
-    date?: Date | string;
+    score: number;
+    body: string;
+    createdAt?: Date | string;
+    updatedAt?: Date | string;
     userId: number;
+    mediaItemId: number;
 };
 export type ReviewUpdateManyMutationInput = {
-    title?: Prisma.StringFieldUpdateOperationsInput | string;
-    score?: Prisma.StringFieldUpdateOperationsInput | string;
-    review?: Prisma.StringFieldUpdateOperationsInput | string;
-    date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    score?: Prisma.IntFieldUpdateOperationsInput | number;
+    body?: Prisma.StringFieldUpdateOperationsInput | string;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
 export type ReviewUncheckedUpdateManyInput = {
     id?: Prisma.IntFieldUpdateOperationsInput | number;
-    title?: Prisma.StringFieldUpdateOperationsInput | string;
-    score?: Prisma.StringFieldUpdateOperationsInput | string;
-    review?: Prisma.StringFieldUpdateOperationsInput | string;
-    date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    score?: Prisma.IntFieldUpdateOperationsInput | number;
+    body?: Prisma.StringFieldUpdateOperationsInput | string;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     userId?: Prisma.IntFieldUpdateOperationsInput | number;
+    mediaItemId?: Prisma.IntFieldUpdateOperationsInput | number;
 };
 export type ReviewListRelationFilter = {
     every?: Prisma.ReviewWhereInput;
@@ -235,37 +265,48 @@ export type ReviewListRelationFilter = {
 export type ReviewOrderByRelationAggregateInput = {
     _count?: Prisma.SortOrder;
 };
+export type ReviewUserIdMediaItemIdCompoundUniqueInput = {
+    userId: number;
+    mediaItemId: number;
+};
 export type ReviewCountOrderByAggregateInput = {
     id?: Prisma.SortOrder;
-    title?: Prisma.SortOrder;
     score?: Prisma.SortOrder;
-    review?: Prisma.SortOrder;
-    date?: Prisma.SortOrder;
+    body?: Prisma.SortOrder;
+    createdAt?: Prisma.SortOrder;
+    updatedAt?: Prisma.SortOrder;
     userId?: Prisma.SortOrder;
+    mediaItemId?: Prisma.SortOrder;
 };
 export type ReviewAvgOrderByAggregateInput = {
     id?: Prisma.SortOrder;
+    score?: Prisma.SortOrder;
     userId?: Prisma.SortOrder;
+    mediaItemId?: Prisma.SortOrder;
 };
 export type ReviewMaxOrderByAggregateInput = {
     id?: Prisma.SortOrder;
-    title?: Prisma.SortOrder;
     score?: Prisma.SortOrder;
-    review?: Prisma.SortOrder;
-    date?: Prisma.SortOrder;
+    body?: Prisma.SortOrder;
+    createdAt?: Prisma.SortOrder;
+    updatedAt?: Prisma.SortOrder;
     userId?: Prisma.SortOrder;
+    mediaItemId?: Prisma.SortOrder;
 };
 export type ReviewMinOrderByAggregateInput = {
     id?: Prisma.SortOrder;
-    title?: Prisma.SortOrder;
     score?: Prisma.SortOrder;
-    review?: Prisma.SortOrder;
-    date?: Prisma.SortOrder;
+    body?: Prisma.SortOrder;
+    createdAt?: Prisma.SortOrder;
+    updatedAt?: Prisma.SortOrder;
     userId?: Prisma.SortOrder;
+    mediaItemId?: Prisma.SortOrder;
 };
 export type ReviewSumOrderByAggregateInput = {
     id?: Prisma.SortOrder;
+    score?: Prisma.SortOrder;
     userId?: Prisma.SortOrder;
+    mediaItemId?: Prisma.SortOrder;
 };
 export type ReviewCreateNestedManyWithoutUserInput = {
     create?: Prisma.XOR<Prisma.ReviewCreateWithoutUserInput, Prisma.ReviewUncheckedCreateWithoutUserInput> | Prisma.ReviewCreateWithoutUserInput[] | Prisma.ReviewUncheckedCreateWithoutUserInput[];
@@ -305,21 +346,58 @@ export type ReviewUncheckedUpdateManyWithoutUserNestedInput = {
     updateMany?: Prisma.ReviewUpdateManyWithWhereWithoutUserInput | Prisma.ReviewUpdateManyWithWhereWithoutUserInput[];
     deleteMany?: Prisma.ReviewScalarWhereInput | Prisma.ReviewScalarWhereInput[];
 };
-export type DateTimeFieldUpdateOperationsInput = {
-    set?: Date | string;
+export type ReviewCreateNestedManyWithoutMediaItemInput = {
+    create?: Prisma.XOR<Prisma.ReviewCreateWithoutMediaItemInput, Prisma.ReviewUncheckedCreateWithoutMediaItemInput> | Prisma.ReviewCreateWithoutMediaItemInput[] | Prisma.ReviewUncheckedCreateWithoutMediaItemInput[];
+    connectOrCreate?: Prisma.ReviewCreateOrConnectWithoutMediaItemInput | Prisma.ReviewCreateOrConnectWithoutMediaItemInput[];
+    createMany?: Prisma.ReviewCreateManyMediaItemInputEnvelope;
+    connect?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[];
+};
+export type ReviewUncheckedCreateNestedManyWithoutMediaItemInput = {
+    create?: Prisma.XOR<Prisma.ReviewCreateWithoutMediaItemInput, Prisma.ReviewUncheckedCreateWithoutMediaItemInput> | Prisma.ReviewCreateWithoutMediaItemInput[] | Prisma.ReviewUncheckedCreateWithoutMediaItemInput[];
+    connectOrCreate?: Prisma.ReviewCreateOrConnectWithoutMediaItemInput | Prisma.ReviewCreateOrConnectWithoutMediaItemInput[];
+    createMany?: Prisma.ReviewCreateManyMediaItemInputEnvelope;
+    connect?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[];
+};
+export type ReviewUpdateManyWithoutMediaItemNestedInput = {
+    create?: Prisma.XOR<Prisma.ReviewCreateWithoutMediaItemInput, Prisma.ReviewUncheckedCreateWithoutMediaItemInput> | Prisma.ReviewCreateWithoutMediaItemInput[] | Prisma.ReviewUncheckedCreateWithoutMediaItemInput[];
+    connectOrCreate?: Prisma.ReviewCreateOrConnectWithoutMediaItemInput | Prisma.ReviewCreateOrConnectWithoutMediaItemInput[];
+    upsert?: Prisma.ReviewUpsertWithWhereUniqueWithoutMediaItemInput | Prisma.ReviewUpsertWithWhereUniqueWithoutMediaItemInput[];
+    createMany?: Prisma.ReviewCreateManyMediaItemInputEnvelope;
+    set?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[];
+    disconnect?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[];
+    delete?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[];
+    connect?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[];
+    update?: Prisma.ReviewUpdateWithWhereUniqueWithoutMediaItemInput | Prisma.ReviewUpdateWithWhereUniqueWithoutMediaItemInput[];
+    updateMany?: Prisma.ReviewUpdateManyWithWhereWithoutMediaItemInput | Prisma.ReviewUpdateManyWithWhereWithoutMediaItemInput[];
+    deleteMany?: Prisma.ReviewScalarWhereInput | Prisma.ReviewScalarWhereInput[];
+};
+export type ReviewUncheckedUpdateManyWithoutMediaItemNestedInput = {
+    create?: Prisma.XOR<Prisma.ReviewCreateWithoutMediaItemInput, Prisma.ReviewUncheckedCreateWithoutMediaItemInput> | Prisma.ReviewCreateWithoutMediaItemInput[] | Prisma.ReviewUncheckedCreateWithoutMediaItemInput[];
+    connectOrCreate?: Prisma.ReviewCreateOrConnectWithoutMediaItemInput | Prisma.ReviewCreateOrConnectWithoutMediaItemInput[];
+    upsert?: Prisma.ReviewUpsertWithWhereUniqueWithoutMediaItemInput | Prisma.ReviewUpsertWithWhereUniqueWithoutMediaItemInput[];
+    createMany?: Prisma.ReviewCreateManyMediaItemInputEnvelope;
+    set?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[];
+    disconnect?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[];
+    delete?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[];
+    connect?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[];
+    update?: Prisma.ReviewUpdateWithWhereUniqueWithoutMediaItemInput | Prisma.ReviewUpdateWithWhereUniqueWithoutMediaItemInput[];
+    updateMany?: Prisma.ReviewUpdateManyWithWhereWithoutMediaItemInput | Prisma.ReviewUpdateManyWithWhereWithoutMediaItemInput[];
+    deleteMany?: Prisma.ReviewScalarWhereInput | Prisma.ReviewScalarWhereInput[];
 };
 export type ReviewCreateWithoutUserInput = {
-    title: string;
-    score: string;
-    review: string;
-    date?: Date | string;
+    score: number;
+    body: string;
+    createdAt?: Date | string;
+    updatedAt?: Date | string;
+    mediaItem: Prisma.MediaItemCreateNestedOneWithoutReviewsInput;
 };
 export type ReviewUncheckedCreateWithoutUserInput = {
     id?: number;
-    title: string;
-    score: string;
-    review: string;
-    date?: Date | string;
+    score: number;
+    body: string;
+    createdAt?: Date | string;
+    updatedAt?: Date | string;
+    mediaItemId: number;
 };
 export type ReviewCreateOrConnectWithoutUserInput = {
     where: Prisma.ReviewWhereUniqueInput;
@@ -347,96 +425,180 @@ export type ReviewScalarWhereInput = {
     OR?: Prisma.ReviewScalarWhereInput[];
     NOT?: Prisma.ReviewScalarWhereInput | Prisma.ReviewScalarWhereInput[];
     id?: Prisma.IntFilter<"Review"> | number;
-    title?: Prisma.StringFilter<"Review"> | string;
-    score?: Prisma.StringFilter<"Review"> | string;
-    review?: Prisma.StringFilter<"Review"> | string;
-    date?: Prisma.DateTimeFilter<"Review"> | Date | string;
+    score?: Prisma.IntFilter<"Review"> | number;
+    body?: Prisma.StringFilter<"Review"> | string;
+    createdAt?: Prisma.DateTimeFilter<"Review"> | Date | string;
+    updatedAt?: Prisma.DateTimeFilter<"Review"> | Date | string;
     userId?: Prisma.IntFilter<"Review"> | number;
+    mediaItemId?: Prisma.IntFilter<"Review"> | number;
+};
+export type ReviewCreateWithoutMediaItemInput = {
+    score: number;
+    body: string;
+    createdAt?: Date | string;
+    updatedAt?: Date | string;
+    user: Prisma.UserCreateNestedOneWithoutReviewsInput;
+};
+export type ReviewUncheckedCreateWithoutMediaItemInput = {
+    id?: number;
+    score: number;
+    body: string;
+    createdAt?: Date | string;
+    updatedAt?: Date | string;
+    userId: number;
+};
+export type ReviewCreateOrConnectWithoutMediaItemInput = {
+    where: Prisma.ReviewWhereUniqueInput;
+    create: Prisma.XOR<Prisma.ReviewCreateWithoutMediaItemInput, Prisma.ReviewUncheckedCreateWithoutMediaItemInput>;
+};
+export type ReviewCreateManyMediaItemInputEnvelope = {
+    data: Prisma.ReviewCreateManyMediaItemInput | Prisma.ReviewCreateManyMediaItemInput[];
+    skipDuplicates?: boolean;
+};
+export type ReviewUpsertWithWhereUniqueWithoutMediaItemInput = {
+    where: Prisma.ReviewWhereUniqueInput;
+    update: Prisma.XOR<Prisma.ReviewUpdateWithoutMediaItemInput, Prisma.ReviewUncheckedUpdateWithoutMediaItemInput>;
+    create: Prisma.XOR<Prisma.ReviewCreateWithoutMediaItemInput, Prisma.ReviewUncheckedCreateWithoutMediaItemInput>;
+};
+export type ReviewUpdateWithWhereUniqueWithoutMediaItemInput = {
+    where: Prisma.ReviewWhereUniqueInput;
+    data: Prisma.XOR<Prisma.ReviewUpdateWithoutMediaItemInput, Prisma.ReviewUncheckedUpdateWithoutMediaItemInput>;
+};
+export type ReviewUpdateManyWithWhereWithoutMediaItemInput = {
+    where: Prisma.ReviewScalarWhereInput;
+    data: Prisma.XOR<Prisma.ReviewUpdateManyMutationInput, Prisma.ReviewUncheckedUpdateManyWithoutMediaItemInput>;
 };
 export type ReviewCreateManyUserInput = {
     id?: number;
-    title: string;
-    score: string;
-    review: string;
-    date?: Date | string;
+    score: number;
+    body: string;
+    createdAt?: Date | string;
+    updatedAt?: Date | string;
+    mediaItemId: number;
 };
 export type ReviewUpdateWithoutUserInput = {
-    title?: Prisma.StringFieldUpdateOperationsInput | string;
-    score?: Prisma.StringFieldUpdateOperationsInput | string;
-    review?: Prisma.StringFieldUpdateOperationsInput | string;
-    date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    score?: Prisma.IntFieldUpdateOperationsInput | number;
+    body?: Prisma.StringFieldUpdateOperationsInput | string;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    mediaItem?: Prisma.MediaItemUpdateOneRequiredWithoutReviewsNestedInput;
 };
 export type ReviewUncheckedUpdateWithoutUserInput = {
     id?: Prisma.IntFieldUpdateOperationsInput | number;
-    title?: Prisma.StringFieldUpdateOperationsInput | string;
-    score?: Prisma.StringFieldUpdateOperationsInput | string;
-    review?: Prisma.StringFieldUpdateOperationsInput | string;
-    date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    score?: Prisma.IntFieldUpdateOperationsInput | number;
+    body?: Prisma.StringFieldUpdateOperationsInput | string;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    mediaItemId?: Prisma.IntFieldUpdateOperationsInput | number;
 };
 export type ReviewUncheckedUpdateManyWithoutUserInput = {
     id?: Prisma.IntFieldUpdateOperationsInput | number;
-    title?: Prisma.StringFieldUpdateOperationsInput | string;
-    score?: Prisma.StringFieldUpdateOperationsInput | string;
-    review?: Prisma.StringFieldUpdateOperationsInput | string;
-    date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    score?: Prisma.IntFieldUpdateOperationsInput | number;
+    body?: Prisma.StringFieldUpdateOperationsInput | string;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    mediaItemId?: Prisma.IntFieldUpdateOperationsInput | number;
+};
+export type ReviewCreateManyMediaItemInput = {
+    id?: number;
+    score: number;
+    body: string;
+    createdAt?: Date | string;
+    updatedAt?: Date | string;
+    userId: number;
+};
+export type ReviewUpdateWithoutMediaItemInput = {
+    score?: Prisma.IntFieldUpdateOperationsInput | number;
+    body?: Prisma.StringFieldUpdateOperationsInput | string;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    user?: Prisma.UserUpdateOneRequiredWithoutReviewsNestedInput;
+};
+export type ReviewUncheckedUpdateWithoutMediaItemInput = {
+    id?: Prisma.IntFieldUpdateOperationsInput | number;
+    score?: Prisma.IntFieldUpdateOperationsInput | number;
+    body?: Prisma.StringFieldUpdateOperationsInput | string;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    userId?: Prisma.IntFieldUpdateOperationsInput | number;
+};
+export type ReviewUncheckedUpdateManyWithoutMediaItemInput = {
+    id?: Prisma.IntFieldUpdateOperationsInput | number;
+    score?: Prisma.IntFieldUpdateOperationsInput | number;
+    body?: Prisma.StringFieldUpdateOperationsInput | string;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    userId?: Prisma.IntFieldUpdateOperationsInput | number;
 };
 export type ReviewSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
-    title?: boolean;
     score?: boolean;
-    review?: boolean;
-    date?: boolean;
+    body?: boolean;
+    createdAt?: boolean;
+    updatedAt?: boolean;
     userId?: boolean;
+    mediaItemId?: boolean;
     user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+    mediaItem?: boolean | Prisma.MediaItemDefaultArgs<ExtArgs>;
 }, ExtArgs["result"]["review"]>;
 export type ReviewSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
-    title?: boolean;
     score?: boolean;
-    review?: boolean;
-    date?: boolean;
+    body?: boolean;
+    createdAt?: boolean;
+    updatedAt?: boolean;
     userId?: boolean;
+    mediaItemId?: boolean;
     user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+    mediaItem?: boolean | Prisma.MediaItemDefaultArgs<ExtArgs>;
 }, ExtArgs["result"]["review"]>;
 export type ReviewSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
-    title?: boolean;
     score?: boolean;
-    review?: boolean;
-    date?: boolean;
+    body?: boolean;
+    createdAt?: boolean;
+    updatedAt?: boolean;
     userId?: boolean;
+    mediaItemId?: boolean;
     user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+    mediaItem?: boolean | Prisma.MediaItemDefaultArgs<ExtArgs>;
 }, ExtArgs["result"]["review"]>;
 export type ReviewSelectScalar = {
     id?: boolean;
-    title?: boolean;
     score?: boolean;
-    review?: boolean;
-    date?: boolean;
+    body?: boolean;
+    createdAt?: boolean;
+    updatedAt?: boolean;
     userId?: boolean;
+    mediaItemId?: boolean;
 };
-export type ReviewOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "score" | "review" | "date" | "userId", ExtArgs["result"]["review"]>;
+export type ReviewOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "score" | "body" | "createdAt" | "updatedAt" | "userId" | "mediaItemId", ExtArgs["result"]["review"]>;
 export type ReviewInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+    mediaItem?: boolean | Prisma.MediaItemDefaultArgs<ExtArgs>;
 };
 export type ReviewIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+    mediaItem?: boolean | Prisma.MediaItemDefaultArgs<ExtArgs>;
 };
 export type ReviewIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+    mediaItem?: boolean | Prisma.MediaItemDefaultArgs<ExtArgs>;
 };
 export type $ReviewPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     name: "Review";
     objects: {
         user: Prisma.$UserPayload<ExtArgs>;
+        mediaItem: Prisma.$MediaItemPayload<ExtArgs>;
     };
     scalars: runtime.Types.Extensions.GetPayloadResult<{
         id: number;
-        title: string;
-        score: string;
-        review: string;
-        date: Date;
+        score: number;
+        body: string;
+        createdAt: Date;
+        updatedAt: Date;
         userId: number;
+        mediaItemId: number;
     }, ExtArgs["result"]["review"]>;
     composites: {};
 };
@@ -490,17 +652,19 @@ export interface ReviewDelegate<ExtArgs extends runtime.Types.Extensions.Interna
 export interface Prisma__ReviewClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise";
     user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>;
+    mediaItem<T extends Prisma.MediaItemDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MediaItemDefaultArgs<ExtArgs>>): Prisma.Prisma__MediaItemClient<runtime.Types.Result.GetResult<Prisma.$MediaItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>;
     then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): runtime.Types.Utils.JsPromise<TResult1 | TResult2>;
     catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): runtime.Types.Utils.JsPromise<T | TResult>;
     finally(onfinally?: (() => void) | undefined | null): runtime.Types.Utils.JsPromise<T>;
 }
 export interface ReviewFieldRefs {
     readonly id: Prisma.FieldRef<"Review", 'Int'>;
-    readonly title: Prisma.FieldRef<"Review", 'String'>;
-    readonly score: Prisma.FieldRef<"Review", 'String'>;
-    readonly review: Prisma.FieldRef<"Review", 'String'>;
-    readonly date: Prisma.FieldRef<"Review", 'DateTime'>;
+    readonly score: Prisma.FieldRef<"Review", 'Int'>;
+    readonly body: Prisma.FieldRef<"Review", 'String'>;
+    readonly createdAt: Prisma.FieldRef<"Review", 'DateTime'>;
+    readonly updatedAt: Prisma.FieldRef<"Review", 'DateTime'>;
     readonly userId: Prisma.FieldRef<"Review", 'Int'>;
+    readonly mediaItemId: Prisma.FieldRef<"Review", 'Int'>;
 }
 export type ReviewFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     select?: Prisma.ReviewSelect<ExtArgs> | null;

@@ -7,7 +7,10 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 import { Injectable } from '@nestjs/common';
 let AppService = class AppService {
     getStatus() {
-        return 'OK';
+        return {
+            name: 'ma-reviews-api',
+            status: 'ok',
+        };
     }
 };
 AppService = __decorate([

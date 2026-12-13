@@ -1,7 +1,7 @@
 {
-  "name": "vivo-api",
+  "name": "back-ma-notas",
   "version": "0.0.1",
-  "description": "",
+  "description": "NestJS API for MA-Reviews — JWT auth, Prisma/Postgres, Redis-cached media search",
   "author": "",
   "private": true,
   "license": "UNLICENSED",
@@ -36,6 +36,7 @@
     "bcryptjs": "^3.0.3",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.15.1",
+    "ioredis": "^6.1.1",
     "pg": "^8.23.0",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1"

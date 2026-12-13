@@ -1,17 +1,20 @@
 import { Controller, Get } from '@nestjs/common';
 import { AppService } from './app.service.js';
+import { Public } from './auth/decorators/public.decorator.js';
 
 @Controller()
 export class AppController {
   constructor(private readonly appService: AppService) {}
 
+  @Public()
   @Get()
-  getStatus(): string {
-    return 'Rodando';
+  getStatus() {
+    return this.appService.getStatus();
   }
 
+  @Public()
   @Get('health')
-  getHealth(): string {
+  getHealth() {
     return this.appService.getStatus();
   }
 }

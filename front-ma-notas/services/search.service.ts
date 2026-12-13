@@ -1,12 +1,21 @@
+import type {
+  MediaSearchCategory,
+  MediaSearchResponse,
+} from "@/app/interfaces/search.interface";
 import api from "./api";
 
-export const search = async (query: string, categories: string[]) => {
-  const response = await api.get("/search", {
+export async function search(
+  query: string,
+  type: MediaSearchCategory = "all",
+  signal?: AbortSignal,
+): Promise<MediaSearchResponse> {
+  const response = await api.get<MediaSearchResponse>("/search", {
     params: {
-      q: query,
-      categories: categories.length > 0 ? categories : ["youtube"],
+      q: query.trim(),
+      type,
     },
-    paramsSerializer: { indexes: null },
+    signal,
   });
+
   return response.data;
-};
+}

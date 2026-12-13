@@ -1,18 +1,15 @@
-import { Body, Controller, Get, Post, Query } from '@nestjs/common';
+import { Controller, Get, Query } from '@nestjs/common';
+import { Public } from '../auth/decorators/public.decorator.js';
+import { SearchQueryDto } from './dto/search-query.dto.js';
 import { SearchService } from './search.service.js';
 
 @Controller('search')
 export class SearchController {
   constructor(private readonly searchService: SearchService) {}
 
+  @Public()
   @Get()
-  SearchAll(
-    @Query('q') query: string,
-    @Query('categories') categories: string | string[] = ['youtube'],
-  ) {
-    const categoriesArray = Array.isArray(categories)
-      ? categories
-      : [categories];
-    return this.searchService.Search(query, categoriesArray);
+  searchAll(@Query() query: SearchQueryDto) {
+    return this.searchService.search(query.q, query.type ?? 'all');
   }
 }

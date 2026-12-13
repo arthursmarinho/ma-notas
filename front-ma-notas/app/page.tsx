@@ -1,3 +1,5 @@
+import HomePortal from "./components/home/HomePortal";
+
 export default function Home() {
-  return <div></div>;
+  return <HomePortal />;
 }

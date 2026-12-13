@@ -35,9 +35,28 @@ export class JwtAuthGuard implements CanActivate {
     }
 
     try {
-      request.user = await this.jwtService.verifyAsync<JwtPayload>(token);
+      const payload = await this.jwtService.verifyAsync<{
+        sub: number | string;
+        username: string;
+      }>(token);
+      const sub =
+        typeof payload.sub === 'string' ? Number(payload.sub) : payload.sub;
+
+      if (
+        !Number.isInteger(sub) ||
+        sub <= 0 ||
+        typeof payload.username !== 'string'
+      ) {
+        throw new UnauthorizedException('Invalid token');
+      }
+
+      const user: JwtPayload = { sub, username: payload.username };
+      request.user = user;
       return true;
-    } catch {
+    } catch (error) {
+      if (error instanceof UnauthorizedException) {
+        throw error;
+      }
       throw new UnauthorizedException('Invalid token');
     }
   }

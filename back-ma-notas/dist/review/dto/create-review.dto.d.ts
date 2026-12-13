@@ -1,6 +1,13 @@
+import { MediaType } from '../../common/media.types.js';
 export declare class CreateReviewDto {
+    type: MediaType;
+    externalId: string;
     title: string;
-    score: string;
-    review: string;
-    userId: number;
+    description?: string | null;
+    imageUrl?: string | null;
+    creator?: string | null;
+    releaseDate?: string | null;
+    externalRating?: number | null;
+    score: number;
+    body: string;
 }

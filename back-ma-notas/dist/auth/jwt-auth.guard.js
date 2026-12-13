@@ -32,10 +32,21 @@ let JwtAuthGuard = class JwtAuthGuard {
             throw new UnauthorizedException('Missing token');
         }
         try {
-            request.user = await this.jwtService.verifyAsync(token);
+            const payload = await this.jwtService.verifyAsync(token);
+            const sub = typeof payload.sub === 'string' ? Number(payload.sub) : payload.sub;
+            if (!Number.isInteger(sub) ||
+                sub <= 0 ||
+                typeof payload.username !== 'string') {
+                throw new UnauthorizedException('Invalid token');
+            }
+            const user = { sub, username: payload.username };
+            request.user = user;
             return true;
         }
-        catch {
+        catch (error) {
+            if (error instanceof UnauthorizedException) {
+                throw error;
+            }
             throw new UnauthorizedException('Invalid token');
         }
     }
