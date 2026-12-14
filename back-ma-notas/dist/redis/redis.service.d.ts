@@ -3,7 +3,8 @@ import { ConfigService } from '@nestjs/config';
 export declare class RedisService implements OnModuleInit, OnModuleDestroy {
     private readonly configService;
     private readonly logger;
-    private client;
+    private ioClient;
+    private upstashClient;
     constructor(configService: ConfigService);
     onModuleInit(): void;
     onModuleDestroy(): Promise<void>;

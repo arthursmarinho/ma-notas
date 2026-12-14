@@ -13,11 +13,11 @@ export type MediaItemSnapshot = {
 export declare function upsertMediaItemFromSnapshot(prisma: PrismaService, snapshot: MediaItemSnapshot): Promise<{
     id: number;
     type: import("../generated/prisma/enums.js").MediaType;
-    externalId: string;
     title: string;
+    externalId: string;
+    externalRating: number | null;
     description: string | null;
     imageUrl: string | null;
     creator: string | null;
     releaseDate: string | null;
-    externalRating: number | null;
 }>;

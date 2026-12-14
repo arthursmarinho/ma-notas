@@ -10,47 +10,75 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 var RedisService_1;
 import { Injectable, Logger, } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { Redis } from 'ioredis';
+import { Redis as UpstashRedis } from '@upstash/redis';
+import { Redis as IoRedis } from 'ioredis';
 let RedisService = RedisService_1 = class RedisService {
     configService;
     logger = new Logger(RedisService_1.name);
-    client = null;
+    ioClient = null;
+    upstashClient = null;
     constructor(configService) {
         this.configService = configService;
     }
     onModuleInit() {
-        const redisUrl = this.configService.get('REDIS_URL');
-        if (!redisUrl) {
-            this.logger.warn('REDIS_URL is not set; Redis cache operations will be no-ops');
+        const upstashUrl = this.configService.get('UPSTASH_REDIS_REST_URL');
+        const upstashToken = this.configService.get('UPSTASH_REDIS_REST_TOKEN');
+        if (upstashUrl && upstashToken) {
+            this.upstashClient = new UpstashRedis({
+                url: upstashUrl,
+                token: upstashToken,
+            });
+            this.logger.log('Using Upstash Redis REST client');
             return;
         }
-        this.client = new Redis(redisUrl, {
+        const redisUrl = this.configService.get('REDIS_URL');
+        if (!redisUrl) {
+            this.logger.warn('REDIS_URL / Upstash REST credentials not set; Redis cache operations will be no-ops');
+            return;
+        }
+        this.ioClient = new IoRedis(redisUrl, {
             maxRetriesPerRequest: 3,
             enableOfflineQueue: false,
         });
-        this.client.on('connect', () => {
+        this.ioClient.on('connect', () => {
             this.logger.log('Connected to Redis');
         });
-        this.client.on('error', (error) => {
+        this.ioClient.on('error', (error) => {
             this.logger.error(`Redis error: ${error.message}`);
         });
     }
     async onModuleDestroy() {
-        if (!this.client) {
+        if (!this.ioClient) {
             return;
         }
-        await this.client.quit();
-        this.client = null;
+        await this.ioClient.quit();
+        this.ioClient = null;
     }
     isReady() {
-        return this.client?.status === 'ready';
+        if (this.upstashClient) {
+            return true;
+        }
+        return this.ioClient?.status === 'ready';
     }
     async get(key) {
-        if (!this.client || this.client.status !== 'ready') {
+        if (this.upstashClient) {
+            try {
+                const value = await this.upstashClient.get(key);
+                if (value === null || value === undefined) {
+                    return null;
+                }
+                return typeof value === 'string' ? value : JSON.stringify(value);
+            }
+            catch (error) {
+                this.logCommandFailure('get', error);
+                return null;
+            }
+        }
+        if (!this.ioClient || this.ioClient.status !== 'ready') {
             return null;
         }
         try {
-            return await this.client.get(key);
+            return await this.ioClient.get(key);
         }
         catch (error) {
             this.logCommandFailure('get', error);
@@ -58,6 +86,16 @@ let RedisService = RedisService_1 = class RedisService {
         }
     }
     async getJson(key) {
+        if (this.upstashClient) {
+            try {
+                const value = await this.upstashClient.get(key);
+                return value ?? null;
+            }
+            catch (error) {
+                this.logCommandFailure('getJson', error);
+                return null;
+            }
+        }
         const value = await this.get(key);
         if (!value) {
             return null;
@@ -71,29 +109,64 @@ let RedisService = RedisService_1 = class RedisService {
         }
     }
     async set(key, value, ttlSeconds) {
-        if (!this.client || this.client.status !== 'ready') {
+        if (this.upstashClient) {
+            try {
+                if (ttlSeconds !== undefined) {
+                    await this.upstashClient.set(key, value, { ex: ttlSeconds });
+                    return;
+                }
+                await this.upstashClient.set(key, value);
+            }
+            catch (error) {
+                this.logCommandFailure('set', error);
+            }
+            return;
+        }
+        if (!this.ioClient || this.ioClient.status !== 'ready') {
             return;
         }
         try {
             if (ttlSeconds !== undefined) {
-                await this.client.set(key, value, 'EX', ttlSeconds);
+                await this.ioClient.set(key, value, 'EX', ttlSeconds);
                 return;
             }
-            await this.client.set(key, value);
+            await this.ioClient.set(key, value);
         }
         catch (error) {
             this.logCommandFailure('set', error);
         }
     }
     async setJson(key, value, ttlSeconds) {
+        if (this.upstashClient) {
+            try {
+                if (ttlSeconds !== undefined) {
+                    await this.upstashClient.set(key, value, { ex: ttlSeconds });
+                    return;
+                }
+                await this.upstashClient.set(key, value);
+            }
+            catch (error) {
+                this.logCommandFailure('setJson', error);
+            }
+            return;
+        }
         await this.set(key, JSON.stringify(value), ttlSeconds);
     }
     async del(key) {
-        if (!this.client || this.client.status !== 'ready') {
+        if (this.upstashClient) {
+            try {
+                await this.upstashClient.del(key);
+            }
+            catch (error) {
+                this.logCommandFailure('del', error);
+            }
+            return;
+        }
+        if (!this.ioClient || this.ioClient.status !== 'ready') {
             return;
         }
         try {
-            await this.client.del(key);
+            await this.ioClient.del(key);
         }
         catch (error) {
             this.logCommandFailure('del', error);
