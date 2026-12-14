@@ -1,6 +1,7 @@
 import type { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { createLocalEnvApp } from './helpers/create-local-env-app.js';
 import { createTestApp } from './helpers/create-test-app.js';
 
 const GREEN = '\x1b[32m';
@@ -29,7 +30,100 @@ type ReviewBody = {
   id: number;
 };
 
-describe('Route report', () => {
+function extractDetail(body: unknown): string | undefined {
+  if (!body || typeof body !== 'object') {
+    return undefined;
+  }
+
+  const record = body as Record<string, unknown>;
+  if (typeof record.message === 'string') {
+    return record.message;
+  }
+  if (Array.isArray(record.message)) {
+    return record.message.map(String).join(', ');
+  }
+  if (typeof record.error === 'string') {
+    return record.error;
+  }
+  return undefined;
+}
+
+function printReport(title: string, rows: RouteResult[]): void {
+  if (rows.length === 0) {
+    return;
+  }
+
+  const nameWidth = Math.max(18, ...rows.map((row) => row.name.length));
+  const pathWidth = Math.max(16, ...rows.map((row) => row.path.length));
+  const methodWidth = 6;
+  const statusWidth = 8;
+  const timeWidth = 8;
+  const resultWidth = 6;
+
+  const line = (parts: string[]) => parts.join('  ');
+
+  console.log('');
+  console.log(`${BOLD}${title}${RESET}`);
+  console.log(
+    DIM +
+      line([
+        'ROTA'.padEnd(nameWidth),
+        'MÉTODO'.padEnd(methodWidth),
+        'PATH'.padEnd(pathWidth),
+        'STATUS'.padEnd(statusWidth),
+        'TEMPO'.padStart(timeWidth),
+        'RESULT'.padEnd(resultWidth),
+      ]) +
+      RESET,
+  );
+  console.log(
+    DIM +
+      '─'.repeat(nameWidth + methodWidth + pathWidth + statusWidth + timeWidth + resultWidth + 10) +
+      RESET,
+  );
+
+  for (const row of rows) {
+    const color = row.ok ? GREEN : RED;
+    const result = row.ok ? 'PASS' : 'FAIL';
+    const status = `${row.actual}/${row.expected}`;
+    const time = `${row.ms}ms`;
+
+    console.log(
+      color +
+        line([
+          row.name.padEnd(nameWidth),
+          row.method.padEnd(methodWidth),
+          row.path.padEnd(pathWidth),
+          status.padEnd(statusWidth),
+          time.padStart(timeWidth),
+          result.padEnd(resultWidth),
+        ]) +
+        RESET,
+    );
+
+    if (!row.ok && row.detail) {
+      console.log(`${RED}  ↳ ${row.detail}${RESET}`);
+    }
+  }
+
+  const passed = rows.filter((row) => row.ok).length;
+  const failed = rows.length - passed;
+  const totalMs = rows.reduce((sum, row) => sum + row.ms, 0);
+
+  console.log(
+    DIM +
+      '─'.repeat(nameWidth + methodWidth + pathWidth + statusWidth + timeWidth + resultWidth + 10) +
+      RESET,
+  );
+  console.log(
+    `${BOLD}${passed} passed${RESET}` +
+      (failed > 0 ? `  ${RED}${failed} failed${RESET}` : '') +
+      `  ${DIM}${rows.length} routes  ${totalMs}ms total${RESET}`,
+  );
+  console.log('');
+}
+
+describe('Route report (sandbox)', () => {
   let app: INestApplication;
   let server: ReturnType<INestApplication['getHttpServer']>;
   const results: RouteResult[] = [];
@@ -48,7 +142,7 @@ describe('Route report', () => {
   });
 
   afterAll(async () => {
-    printReport(results);
+    printReport('MA-Reviews — rotas (sandbox / in-memory)', results);
     await app?.close();
     vi.unstubAllGlobals();
   });
@@ -89,13 +183,7 @@ describe('Route report', () => {
       actual: response.status,
       ms,
       ok,
-      detail: ok
-        ? undefined
-        : typeof response.body?.message === 'string'
-          ? response.body.message
-          : Array.isArray(response.body?.message)
-            ? response.body.message.join(', ')
-            : undefined,
+      detail: ok ? undefined : extractDetail(response.body),
     });
 
     return response;
@@ -257,77 +345,105 @@ describe('Route report', () => {
   });
 });
 
-function printReport(rows: RouteResult[]): void {
-  if (rows.length === 0) {
-    return;
-  }
+describe('Route report (local env)', () => {
+  let app: INestApplication;
+  let server: ReturnType<INestApplication['getHttpServer']>;
+  const results: RouteResult[] = [];
 
-  const nameWidth = Math.max(18, ...rows.map((row) => row.name.length));
-  const pathWidth = Math.max(16, ...rows.map((row) => row.path.length));
-  const methodWidth = 6;
-  const statusWidth = 8;
-  const timeWidth = 8;
-  const resultWidth = 6;
+  const runId = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+  const username = `local_${runId}`;
+  const password = 'password123';
+  let accessToken = '';
 
-  const line = (parts: string[]) => parts.join('  ');
+  beforeAll(async () => {
+    app = await createLocalEnvApp();
+    server = app.getHttpServer();
+  });
 
-  console.log('');
-  console.log(`${BOLD}MA-Reviews — relatório de rotas${RESET}`);
-  console.log(
-    DIM +
-      line([
-        'ROTA'.padEnd(nameWidth),
-        'MÉTODO'.padEnd(methodWidth),
-        'PATH'.padEnd(pathWidth),
-        'STATUS'.padEnd(statusWidth),
-        'TEMPO'.padStart(timeWidth),
-        'RESULT'.padEnd(resultWidth),
-      ]) +
-      RESET,
-  );
-  console.log(
-    DIM +
-      '─'.repeat(nameWidth + methodWidth + pathWidth + statusWidth + timeWidth + resultWidth + 10) +
-      RESET,
-  );
+  afterAll(async () => {
+    printReport('MA-Reviews — rotas (local env / Nest + .env real)', results);
+    await app?.close();
+  });
 
-  for (const row of rows) {
-    const color = row.ok ? GREEN : RED;
-    const result = row.ok ? 'PASS' : 'FAIL';
-    const status = `${row.actual}/${row.expected}`;
-    const time = `${row.ms}ms`;
+  async function hitLocal(
+    name: string,
+    method: 'get' | 'post' | 'put' | 'delete',
+    path: string,
+    expected: number,
+    options?: {
+      body?: Record<string, unknown>;
+      query?: Record<string, string>;
+      auth?: boolean;
+    },
+  ): Promise<request.Response> {
+    const started = performance.now();
+    let req = request(server)[method](path);
 
-    console.log(
-      color +
-        line([
-          row.name.padEnd(nameWidth),
-          row.method.padEnd(methodWidth),
-          row.path.padEnd(pathWidth),
-          status.padEnd(statusWidth),
-          time.padStart(timeWidth),
-          result.padEnd(resultWidth),
-        ]) +
-        RESET,
-    );
-
-    if (!row.ok && row.detail) {
-      console.log(`${RED}  ↳ ${row.detail}${RESET}`);
+    if (options?.auth) {
+      req = req.set('Authorization', `Bearer ${accessToken}`);
     }
+    if (options?.query) {
+      req = req.query(options.query);
+    }
+    if (options?.body) {
+      req = req.send(options.body);
+    }
+
+    const response = await req;
+    const ms = Math.round(performance.now() - started);
+    const ok = response.status === expected;
+    const detail = ok ? undefined : extractDetail(response.body);
+
+    results.push({
+      name,
+      method: method.toUpperCase(),
+      path,
+      expected,
+      actual: response.status,
+      ms,
+      ok,
+      detail:
+        detail ??
+        (ok
+          ? undefined
+          : response.status === 500
+            ? 'Internal server error (veja DATABASE_URL / log do Nest)'
+            : undefined),
+    });
+
+    return response;
   }
 
-  const passed = rows.filter((row) => row.ok).length;
-  const failed = rows.length - passed;
-  const totalMs = rows.reduce((sum, row) => sum + row.ms, 0);
+  it('boots Nest with real .env and probes register → login → search', async () => {
+    await hitLocal('Health', 'get', '/api/health', 200);
 
-  console.log(
-    DIM +
-      '─'.repeat(nameWidth + methodWidth + pathWidth + statusWidth + timeWidth + resultWidth + 10) +
-      RESET,
-  );
-  console.log(
-    `${BOLD}${passed} passed${RESET}` +
-      (failed > 0 ? `  ${RED}${failed} failed${RESET}` : '') +
-      `  ${DIM}${rows.length} routes  ${totalMs}ms total${RESET}`,
-  );
-  console.log('');
-}
+    await hitLocal('Register (invalid)', 'post', '/api/auth/register', 400, {
+      body: { username: 'ab', password },
+    });
+
+    const registered = await hitLocal('Register', 'post', '/api/auth/register', 201, {
+      body: { username, password },
+    });
+    accessToken = (registered.body as AuthBody).accessToken ?? '';
+
+    await hitLocal('Login', 'post', '/api/auth/login', 200, {
+      body: { username, password },
+    });
+
+    if (accessToken) {
+      await hitLocal('Me', 'get', '/api/auth/me', 200, { auth: true });
+    }
+
+    await hitLocal('Search books', 'get', '/api/search', 200, {
+      query: { q: 'duna', type: 'books' },
+    });
+
+    const failed = results.filter((row) => !row.ok);
+    expect(
+      failed,
+      failed
+        .map((row) => `${row.name} → ${row.actual}/${row.expected}${row.detail ? ` (${row.detail})` : ''}`)
+        .join(' | '),
+    ).toHaveLength(0);
+  });
+});
