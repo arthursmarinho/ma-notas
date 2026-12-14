@@ -9,15 +9,15 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 import { IsString, MaxLength, MinLength } from 'class-validator';
 export class LoginDto {
-    username;
+    identifier;
     password;
 }
 __decorate([
     IsString(),
     MinLength(3),
-    MaxLength(32),
+    MaxLength(254),
     __metadata("design:type", String)
-], LoginDto.prototype, "username", void 0);
+], LoginDto.prototype, "identifier", void 0);
 __decorate([
     IsString(),
     MinLength(8),

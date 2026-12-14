@@ -16,6 +16,7 @@ export type UserSumAggregateOutputType = {
 };
 export type UserMinAggregateOutputType = {
     id: number | null;
+    email: string | null;
     username: string | null;
     password: string | null;
     createdAt: Date | null;
@@ -23,6 +24,7 @@ export type UserMinAggregateOutputType = {
 };
 export type UserMaxAggregateOutputType = {
     id: number | null;
+    email: string | null;
     username: string | null;
     password: string | null;
     createdAt: Date | null;
@@ -30,6 +32,7 @@ export type UserMaxAggregateOutputType = {
 };
 export type UserCountAggregateOutputType = {
     id: number;
+    email: number;
     username: number;
     password: number;
     createdAt: number;
@@ -44,6 +47,7 @@ export type UserSumAggregateInputType = {
 };
 export type UserMinAggregateInputType = {
     id?: true;
+    email?: true;
     username?: true;
     password?: true;
     createdAt?: true;
@@ -51,6 +55,7 @@ export type UserMinAggregateInputType = {
 };
 export type UserMaxAggregateInputType = {
     id?: true;
+    email?: true;
     username?: true;
     password?: true;
     createdAt?: true;
@@ -58,6 +63,7 @@ export type UserMaxAggregateInputType = {
 };
 export type UserCountAggregateInputType = {
     id?: true;
+    email?: true;
     username?: true;
     password?: true;
     createdAt?: true;
@@ -94,6 +100,7 @@ export type UserGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 };
 export type UserGroupByOutputType = {
     id: number;
+    email: string;
     username: string;
     password: string;
     createdAt: Date;
@@ -112,6 +119,7 @@ export type UserWhereInput = {
     OR?: Prisma.UserWhereInput[];
     NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[];
     id?: Prisma.IntFilter<"User"> | number;
+    email?: Prisma.StringFilter<"User"> | string;
     username?: Prisma.StringFilter<"User"> | string;
     password?: Prisma.StringFilter<"User"> | string;
     createdAt?: Prisma.DateTimeFilter<"User"> | Date | string;
@@ -121,6 +129,7 @@ export type UserWhereInput = {
 };
 export type UserOrderByWithRelationInput = {
     id?: Prisma.SortOrder;
+    email?: Prisma.SortOrder;
     username?: Prisma.SortOrder;
     password?: Prisma.SortOrder;
     createdAt?: Prisma.SortOrder;
@@ -130,6 +139,7 @@ export type UserOrderByWithRelationInput = {
 };
 export type UserWhereUniqueInput = Prisma.AtLeast<{
     id?: number;
+    email?: string;
     username?: string;
     AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[];
     OR?: Prisma.UserWhereInput[];
@@ -139,9 +149,10 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
     updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string;
     reviews?: Prisma.ReviewListRelationFilter;
     shelfEntries?: Prisma.ShelfEntryListRelationFilter;
-}, "id" | "username">;
+}, "id" | "email" | "username">;
 export type UserOrderByWithAggregationInput = {
     id?: Prisma.SortOrder;
+    email?: Prisma.SortOrder;
     username?: Prisma.SortOrder;
     password?: Prisma.SortOrder;
     createdAt?: Prisma.SortOrder;
@@ -157,12 +168,14 @@ export type UserScalarWhereWithAggregatesInput = {
     OR?: Prisma.UserScalarWhereWithAggregatesInput[];
     NOT?: Prisma.UserScalarWhereWithAggregatesInput | Prisma.UserScalarWhereWithAggregatesInput[];
     id?: Prisma.IntWithAggregatesFilter<"User"> | number;
+    email?: Prisma.StringWithAggregatesFilter<"User"> | string;
     username?: Prisma.StringWithAggregatesFilter<"User"> | string;
     password?: Prisma.StringWithAggregatesFilter<"User"> | string;
     createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string;
     updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string;
 };
 export type UserCreateInput = {
+    email: string;
     username: string;
     password: string;
     createdAt?: Date | string;
@@ -172,6 +185,7 @@ export type UserCreateInput = {
 };
 export type UserUncheckedCreateInput = {
     id?: number;
+    email: string;
     username: string;
     password: string;
     createdAt?: Date | string;
@@ -180,6 +194,7 @@ export type UserUncheckedCreateInput = {
     shelfEntries?: Prisma.ShelfEntryUncheckedCreateNestedManyWithoutUserInput;
 };
 export type UserUpdateInput = {
+    email?: Prisma.StringFieldUpdateOperationsInput | string;
     username?: Prisma.StringFieldUpdateOperationsInput | string;
     password?: Prisma.StringFieldUpdateOperationsInput | string;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -189,6 +204,7 @@ export type UserUpdateInput = {
 };
 export type UserUncheckedUpdateInput = {
     id?: Prisma.IntFieldUpdateOperationsInput | number;
+    email?: Prisma.StringFieldUpdateOperationsInput | string;
     username?: Prisma.StringFieldUpdateOperationsInput | string;
     password?: Prisma.StringFieldUpdateOperationsInput | string;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -198,12 +214,14 @@ export type UserUncheckedUpdateInput = {
 };
 export type UserCreateManyInput = {
     id?: number;
+    email: string;
     username: string;
     password: string;
     createdAt?: Date | string;
     updatedAt?: Date | string;
 };
 export type UserUpdateManyMutationInput = {
+    email?: Prisma.StringFieldUpdateOperationsInput | string;
     username?: Prisma.StringFieldUpdateOperationsInput | string;
     password?: Prisma.StringFieldUpdateOperationsInput | string;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -211,6 +229,7 @@ export type UserUpdateManyMutationInput = {
 };
 export type UserUncheckedUpdateManyInput = {
     id?: Prisma.IntFieldUpdateOperationsInput | number;
+    email?: Prisma.StringFieldUpdateOperationsInput | string;
     username?: Prisma.StringFieldUpdateOperationsInput | string;
     password?: Prisma.StringFieldUpdateOperationsInput | string;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -218,6 +237,7 @@ export type UserUncheckedUpdateManyInput = {
 };
 export type UserCountOrderByAggregateInput = {
     id?: Prisma.SortOrder;
+    email?: Prisma.SortOrder;
     username?: Prisma.SortOrder;
     password?: Prisma.SortOrder;
     createdAt?: Prisma.SortOrder;
@@ -228,6 +248,7 @@ export type UserAvgOrderByAggregateInput = {
 };
 export type UserMaxOrderByAggregateInput = {
     id?: Prisma.SortOrder;
+    email?: Prisma.SortOrder;
     username?: Prisma.SortOrder;
     password?: Prisma.SortOrder;
     createdAt?: Prisma.SortOrder;
@@ -235,6 +256,7 @@ export type UserMaxOrderByAggregateInput = {
 };
 export type UserMinOrderByAggregateInput = {
     id?: Prisma.SortOrder;
+    email?: Prisma.SortOrder;
     username?: Prisma.SortOrder;
     password?: Prisma.SortOrder;
     createdAt?: Prisma.SortOrder;
@@ -285,6 +307,7 @@ export type UserUpdateOneRequiredWithoutReviewsNestedInput = {
     update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReviewsInput, Prisma.UserUpdateWithoutReviewsInput>, Prisma.UserUncheckedUpdateWithoutReviewsInput>;
 };
 export type UserCreateWithoutShelfEntriesInput = {
+    email: string;
     username: string;
     password: string;
     createdAt?: Date | string;
@@ -293,6 +316,7 @@ export type UserCreateWithoutShelfEntriesInput = {
 };
 export type UserUncheckedCreateWithoutShelfEntriesInput = {
     id?: number;
+    email: string;
     username: string;
     password: string;
     createdAt?: Date | string;
@@ -313,6 +337,7 @@ export type UserUpdateToOneWithWhereWithoutShelfEntriesInput = {
     data: Prisma.XOR<Prisma.UserUpdateWithoutShelfEntriesInput, Prisma.UserUncheckedUpdateWithoutShelfEntriesInput>;
 };
 export type UserUpdateWithoutShelfEntriesInput = {
+    email?: Prisma.StringFieldUpdateOperationsInput | string;
     username?: Prisma.StringFieldUpdateOperationsInput | string;
     password?: Prisma.StringFieldUpdateOperationsInput | string;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -321,6 +346,7 @@ export type UserUpdateWithoutShelfEntriesInput = {
 };
 export type UserUncheckedUpdateWithoutShelfEntriesInput = {
     id?: Prisma.IntFieldUpdateOperationsInput | number;
+    email?: Prisma.StringFieldUpdateOperationsInput | string;
     username?: Prisma.StringFieldUpdateOperationsInput | string;
     password?: Prisma.StringFieldUpdateOperationsInput | string;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -328,6 +354,7 @@ export type UserUncheckedUpdateWithoutShelfEntriesInput = {
     reviews?: Prisma.ReviewUncheckedUpdateManyWithoutUserNestedInput;
 };
 export type UserCreateWithoutReviewsInput = {
+    email: string;
     username: string;
     password: string;
     createdAt?: Date | string;
@@ -336,6 +363,7 @@ export type UserCreateWithoutReviewsInput = {
 };
 export type UserUncheckedCreateWithoutReviewsInput = {
     id?: number;
+    email: string;
     username: string;
     password: string;
     createdAt?: Date | string;
@@ -356,6 +384,7 @@ export type UserUpdateToOneWithWhereWithoutReviewsInput = {
     data: Prisma.XOR<Prisma.UserUpdateWithoutReviewsInput, Prisma.UserUncheckedUpdateWithoutReviewsInput>;
 };
 export type UserUpdateWithoutReviewsInput = {
+    email?: Prisma.StringFieldUpdateOperationsInput | string;
     username?: Prisma.StringFieldUpdateOperationsInput | string;
     password?: Prisma.StringFieldUpdateOperationsInput | string;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -364,6 +393,7 @@ export type UserUpdateWithoutReviewsInput = {
 };
 export type UserUncheckedUpdateWithoutReviewsInput = {
     id?: Prisma.IntFieldUpdateOperationsInput | number;
+    email?: Prisma.StringFieldUpdateOperationsInput | string;
     username?: Prisma.StringFieldUpdateOperationsInput | string;
     password?: Prisma.StringFieldUpdateOperationsInput | string;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -389,6 +419,7 @@ export type UserCountOutputTypeCountShelfEntriesArgs<ExtArgs extends runtime.Typ
 };
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
+    email?: boolean;
     username?: boolean;
     password?: boolean;
     createdAt?: boolean;
@@ -399,6 +430,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 }, ExtArgs["result"]["user"]>;
 export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
+    email?: boolean;
     username?: boolean;
     password?: boolean;
     createdAt?: boolean;
@@ -406,6 +438,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
 }, ExtArgs["result"]["user"]>;
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
+    email?: boolean;
     username?: boolean;
     password?: boolean;
     createdAt?: boolean;
@@ -413,12 +446,13 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
 }, ExtArgs["result"]["user"]>;
 export type UserSelectScalar = {
     id?: boolean;
+    email?: boolean;
     username?: boolean;
     password?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
 };
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "username" | "password" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>;
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "username" | "password" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>;
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     reviews?: boolean | Prisma.User$reviewsArgs<ExtArgs>;
     shelfEntries?: boolean | Prisma.User$shelfEntriesArgs<ExtArgs>;
@@ -434,6 +468,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     };
     scalars: runtime.Types.Extensions.GetPayloadResult<{
         id: number;
+        email: string;
         username: string;
         password: string;
         createdAt: Date;
@@ -498,6 +533,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
 }
 export interface UserFieldRefs {
     readonly id: Prisma.FieldRef<"User", 'Int'>;
+    readonly email: Prisma.FieldRef<"User", 'String'>;
     readonly username: Prisma.FieldRef<"User", 'String'>;
     readonly password: Prisma.FieldRef<"User", 'String'>;
     readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>;

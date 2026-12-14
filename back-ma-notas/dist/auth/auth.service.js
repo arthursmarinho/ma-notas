@@ -13,6 +13,7 @@ import { compare, hash } from 'bcryptjs';
 import { PrismaService } from '../prisma/prisma.service.js';
 const publicUserSelect = {
     id: true,
+    email: true,
     username: true,
 };
 let AuthService = class AuthService {
@@ -23,15 +24,25 @@ let AuthService = class AuthService {
         this.jwtService = jwtService;
     }
     async register(dto) {
-        const username = dto.username.toLowerCase();
-        const existing = await this.prisma.user.findUnique({ where: { username } });
+        const email = dto.email.trim().toLowerCase();
+        const username = dto.username.trim().toLowerCase();
+        const existing = await this.prisma.user.findFirst({
+            where: {
+                OR: [{ email }, { username }],
+            },
+            select: { email: true, username: true },
+        });
         if (existing) {
+            if (existing.email === email) {
+                throw new ConflictException('Email already in use');
+            }
             throw new ConflictException('Username already in use');
         }
         const password = await hash(dto.password, 10);
         try {
             const user = await this.prisma.user.create({
                 data: {
+                    email,
                     username,
                     password,
                 },
@@ -44,14 +55,18 @@ let AuthService = class AuthService {
         }
         catch (error) {
             if (this.isUniqueViolation(error)) {
-                throw new ConflictException('Username already in use');
+                throw new ConflictException('Email or username already in use');
             }
             throw error;
         }
     }
     async login(dto) {
-        const username = dto.username.toLowerCase();
-        const user = await this.prisma.user.findUnique({ where: { username } });
+        const identifier = dto.identifier.trim().toLowerCase();
+        const user = await this.prisma.user.findFirst({
+            where: {
+                OR: [{ email: identifier }, { username: identifier }],
+            },
+        });
         if (!user || !(await compare(dto.password, user.password))) {
             throw new UnauthorizedException('Invalid credentials');
         }
@@ -59,6 +74,7 @@ let AuthService = class AuthService {
             accessToken: await this.signToken(user.id, user.username),
             user: {
                 id: user.id,
+                email: user.email,
                 username: user.username,
             },
         };
