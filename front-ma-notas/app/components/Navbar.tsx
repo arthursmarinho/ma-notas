@@ -26,8 +26,6 @@ export default function Navbar() {
           >
             Estante
           </Link>
-          <span className="hidden text-white/50 sm:inline">Shop</span>
-          <span className="hidden text-white/50 sm:inline">Mailing List</span>
         </nav>
 
         <div className="flex items-center gap-2">
