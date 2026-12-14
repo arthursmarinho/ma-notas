@@ -32,7 +32,7 @@ export default function HomePortal() {
     setLoginError(null);
     setLoggingIn(true);
     try {
-      await login({ username: username.trim(), password });
+      await login({ identifier: username.trim(), password });
       setPassword("");
       router.refresh();
     } catch (err) {
