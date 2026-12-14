@@ -130,6 +130,7 @@ describe('Route report (sandbox)', () => {
 
   const runId = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
   const username = `route_${runId}`;
+  const email = `${username}@example.com`;
   const password = 'password123';
   const bookExternalId = `route-${runId}-book`;
 
@@ -193,26 +194,30 @@ describe('Route report (sandbox)', () => {
     await hit('Health', 'get', '/api/health', 200);
 
     await hit('Register (invalid)', 'post', '/api/auth/register', 400, {
-      body: { username: 'ab', password },
+      body: { email, username: 'ab', password },
     });
 
     const registered = await hit('Register', 'post', '/api/auth/register', 201, {
-      body: { username, password },
+      body: { email, username, password },
     });
     accessToken = (registered.body as AuthBody).accessToken ?? '';
 
     await hit('Register (duplicate)', 'post', '/api/auth/register', 409, {
-      body: { username, password },
+      body: { email, username, password },
     });
 
     await hit('Login (invalid)', 'post', '/api/auth/login', 401, {
-      body: { username, password: 'wrong-password' },
+      body: { identifier: username, password: 'wrong-password' },
     });
 
     const loggedIn = await hit('Login', 'post', '/api/auth/login', 200, {
-      body: { username, password },
+      body: { identifier: username, password },
     });
     accessToken = (loggedIn.body as AuthBody).accessToken ?? accessToken;
+
+    await hit('Login (email)', 'post', '/api/auth/login', 200, {
+      body: { identifier: email, password },
+    });
 
     await hit('Me (no token)', 'get', '/api/auth/me', 401);
 
@@ -352,6 +357,7 @@ describe('Route report (local env)', () => {
 
   const runId = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
   const username = `local_${runId}`;
+  const email = `${username}@example.com`;
   const password = 'password123';
   let accessToken = '';
 
@@ -418,16 +424,16 @@ describe('Route report (local env)', () => {
     await hitLocal('Health', 'get', '/api/health', 200);
 
     await hitLocal('Register (invalid)', 'post', '/api/auth/register', 400, {
-      body: { username: 'ab', password },
+      body: { email, username: 'ab', password },
     });
 
     const registered = await hitLocal('Register', 'post', '/api/auth/register', 201, {
-      body: { username, password },
+      body: { email, username, password },
     });
     accessToken = (registered.body as AuthBody).accessToken ?? '';
 
     await hitLocal('Login', 'post', '/api/auth/login', 200, {
-      body: { username, password },
+      body: { identifier: username, password },
     });
 
     if (accessToken) {

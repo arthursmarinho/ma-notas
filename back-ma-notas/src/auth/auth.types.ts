@@ -7,6 +7,7 @@ export type JwtPayload = {
 
 export type PublicUser = {
   id: number;
+  email: string;
   username: string;
 };
 

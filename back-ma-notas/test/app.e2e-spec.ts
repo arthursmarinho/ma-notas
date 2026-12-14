@@ -53,7 +53,9 @@ describe('MA-Reviews API (e2e)', () => {
 
   const runId = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
   const username = `e2e_${runId}`;
+  const email = `${username}@example.com`;
   const otherUsername = `e2e_${runId}_b`;
+  const otherEmail = `${otherUsername}@example.com`;
   const password = 'password123';
   const bookExternalId = `e2e-${runId}-book`;
   const movieExternalId = `e2e-${runId}-movie`;
@@ -109,17 +111,18 @@ describe('MA-Reviews API (e2e)', () => {
   it('rejects short usernames on register', async () => {
     await request(server)
       .post('/api/auth/register')
-      .send({ username: 'ab', password })
+      .send({ email, username: 'ab', password })
       .expect(400);
   });
 
   it('creates an account and returns a JWT', async () => {
     const response = await request(server)
       .post('/api/auth/register')
-      .send({ username, password })
+      .send({ email, username, password })
       .expect(201);
 
     expect(response.body.user.username).toBe(username);
+    expect(response.body.user.email).toBe(email);
     expect(response.body.accessToken).toEqual(expect.any(String));
     accessToken = response.body.accessToken as string;
   });
@@ -127,21 +130,31 @@ describe('MA-Reviews API (e2e)', () => {
   it('rejects a duplicate username', async () => {
     await request(server)
       .post('/api/auth/register')
-      .send({ username, password })
+      .send({ email: `dup_${email}`, username, password })
       .expect(409);
   });
 
   it('rejects invalid login credentials', async () => {
     await request(server)
       .post('/api/auth/login')
-      .send({ username, password: 'wrong-password' })
+      .send({ identifier: username, password: 'wrong-password' })
       .expect(401);
   });
 
-  it('logs in with the created account', async () => {
+  it('logs in with username', async () => {
     const response = await request(server)
       .post('/api/auth/login')
-      .send({ username, password })
+      .send({ identifier: username, password })
+      .expect(200);
+
+    expect(response.body.accessToken).toEqual(expect.any(String));
+    accessToken = response.body.accessToken as string;
+  });
+
+  it('logs in with email', async () => {
+    const response = await request(server)
+      .post('/api/auth/login')
+      .send({ identifier: email, password })
       .expect(200);
 
     expect(response.body.accessToken).toEqual(expect.any(String));
@@ -395,7 +408,7 @@ describe('MA-Reviews API (e2e)', () => {
   it('does not let another user edit or delete the review', async () => {
     const other = await request(server)
       .post('/api/auth/register')
-      .send({ username: otherUsername, password })
+      .send({ email: otherEmail, username: otherUsername, password })
       .expect(201);
 
     otherToken = other.body.accessToken as string;

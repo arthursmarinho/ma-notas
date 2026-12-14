@@ -1,17 +1,20 @@
 import type {
-  AuthCredentials,
   AuthResponse,
   AuthUser,
+  LoginCredentials,
+  RegisterCredentials,
 } from "@/app/interfaces/auth.interface";
 import api from "./api";
 
-export async function login(credentials: AuthCredentials): Promise<AuthResponse> {
+export async function login(
+  credentials: LoginCredentials,
+): Promise<AuthResponse> {
   const response = await api.post<AuthResponse>("/auth/login", credentials);
   return response.data;
 }
 
 export async function register(
-  credentials: AuthCredentials,
+  credentials: RegisterCredentials,
 ): Promise<AuthResponse> {
   const response = await api.post<AuthResponse>("/auth/register", credentials);
   return response.data;

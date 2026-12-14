@@ -42,11 +42,16 @@ const COPY: Record<
   },
 };
 
+const inputClassName =
+  "h-7 w-full border border-[#555] bg-[#c8c8c8] px-1.5 text-sm text-black outline-none focus:border-[#4db8ff] disabled:opacity-60";
+
 export default function AuthForm({ mode, redirectTo = "/" }: AuthFormProps) {
   const router = useRouter();
   const { login, register } = useAuth();
   const copy = COPY[mode];
+  const [email, setEmail] = useState("");
   const [username, setUsername] = useState("");
+  const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -57,15 +62,17 @@ export default function AuthForm({ mode, redirectTo = "/" }: AuthFormProps) {
     setSubmitting(true);
 
     try {
-      const credentials = {
-        username: username.trim(),
-        password,
-      };
-
       if (mode === "login") {
-        await login(credentials);
+        await login({
+          identifier: identifier.trim(),
+          password,
+        });
       } else {
-        await register(credentials);
+        await register({
+          email: email.trim(),
+          username: username.trim(),
+          password,
+        });
       }
 
       router.replace(redirectTo);
@@ -87,30 +94,74 @@ export default function AuthForm({ mode, redirectTo = "/" }: AuthFormProps) {
         <h1 className="font-serif text-lg text-white">{copy.title}</h1>
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-3">
-          <div>
-            <div className="mb-1 flex items-baseline gap-1.5 text-[11px]">
-              <label htmlFor="auth-username" className="text-white">
-                Username
-              </label>
-              {mode === "login" ? (
+          {mode === "register" ? (
+            <>
+              <div>
+                <label
+                  htmlFor="auth-email"
+                  className="mb-1 block text-[11px] text-white"
+                >
+                  Email
+                </label>
+                <input
+                  id="auth-email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  maxLength={254}
+                  required
+                  disabled={submitting}
+                  className={inputClassName}
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="auth-username"
+                  className="mb-1 block text-[11px] text-white"
+                >
+                  Username
+                </label>
+                <input
+                  id="auth-username"
+                  name="username"
+                  autoComplete="username"
+                  value={username}
+                  onChange={(event) => setUsername(event.target.value)}
+                  minLength={3}
+                  maxLength={32}
+                  pattern="[a-zA-Z0-9_]+"
+                  title="Apenas letras, números e underscore"
+                  required
+                  disabled={submitting}
+                  className={inputClassName}
+                />
+              </div>
+            </>
+          ) : (
+            <div>
+              <div className="mb-1 flex items-baseline gap-1.5 text-[11px]">
+                <label htmlFor="auth-identifier" className="text-white">
+                  Email or username
+                </label>
                 <span className="text-[10px] text-[#4db8ff]">(forgot?)</span>
-              ) : null}
+              </div>
+              <input
+                id="auth-identifier"
+                name="identifier"
+                autoComplete="username"
+                value={identifier}
+                onChange={(event) => setIdentifier(event.target.value)}
+                minLength={3}
+                maxLength={254}
+                required
+                disabled={submitting}
+                className={inputClassName}
+              />
             </div>
-            <input
-              id="auth-username"
-              name="username"
-              autoComplete="username"
-              value={username}
-              onChange={(event) => setUsername(event.target.value)}
-              minLength={3}
-              maxLength={32}
-              pattern="[a-zA-Z0-9_]+"
-              title="Apenas letras, números e underscore"
-              required
-              disabled={submitting}
-              className="h-7 w-full border border-[#555] bg-[#c8c8c8] px-1.5 text-sm text-black outline-none focus:border-[#4db8ff] disabled:opacity-60"
-            />
-          </div>
+          )}
 
           <div>
             <div className="mb-1 flex items-baseline gap-1.5 text-[11px]">
@@ -134,7 +185,7 @@ export default function AuthForm({ mode, redirectTo = "/" }: AuthFormProps) {
               maxLength={72}
               required
               disabled={submitting}
-              className="h-7 w-full border border-[#555] bg-[#c8c8c8] px-1.5 text-sm text-black outline-none focus:border-[#4db8ff] disabled:opacity-60"
+              className={inputClassName}
             />
           </div>
 

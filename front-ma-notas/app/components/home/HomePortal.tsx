@@ -169,7 +169,7 @@ export default function HomePortal() {
                   <div>
                     <div className="mb-1 flex items-baseline gap-1.5 text-[11px]">
                       <label htmlFor="portal-username" className="text-white">
-                        Username
+                        Username or e-mail
                       </label>
                       <Link
                         href="/login"

@@ -1,5 +1,6 @@
 type UserRow = {
   id: number;
+  email: string;
   username: string;
   password: string;
 };
@@ -108,25 +109,57 @@ export function createInMemoryPrisma() {
   return {
     user: {
       async findUnique(args: {
-        where: { username?: string; id?: number };
+        where: { email?: string; username?: string; id?: number };
         select?: Record<string, boolean>;
       }) {
-        const row = users.find((user) =>
-          args.where.username
-            ? user.username === args.where.username
-            : user.id === args.where.id,
-        );
+        const row = users.find((user) => {
+          if (args.where.email) return user.email === args.where.email;
+          if (args.where.username) return user.username === args.where.username;
+          return user.id === args.where.id;
+        });
+        return row ? pick(row, args.select) : null;
+      },
+      async findFirst(args: {
+        where: {
+          OR?: Array<{ email?: string; username?: string }>;
+          email?: string;
+          username?: string;
+          id?: number;
+        };
+        select?: Record<string, boolean>;
+      }) {
+        const row = users.find((user) => {
+          if (args.where.OR?.length) {
+            return args.where.OR.some(
+              (clause) =>
+                (clause.email !== undefined && user.email === clause.email) ||
+                (clause.username !== undefined &&
+                  user.username === clause.username),
+            );
+          }
+          if (args.where.email) return user.email === args.where.email;
+          if (args.where.username) return user.username === args.where.username;
+          if (args.where.id !== undefined) return user.id === args.where.id;
+          return false;
+        });
         return row ? pick(row, args.select) : null;
       },
       async create(args: {
-        data: { username: string; password: string };
+        data: { email: string; username: string; password: string };
         select?: Record<string, boolean>;
       }) {
-        if (users.some((user) => user.username === args.data.username)) {
+        if (
+          users.some(
+            (user) =>
+              user.username === args.data.username ||
+              user.email === args.data.email,
+          )
+        ) {
           uniqueViolation();
         }
         const row: UserRow = {
           id: userSeq++,
+          email: args.data.email,
           username: args.data.username,
           password: args.data.password,
         };

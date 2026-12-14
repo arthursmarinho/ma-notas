@@ -11,8 +11,9 @@ import {
 } from "react";
 import { isAxiosError } from "axios";
 import type {
-  AuthCredentials,
   AuthUser,
+  LoginCredentials,
+  RegisterCredentials,
 } from "@/app/interfaces/auth.interface";
 import {
   clearAuthToken,
@@ -31,8 +32,8 @@ type AuthContextValue = {
   user: AuthUser | null;
   status: AuthStatus;
   isAuthenticated: boolean;
-  login: (credentials: AuthCredentials) => Promise<void>;
-  register: (credentials: AuthCredentials) => Promise<void>;
+  login: (credentials: LoginCredentials) => Promise<void>;
+  register: (credentials: RegisterCredentials) => Promise<void>;
   logout: () => void;
 };
 
@@ -76,14 +77,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const login = useCallback(async (credentials: AuthCredentials) => {
+  const login = useCallback(async (credentials: LoginCredentials) => {
     const data = await loginRequest(credentials);
     setAuthToken(data.accessToken);
     setUser(data.user);
     setStatus("authenticated");
   }, []);
 
-  const register = useCallback(async (credentials: AuthCredentials) => {
+  const register = useCallback(async (credentials: RegisterCredentials) => {
     const data = await registerRequest(credentials);
     setAuthToken(data.accessToken);
     setUser(data.user);
@@ -142,7 +143,10 @@ export function resolveAuthError(error: unknown, fallback: string): string {
 function translateAuthMessage(message: string): string {
   const map: Record<string, string> = {
     "Username already in use": "Este nome de usuário já está em uso.",
-    "Invalid credentials": "Usuário ou senha inválidos.",
+    "Email already in use": "Este e-mail já está em uso.",
+    "Email or username already in use":
+      "Este e-mail ou nome de usuário já está em uso.",
+    "Invalid credentials": "Usuário/e-mail ou senha inválidos.",
     "Invalid token": "Sessão expirada. Entre novamente.",
     "Missing token": "Faça login para continuar.",
   };

@@ -3,8 +3,8 @@ import { IsString, MaxLength, MinLength } from 'class-validator';
 export class LoginDto {
   @IsString()
   @MinLength(3)
-  @MaxLength(32)
-  username: string;
+  @MaxLength(254)
+  identifier: string;
 
   @IsString()
   @MinLength(8)
