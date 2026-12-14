@@ -101,3 +101,6 @@ Error Handling: Always handle external API failures and 404s gracefully using Ne
 8. Already existing content
 
 If I ask for something, search in the internet if it already exists and gimme the link and ask if I want you to use the already done content.
+
+9. Don't say too much. 
+Say only the minimun for me to understand and if possible, arrange the content in graphics
