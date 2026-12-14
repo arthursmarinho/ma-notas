@@ -8,41 +8,32 @@ export default function Navbar() {
   const { user, status, isAuthenticated, logout } = useAuth();
 
   return (
-    <header className="border-b border-black bg-black text-[11px] text-white">
+    <header className="text-[16px] text-[#4db8ff]">
       <div className="mx-auto flex h-7 w-full max-w-[980px] items-center justify-between gap-3 px-2 sm:px-3">
         <nav className="flex flex-wrap items-center gap-x-3 gap-y-0.5">
-          <Link href="/" className="text-white no-underline hover:underline">
+          <Link href="/" >
             Home
           </Link>
-          <Link
-            href="/#search"
-            className="text-white no-underline hover:underline"
-          >
+          <Link href="/#search" >
             Buscar
           </Link>
-          <Link
-            href="/perfil"
-            className="text-white no-underline hover:underline"
-          >
+          <Link href="/perfil" >
             Estante
           </Link>
         </nav>
 
         <div className="flex items-center gap-2">
           {status === "loading" ? (
-            <span className="text-white/60">…</span>
+            <span className="opacity-60">…</span>
           ) : isAuthenticated && user ? (
             <>
-              <Link
-                href="/perfil"
-                className="text-white no-underline hover:underline"
-              >
+              <Link href="/perfil" >
                 {user.username}
               </Link>
               <button
                 type="button"
                 onClick={logout}
-                className="cursor-pointer border-0 bg-transparent p-0 text-[11px] text-white underline"
+                className={`cursor-pointer border-0 p-0 text-[11px]`}
               >
                 Logout
               </button>
@@ -50,7 +41,7 @@ export default function Navbar() {
           ) : (
             <Link
               href="/login"
-              className="inline-flex items-center gap-1 text-white no-underline hover:underline"
+              className={`inline-flex items-center gap-1`}
             >
               <Lock className="size-3" />
               Login / Register
