@@ -16,6 +16,7 @@ import { MovieModule } from './movie/movie.module.js';
 import { MusicModule } from './music/music.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { ProfileModule } from './profile/profile.module.js';
+import { RecommendationModule } from './recommendation/recommendation.module.js';
 import { RedisModule } from './redis/redis.module.js';
 import { ReviewModule } from './review/review.module.js';
 import { SearchModule } from './search/search.module.js';
@@ -41,6 +42,7 @@ AppModule = __decorate([
             BooksModule,
             YoutubeModule,
             SearchModule,
+            RecommendationModule,
         ],
         controllers: [AppController],
         providers: [

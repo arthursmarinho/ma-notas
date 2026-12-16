@@ -12,16 +12,16 @@ export default function GlobalError({
 }) {
   return (
     <PortalFrame title="Erro">
-      <div className="border border-[#999] bg-white p-4 shadow-[2px_2px_8px_rgba(0,0,0,0.15)]">
-        <h1 className="font-serif text-xl text-black">Algo deu errado</h1>
-        <p className="mt-2 text-sm text-[#555]">
+      <div className="border border-(--ma-line) bg-(--ma-surface) p-4 shadow-(--ma-card-shadow)">
+        <h1 className="font-serif text-xl text-(--ma-ink)">Algo deu errado</h1>
+        <p className="mt-2 text-sm text-(--ma-muted)">
           {error.message || "Não foi possível carregar esta página."}
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-4 text-sm">
           <button
             type="button"
             onClick={reset}
-            className="cursor-pointer border border-[#163a8a] bg-gradient-to-b from-[#3b82f6] to-[#1d4ed8] px-3 py-1.5 font-bold text-white"
+            className="cursor-pointer border border-(--ma-accent-strong) bg-gradient-to-b from-(--ma-accent-hi) to-(--ma-accent) px-3 py-1.5 font-bold text-(--ma-ink-inverse)"
           >
             Tentar de novo
           </button>

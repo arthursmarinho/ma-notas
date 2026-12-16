@@ -105,27 +105,27 @@ export default function ShelfControls({ item }: ShelfControlsProps) {
   return (
     <section
       aria-labelledby="shelf-heading"
-      className="border border-[#999] bg-white shadow-[2px_2px_8px_rgba(0,0,0,0.15)]"
+      className="border border-(--ma-line) bg-(--ma-surface) shadow-(--ma-card-shadow)"
     >
-      <header className="border-b border-black bg-black px-3 py-2">
-        <h2 id="shelf-heading" className="font-serif text-base text-white">
+      <header className="border-b border-(--ma-line-strong) bg-(--ma-panel) px-3 py-2">
+        <h2 id="shelf-heading" className="font-serif text-base text-(--ma-ink-inverse)">
           Sua estante
         </h2>
       </header>
 
       <div className="p-3">
-        <p className="text-sm text-[#555]">
+        <p className="text-sm text-(--ma-muted)">
           Marque o status deste título: quero consumir, em andamento ou
           concluído.
         </p>
 
         <div className="mt-3">
           {authStatus === "loading" || loading ? (
-            <p className="text-sm text-[#555]">Carregando estante…</p>
+            <p className="text-sm text-(--ma-muted)">Carregando estante…</p>
           ) : !isAuthenticated ? (
             <div>
               <Link href={loginHref}>Entrar para salvar na estante</Link>
-              <p className="mt-1 text-xs text-[#555]">
+              <p className="mt-1 text-xs text-(--ma-muted)">
                 Faça login para organizar seus itens.
               </p>
             </div>
@@ -147,8 +147,8 @@ export default function ShelfControls({ item }: ShelfControlsProps) {
                     onClick={() => void handleSelect(option.value)}
                     className={`cursor-pointer border px-2 py-1.5 text-[11px] disabled:opacity-60 ${
                       selected
-                        ? "border-[#1d4ed8] bg-[#1d4ed8] text-white"
-                        : "border-[#999] bg-[#f5f5f5] text-black hover:bg-[#eee]"
+                        ? "border-(--ma-accent) bg-(--ma-accent) text-(--ma-ink-inverse)"
+                        : "border-(--ma-line) bg-(--ma-surface-alt) text-(--ma-ink) hover:bg-(--ma-surface-alt)"
                     }`}
                   >
                     {option.label}
@@ -159,9 +159,9 @@ export default function ShelfControls({ item }: ShelfControlsProps) {
           )}
 
           {isAuthenticated && currentStatus && !loading ? (
-            <p className="mt-2 text-xs text-[#555]">
+            <p className="mt-2 text-xs text-(--ma-muted)">
               Status atual:{" "}
-              <span className="font-bold text-black">
+              <span className="font-bold text-(--ma-ink)">
                 {
                   SHELF_STATUS_OPTIONS.find(
                     (option) => option.value === currentStatus,
@@ -172,7 +172,7 @@ export default function ShelfControls({ item }: ShelfControlsProps) {
           ) : null}
 
           {error ? (
-            <p role="alert" className="mt-2 text-sm text-[#cc0000]">
+            <p role="alert" className="mt-2 text-sm text-(--ma-danger)">
               {error}
             </p>
           ) : null}

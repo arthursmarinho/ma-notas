@@ -1,5 +1,5 @@
-import HomePortal from "./components/home/HomePortal";
+import HomeView from "./components/home/HomeView";
 
 export default function Home() {
-  return <HomePortal />;
+  return <HomeView />;
 }

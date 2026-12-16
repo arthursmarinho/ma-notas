@@ -14,9 +14,9 @@ export default function SearchResultCard({ item }: SearchResultCardProps) {
   return (
     <Link
       href={href}
-      className="group flex gap-3 border border-transparent p-2 no-underline hover:bg-[#e8f0fe] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1d4ed8]"
+      className="group flex gap-3 border border-transparent p-2 no-underline hover:bg-(--ma-accent-soft) focus-visible:outline focus-visible:outline-2 focus-visible:outline-(--ma-accent)"
     >
-      <div className="relative h-16 w-12 shrink-0 overflow-hidden border border-[#ccc] bg-[#eee]">
+      <div className="relative h-16 w-12 shrink-0 overflow-hidden border border-(--ma-line-soft) bg-(--ma-surface-alt)">
         {item.imageUrl ? (
           <Image
             src={item.imageUrl}
@@ -27,16 +27,16 @@ export default function SearchResultCard({ item }: SearchResultCardProps) {
             unoptimized
           />
         ) : (
-          <div className="flex h-full items-center justify-center text-[10px] text-[#555]">
+          <div className="flex h-full items-center justify-center text-[10px] text-(--ma-muted)">
             —
           </div>
         )}
       </div>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-bold text-[#1d4ed8] underline">
+        <p className="truncate text-sm font-bold text-(--ma-accent) underline">
           {item.title}
         </p>
-        <p className="mt-0.5 truncate text-xs text-[#555] no-underline">
+        <p className="mt-0.5 truncate text-xs text-(--ma-muted) no-underline">
           {label}
           {item.creator ? ` · ${item.creator}` : ""}
           {item.releaseDate ? ` · ${item.releaseDate.slice(0, 4)}` : ""}

@@ -29,16 +29,16 @@ export default function MediaDetailView({ item }: MediaDetailViewProps) {
         <Link href="/#search">← Voltar à busca</Link>
       </p>
 
-      <article className="border border-[#999] bg-white shadow-[2px_2px_8px_rgba(0,0,0,0.15)]">
-        <header className="border-b border-black bg-black px-3 py-2">
-          <h1 className="font-serif text-base text-white sm:text-lg">
+      <article className="border border-(--ma-line) bg-(--ma-surface) shadow-(--ma-card-shadow)">
+        <header className="border-b border-(--ma-line-strong) bg-(--ma-panel) px-3 py-2">
+          <h1 className="font-serif text-base text-(--ma-ink-inverse) sm:text-lg">
             {item.title}
           </h1>
         </header>
 
         <div className="flex flex-col gap-6 p-4 sm:flex-row sm:gap-8">
           {!isYoutube && (
-            <div className="relative mx-auto aspect-2/3 w-40 shrink-0 overflow-hidden border border-[#999] bg-[#eee] sm:mx-0 sm:w-44">
+            <div className="relative mx-auto aspect-2/3 w-40 shrink-0 overflow-hidden border border-(--ma-line) bg-(--ma-surface-alt) sm:mx-0 sm:w-44">
               {item.imageUrl ? (
                 <Image
                   src={item.imageUrl}
@@ -50,7 +50,7 @@ export default function MediaDetailView({ item }: MediaDetailViewProps) {
                   priority
                 />
               ) : (
-                <div className="flex h-full items-center justify-center px-3 text-center text-xs text-[#555]">
+                <div className="flex h-full items-center justify-center px-3 text-center text-xs text-(--ma-muted)">
                   Sem capa
                 </div>
               )}
@@ -58,12 +58,12 @@ export default function MediaDetailView({ item }: MediaDetailViewProps) {
           )}
 
           <div className="min-w-0 flex-1">
-            <p className="text-xs text-[#555]">
+            <p className="text-xs text-(--ma-muted)">
               {kindLabel}
               {item.cached ? " · cache" : ""}
             </p>
 
-            <dl className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-[#555]">
+            <dl className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-(--ma-muted)">
               {item.creator ? (
                 <div>
                   <dt className="sr-only">Criador</dt>
@@ -79,7 +79,7 @@ export default function MediaDetailView({ item }: MediaDetailViewProps) {
               {typeof item.externalRating === "number" ? (
                 <div>
                   <dt className="sr-only">Nota externa</dt>
-                  <dd className="text-black">
+                  <dd className="text-(--ma-ink)">
                     ★ {item.externalRating.toFixed(1)}
                   </dd>
                 </div>
@@ -87,11 +87,11 @@ export default function MediaDetailView({ item }: MediaDetailViewProps) {
             </dl>
 
             {item.description ? (
-              <p className="mt-4 text-sm leading-relaxed text-black">
+              <p className="mt-4 text-sm leading-relaxed text-(--ma-ink)">
                 {item.description}
               </p>
             ) : (
-              <p className="mt-4 text-sm italic text-[#555]">
+              <p className="mt-4 text-sm italic text-(--ma-muted)">
                 Sem sinopse disponível.
               </p>
             )}
@@ -99,7 +99,7 @@ export default function MediaDetailView({ item }: MediaDetailViewProps) {
         </div>
 
         {isYoutube ? (
-          <div className="border-t border-[#ccc] p-4">
+          <div className="border-t border-(--ma-line-soft) p-4">
             <YoutubeEmbed videoId={item.externalId} title={item.title} />
           </div>
         ) : null}

@@ -112,7 +112,7 @@ export default function ProfileView() {
   if (authStatus === "loading" || (isAuthenticated && loading && !profile)) {
     return (
       <PortalFrame title="Perfil">
-        <p className="text-sm text-[#555]">Carregando perfil…</p>
+        <p className="text-sm text-(--ma-muted)">Carregando perfil…</p>
       </PortalFrame>
     );
   }
@@ -120,7 +120,7 @@ export default function ProfileView() {
   if (!isAuthenticated) {
     return (
       <PortalFrame title="Perfil">
-        <p className="text-sm text-[#555]">Redirecionando para o login…</p>
+        <p className="text-sm text-(--ma-muted)">Redirecionando para o login…</p>
       </PortalFrame>
     );
   }
@@ -128,7 +128,7 @@ export default function ProfileView() {
   if (error && !profile) {
     return (
       <PortalFrame title="Perfil">
-        <p role="alert" className="text-sm text-[#cc0000]">
+        <p role="alert" className="text-sm text-(--ma-danger)">
           {error}
         </p>
       </PortalFrame>
@@ -144,18 +144,18 @@ export default function ProfileView() {
 
   return (
     <PortalFrame title={`Perfil · @${displayName}`}>
-      <div className="border border-[#999] bg-white shadow-[2px_2px_8px_rgba(0,0,0,0.15)]">
-        <header className="border-b border-black bg-black px-3 py-2">
-          <h1 className="font-serif text-base text-white">
+      <div className="border border-(--ma-line) bg-(--ma-surface) shadow-(--ma-card-shadow)">
+        <header className="border-b border-(--ma-line-strong) bg-(--ma-panel) px-3 py-2">
+          <h1 className="font-serif text-base text-(--ma-ink-inverse)">
             Concluídos este mês
           </h1>
         </header>
         <div className="px-4 py-4">
-          <p className="text-xs capitalize text-[#555]">{monthLabel}</p>
-          <p className="mt-1 font-serif text-4xl tabular-nums text-black">
+          <p className="text-xs capitalize text-(--ma-muted)">{monthLabel}</p>
+          <p className="mt-1 font-serif text-4xl tabular-nums text-(--ma-ink)">
             {profile.monthlyCompletions}
           </p>
-          <p className="mt-1 text-xs text-[#555]">
+          <p className="mt-1 text-xs text-(--ma-muted)">
             {profile.monthlyCompletions === 1
               ? "item marcado como concluído"
               : "itens marcados como concluídos"}
@@ -163,28 +163,28 @@ export default function ProfileView() {
         </div>
       </div>
 
-      <section className="mt-3 border border-[#999] bg-white shadow-[2px_2px_8px_rgba(0,0,0,0.15)]">
-        <header className="border-b border-black bg-black px-3 py-2">
-          <h2 className="font-serif text-base text-white">Estante</h2>
+      <section id="estante" className="mt-3 scroll-mt-24 border border-(--ma-line) bg-(--ma-surface) shadow-(--ma-card-shadow)">
+        <header className="border-b border-(--ma-line-strong) bg-(--ma-panel) px-3 py-2">
+          <h2 className="font-serif text-base text-(--ma-ink-inverse)">Estante</h2>
         </header>
         <div className="space-y-6 p-3">
           {SHELF_STATUS_OPTIONS.map((option) => {
             const entries = shelvesByStatus[option.value];
             return (
               <div key={option.value}>
-                <div className="mb-2 flex items-baseline justify-between gap-3 border-b border-[#ddd] pb-1">
-                  <h3 className="text-sm font-bold text-black">
+                <div className="mb-2 flex items-baseline justify-between gap-3 border-b border-(--ma-line-soft) pb-1">
+                  <h3 className="text-sm font-bold text-(--ma-ink)">
                     {option.label}
                   </h3>
-                  <span className="text-xs text-[#555]">{entries.length}</span>
+                  <span className="text-xs text-(--ma-muted)">{entries.length}</span>
                 </div>
 
                 {entries.length === 0 ? (
-                  <p className="border border-dashed border-[#999] bg-[#f5f5f5] px-3 py-3 text-sm text-[#555]">
+                  <p className="border border-dashed border-(--ma-line) bg-(--ma-surface-alt) px-3 py-3 text-sm text-(--ma-muted)">
                     Nada por aqui ainda.
                   </p>
                 ) : (
-                  <ul className="divide-y divide-[#ddd] border border-[#ccc]">
+                  <ul className="divide-y divide-(--ma-line-soft) border border-(--ma-line-soft)">
                     {entries.map((entry) => (
                       <li key={entry.id}>
                         <Link
@@ -192,9 +192,9 @@ export default function ProfileView() {
                             entry.mediaItem.type,
                             entry.mediaItem.externalId,
                           )}
-                          className="flex gap-3 p-2 no-underline hover:bg-[#e8f0fe]"
+                          className="flex gap-3 p-2 no-underline hover:bg-(--ma-accent-soft)"
                         >
-                          <div className="relative h-14 w-10 shrink-0 overflow-hidden border border-[#ccc] bg-[#eee]">
+                          <div className="relative h-14 w-10 shrink-0 overflow-hidden border border-(--ma-line-soft) bg-(--ma-surface-alt)">
                             {entry.mediaItem.imageUrl ? (
                               <Image
                                 src={entry.mediaItem.imageUrl}
@@ -205,16 +205,16 @@ export default function ProfileView() {
                                 unoptimized
                               />
                             ) : (
-                              <div className="flex h-full items-center justify-center text-[10px] text-[#555]">
+                              <div className="flex h-full items-center justify-center text-[10px] text-(--ma-muted)">
                                 —
                               </div>
                             )}
                           </div>
                           <div className="min-w-0">
-                            <p className="truncate text-sm font-bold text-[#1d4ed8] underline">
+                            <p className="truncate text-sm font-bold text-(--ma-accent) underline">
                               {entry.mediaItem.title}
                             </p>
-                            <p className="mt-0.5 text-xs text-[#555]">
+                            <p className="mt-0.5 text-xs text-(--ma-muted)">
                               {mediaTypeLabel(entry.mediaItem.type)}
                               {entry.mediaItem.creator
                                 ? ` · ${entry.mediaItem.creator}`
@@ -232,18 +232,18 @@ export default function ProfileView() {
         </div>
       </section>
 
-      <section className="mt-3 border border-[#999] bg-white shadow-[2px_2px_8px_rgba(0,0,0,0.15)]">
-        <header className="border-b border-black bg-black px-3 py-2">
-          <h2 className="font-serif text-base text-white">Suas avaliações</h2>
+      <section className="mt-3 border border-(--ma-line) bg-(--ma-surface) shadow-(--ma-card-shadow)">
+        <header className="border-b border-(--ma-line-strong) bg-(--ma-panel) px-3 py-2">
+          <h2 className="font-serif text-base text-(--ma-ink-inverse)">Suas avaliações</h2>
         </header>
 
         {profile.reviews.length === 0 ? (
-          <p className="p-4 text-sm text-[#555]">
+          <p className="p-4 text-sm text-(--ma-muted)">
             Você ainda não publicou avaliações.{" "}
             <Link href="/#search">Buscar um título</Link> para começar.
           </p>
         ) : (
-          <ul className="divide-y divide-[#ddd]">
+          <ul className="divide-y divide-(--ma-line-soft)">
             {profile.reviews.map((review) => (
               <li key={review.id} className="px-4 py-3">
                 <div className="flex flex-wrap items-start justify-between gap-2">
@@ -257,22 +257,22 @@ export default function ProfileView() {
                     >
                       {review.mediaItem.title}
                     </Link>
-                    <p className="mt-0.5 text-xs text-[#555]">
+                    <p className="mt-0.5 text-xs text-(--ma-muted)">
                       {mediaTypeLabel(review.mediaItem.type)} ·{" "}
                       {formatReviewDate(review.createdAt)}
                     </p>
                   </div>
                   <p
-                    className="text-sm text-[#1d4ed8]"
+                    className="text-sm text-(--ma-accent)"
                     aria-label={`${review.score} de 5 estrelas`}
                   >
                     {"★".repeat(review.score)}
-                    <span className="text-[#ccc]">
+                    <span className="text-(--ma-panel-muted)">
                       {"★".repeat(5 - review.score)}
                     </span>
                   </p>
                 </div>
-                <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-black">
+                <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-(--ma-ink)">
                   {review.body}
                 </p>
               </li>

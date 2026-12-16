@@ -7,10 +7,10 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: Arial, Helvetica, sans-serif;
-  --font-serif: Arial, Helvetica, sans-serif;
-  --font-heading: Arial, Helvetica, sans-serif;
-  --font-mono: Arial, Helvetica, sans-serif;
+  --font-sans: var(--ma-font-body);
+  --font-serif: var(--ma-font-heading);
+  --font-heading: var(--ma-font-heading);
+  --font-mono: var(--ma-font-mono);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -40,77 +40,175 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: 0;
-  --radius-md: 0;
-  --radius-lg: 0;
-  --radius-xl: 0;
-  --radius-2xl: 0;
-  --radius-3xl: 0;
-  --radius-4xl: 0;
+  --radius-sm: var(--ma-radius-sm);
+  --radius-md: var(--ma-radius);
+  --radius-lg: var(--ma-radius);
+  --radius-xl: var(--ma-radius-lg);
+  --radius-2xl: var(--ma-radius-lg);
+  --radius-3xl: var(--ma-radius-lg);
+  --radius-4xl: var(--ma-radius-lg);
 }
 
-/* 2010 portal — white page, blue links, zero radius */
+/* Warm minimal portfolio theme — palette from yudiganeko.com */
 :root {
-  --background: #ffffff;
-  --foreground: #000000;
+  --ma-font-body: var(--font-geist-mono), ui-monospace, monospace;
+  --ma-font-heading: var(--font-geist), system-ui, sans-serif;
+  --ma-font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --ma-heading-weight: 600;
+  --ma-width: 900px;
+  --ma-radius-sm: 8px;
+  --ma-radius: 16px;
+  --ma-radius-lg: 24px;
+  --ma-radius-btn: 9999px;
 
-  --card: #ffffff;
-  --card-foreground: #000000;
+  --ma-page: #f9f7f4;
+  --ma-surface: #fefcf8;
+  --ma-surface-alt: #f0ede6;
+  --ma-ink: #1c1e26;
+  --ma-ink-inverse: #f9f7f4;
+  --ma-muted: #5a5854;
+  --ma-line: rgba(28, 30, 38, 0.12);
+  --ma-line-soft: rgba(28, 30, 38, 0.08);
+  --ma-line-strong: rgba(28, 30, 38, 0.28);
 
-  --popover: #ffffff;
-  --popover-foreground: #000000;
+  --ma-accent: #a35139;
+  --ma-accent-hi: #b45f45;
+  --ma-accent-strong: #8a4330;
+  --ma-accent-soft: #f4e6df;
+  --ma-link: #a35139;
+  --ma-link-hover: #2c3b4d;
 
-  --primary: #1d4ed8;
-  --primary-foreground: #ffffff;
+  --ma-panel: #1b2632;
+  --ma-panel-ink: #f9f7f4;
+  --ma-panel-hi: #243142;
+  --ma-panel-line: #3a4a5d;
+  --ma-panel-link: #ffb162;
+  --ma-panel-link-hi: #ffc78f;
+  --ma-panel-link-line: #3a4a5d;
+  --ma-panel-input: #f0ede6;
+  --ma-panel-muted: #bcb4a4;
 
-  --secondary: #e5e5e5;
-  --secondary-foreground: #000000;
+  --ma-danger: #b42318;
+  --ma-danger-inverse: #ff9b8a;
+  --ma-highlight: #ffb162;
+  --ma-highlight-ink: #a35139;
+  --ma-highlight-line: #c9c1b1;
+  --ma-highlight-soft: #fbf1e4;
 
-  --muted: #f0f0f0;
-  --muted-foreground: #555555;
+  --ma-nav-bg: transparent;
+  --ma-nav-ink: #2c3b4d;
+  --ma-nav-line: transparent;
 
-  --accent: #e8f0fe;
-  --accent-foreground: #1d4ed8;
+  --ma-card-shadow: 0 1px 2px rgba(28, 30, 38, 0.04), 0 8px 24px rgba(28, 30, 38, 0.06);
+  --ma-pop-shadow: 0 12px 32px rgba(28, 30, 38, 0.16);
+  --ma-inset-shadow: none;
+  --ma-btn-shadow: 0 1px 2px rgba(28, 30, 38, 0.12);
+}
 
-  --destructive: #cc0000;
+/* Dark mode — palette from the reference site's .dark theme */
+.dark {
+  color-scheme: dark;
 
-  --border: #999999;
-  --input: #cccccc;
-  --ring: #1d4ed8;
+  --ma-page: #171b24;
+  --ma-surface: #1f2733;
+  --ma-surface-alt: #2e3846;
+  --ma-ink: #f9f7f4;
+  --ma-ink-inverse: #171b24;
+  --ma-muted: #bcb4a4;
+  --ma-line: rgba(249, 247, 244, 0.12);
+  --ma-line-soft: rgba(249, 247, 244, 0.08);
+  --ma-line-strong: rgba(249, 247, 244, 0.28);
 
-  --chart-1: #1d4ed8;
-  --chart-2: #000000;
-  --chart-3: #666666;
-  --chart-4: #f5d76e;
-  --chart-5: #ffffff;
+  --ma-accent: #ffb162;
+  --ma-accent-hi: #ffc78f;
+  --ma-accent-strong: #e8964a;
+  --ma-accent-soft: #3a2f26;
+  --ma-link: #ffb162;
+  --ma-link-hover: #ffc78f;
 
-  --radius: 0;
+  --ma-panel: #121720;
+  --ma-panel-ink: #f9f7f4;
+  --ma-panel-hi: #262f3c;
+  --ma-panel-line: #3a4a5d;
+  --ma-panel-input: #262f3c;
+  --ma-panel-muted: #bcb4a4;
 
-  --sidebar: #ffffff;
-  --sidebar-foreground: #000000;
-  --sidebar-primary: #1d4ed8;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f0f0f0;
-  --sidebar-accent-foreground: #000000;
-  --sidebar-border: #999999;
-  --sidebar-ring: #1d4ed8;
+  --ma-danger: #ff8a7a;
+  --ma-danger-inverse: #ff9b8a;
+  --ma-highlight-ink: #ffb162;
+  --ma-highlight-line: #4a4234;
+  --ma-highlight-soft: #2a2520;
+
+  --ma-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 8px 24px rgba(0, 0, 0, 0.25);
+  --ma-pop-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  --ma-btn-shadow: none;
+}
+
+:root {
+  --background: var(--ma-page);
+  --foreground: var(--ma-ink);
+  --card: var(--ma-surface);
+  --card-foreground: var(--ma-ink);
+  --popover: var(--ma-surface);
+  --popover-foreground: var(--ma-ink);
+  --primary: var(--ma-accent);
+  --primary-foreground: var(--ma-ink-inverse);
+  --secondary: var(--ma-surface-alt);
+  --secondary-foreground: var(--ma-ink);
+  --muted: var(--ma-surface-alt);
+  --muted-foreground: var(--ma-muted);
+  --accent: var(--ma-accent-soft);
+  --accent-foreground: var(--ma-accent);
+  --destructive: var(--ma-danger);
+  --border: var(--ma-line);
+  --input: var(--ma-line-soft);
+  --ring: var(--ma-accent);
+  --chart-1: var(--ma-accent);
+  --chart-2: var(--ma-ink);
+  --chart-3: var(--ma-muted);
+  --chart-4: var(--ma-highlight);
+  --chart-5: var(--ma-surface);
+  --radius: var(--ma-radius);
+  --sidebar: var(--ma-surface);
+  --sidebar-foreground: var(--ma-ink);
+  --sidebar-primary: var(--ma-accent);
+  --sidebar-primary-foreground: var(--ma-ink-inverse);
+  --sidebar-accent: var(--ma-surface-alt);
+  --sidebar-accent-foreground: var(--ma-ink);
+  --sidebar-border: var(--ma-line);
+  --sidebar-ring: var(--ma-accent);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    border-radius: 0 !important;
+  }
+  [class~="border"],
+  [class*="shadow-("],
+  textarea {
+    border-radius: var(--ma-radius);
+  }
+  button,
+  input,
+  select,
+  a[class~="border"] {
+    border-radius: var(--ma-radius-btn);
+  }
+  [class*="bg-(--ma-panel"] {
+    --ma-ink-inverse: var(--ma-panel-ink);
   }
   body {
-    @apply bg-white text-black;
-    font-family: Arial, Helvetica, sans-serif;
+    background: var(--ma-page);
+    color: var(--ma-ink);
+    font-family: var(--ma-font-body);
   }
   a {
-    color: #1d4ed8;
+    color: var(--ma-link);
     text-decoration: underline;
+    text-underline-offset: 2px;
   }
   a:hover {
-    color: #1e40af;
+    color: var(--ma-link-hover);
   }
   h1,
   h2,
@@ -118,14 +216,34 @@
   h4,
   h5,
   h6 {
-    @apply text-black;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: var(--ma-font-heading);
+    font-weight: var(--ma-heading-weight);
+  }
+  .font-serif {
+    font-family: var(--ma-font-heading);
   }
   button,
   input,
   textarea,
   select {
-    font-family: Arial, Helvetica, sans-serif;
-    border-radius: 0 !important;
+    font-family: var(--ma-font-body);
   }
+  input,
+  textarea,
+  select {
+    color: inherit;
+  }
+}
+
+body {
+  letter-spacing: 0.02em;
+}
+.font-serif,
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+}
+[class~="border"]:has(> header) {
+  overflow: clip;
 }

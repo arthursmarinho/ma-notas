@@ -81,7 +81,7 @@ function StarRating({
           return (
             <span
               key={score}
-              className={active ? "text-[#1d4ed8]" : "text-[#ccc]"}
+              className={active ? "text-(--ma-accent)" : "text-(--ma-panel-muted)"}
               aria-hidden
             >
               ★
@@ -99,7 +99,7 @@ function StarRating({
             disabled={disabled}
             onClick={() => onChange?.(score)}
             className={`cursor-pointer text-lg leading-none ${
-              active ? "text-[#1d4ed8]" : "text-[#ccc] hover:text-[#93c5fd]"
+              active ? "text-(--ma-accent)" : "text-(--ma-panel-muted) hover:text-(--ma-panel-link-hi)"
             }`}
           >
             ★
@@ -273,31 +273,31 @@ export default function ReviewsSection({ item }: ReviewsSectionProps) {
   return (
     <section
       aria-labelledby="reviews-heading"
-      className="border border-[#999] bg-white shadow-[2px_2px_8px_rgba(0,0,0,0.15)]"
+      className="border border-(--ma-line) bg-(--ma-surface) shadow-(--ma-card-shadow)"
     >
-      <header className="border-b border-black bg-black px-3 py-2">
-        <h2 id="reviews-heading" className="font-serif text-base text-white">
+      <header className="border-b border-(--ma-line-strong) bg-(--ma-panel) px-3 py-2">
+        <h2 id="reviews-heading" className="font-serif text-base text-(--ma-ink-inverse)">
           Avaliações da comunidade
         </h2>
       </header>
 
       <div className="p-3">
         {loading ? (
-          <p className="text-sm text-[#555]">Carregando avaliações…</p>
+          <p className="text-sm text-(--ma-muted)">Carregando avaliações…</p>
         ) : null}
 
         {error ? (
-          <p role="alert" className="text-sm text-[#cc0000]">
+          <p role="alert" className="text-sm text-(--ma-danger)">
             {error}
           </p>
         ) : null}
 
         {isEmpty ? (
-          <p className="text-sm leading-relaxed text-[#555]">
+          <p className="text-sm leading-relaxed text-(--ma-muted)">
             Ainda não há avaliações para “{item.title}”. Seja o primeiro.
           </p>
         ) : (
-          <p className="text-sm text-[#555]">
+          <p className="text-sm text-(--ma-muted)">
             {reviews.length}{" "}
             {reviews.length === 1 ? "avaliação" : "avaliações"}
           </p>
@@ -306,7 +306,7 @@ export default function ReviewsSection({ item }: ReviewsSectionProps) {
         {!loading && !isAuthenticated && authStatus !== "loading" ? (
           <div className="mt-3">
             <Link href={loginHref}>Entrar para avaliar</Link>
-            <p className="mt-1 text-xs text-[#555]">
+            <p className="mt-1 text-xs text-(--ma-muted)">
               Faça login para publicar sua avaliação.
             </p>
           </div>
@@ -315,9 +315,9 @@ export default function ReviewsSection({ item }: ReviewsSectionProps) {
         {showCreateForm ? (
           <form
             onSubmit={handleCreate}
-            className="mt-4 space-y-2 border border-[#ccc] bg-[#f5f5f5] p-3"
+            className="mt-4 space-y-2 border border-(--ma-line-soft) bg-(--ma-surface-alt) p-3"
           >
-            <p className="text-sm font-bold text-black">Escrever avaliação</p>
+            <p className="text-sm font-bold text-(--ma-ink)">Escrever avaliação</p>
             <StarRating
               value={score}
               onChange={setScore}
@@ -332,12 +332,12 @@ export default function ReviewsSection({ item }: ReviewsSectionProps) {
               disabled={submitting}
               rows={4}
               placeholder="O que você achou?"
-              className="w-full border border-[#999] bg-white px-2 py-1.5 text-sm outline-none focus:border-[#1d4ed8] disabled:opacity-60"
+              className="w-full border border-(--ma-line) bg-(--ma-surface) px-2 py-1.5 text-sm outline-none focus:border-(--ma-accent) disabled:opacity-60"
             />
             <button
               type="submit"
               disabled={submitting || body.trim().length === 0}
-              className="cursor-pointer border border-[#163a8a] bg-gradient-to-b from-[#3b82f6] to-[#1d4ed8] px-3 py-1.5 text-sm font-bold text-white disabled:opacity-60"
+              className="cursor-pointer border border-(--ma-accent-strong) bg-gradient-to-b from-(--ma-accent-hi) to-(--ma-accent) px-3 py-1.5 text-sm font-bold text-(--ma-ink-inverse) disabled:opacity-60"
             >
               {submitting ? "Publicando…" : "Publicar avaliação"}
             </button>
@@ -345,19 +345,19 @@ export default function ReviewsSection({ item }: ReviewsSectionProps) {
         ) : null}
 
         {formError ? (
-          <p role="alert" className="mt-3 text-sm text-[#cc0000]">
+          <p role="alert" className="mt-3 text-sm text-(--ma-danger)">
             {formError}
           </p>
         ) : null}
 
         {!loading && reviews.length > 0 ? (
-          <ul className="mt-4 divide-y divide-[#ddd] border border-[#ccc]">
+          <ul className="mt-4 divide-y divide-(--ma-line-soft) border border-(--ma-line-soft)">
             {reviews.map((review) => {
               const isOwn = user?.id === review.user.id;
               const isEditing = editingId === review.id;
 
               return (
-                <li key={review.id} className="bg-white px-3 py-3">
+                <li key={review.id} className="bg-(--ma-surface) px-3 py-3">
                   {isEditing ? (
                     <form onSubmit={handleUpdate} className="space-y-2">
                       <p className="text-sm font-bold">
@@ -376,13 +376,13 @@ export default function ReviewsSection({ item }: ReviewsSectionProps) {
                         maxLength={5000}
                         disabled={savingEdit}
                         rows={4}
-                        className="w-full border border-[#999] bg-white px-2 py-1.5 text-sm outline-none focus:border-[#1d4ed8] disabled:opacity-60"
+                        className="w-full border border-(--ma-line) bg-(--ma-surface) px-2 py-1.5 text-sm outline-none focus:border-(--ma-accent) disabled:opacity-60"
                       />
                       <div className="flex flex-wrap gap-2">
                         <button
                           type="submit"
                           disabled={savingEdit || editBody.trim().length === 0}
-                          className="cursor-pointer border border-[#163a8a] bg-[#1d4ed8] px-2 py-1 text-xs font-bold text-white disabled:opacity-60"
+                          className="cursor-pointer border border-(--ma-accent-strong) bg-(--ma-accent) px-2 py-1 text-xs font-bold text-(--ma-ink-inverse) disabled:opacity-60"
                         >
                           {savingEdit ? "Salvando…" : "Salvar"}
                         </button>
@@ -390,7 +390,7 @@ export default function ReviewsSection({ item }: ReviewsSectionProps) {
                           type="button"
                           disabled={savingEdit}
                           onClick={cancelEdit}
-                          className="cursor-pointer border border-[#999] bg-[#f5f5f5] px-2 py-1 text-xs text-black disabled:opacity-60"
+                          className="cursor-pointer border border-(--ma-line) bg-(--ma-surface-alt) px-2 py-1 text-xs text-(--ma-ink) disabled:opacity-60"
                         >
                           Cancelar
                         </button>
@@ -400,21 +400,21 @@ export default function ReviewsSection({ item }: ReviewsSectionProps) {
                     <>
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div>
-                          <p className="text-sm font-bold text-black">
+                          <p className="text-sm font-bold text-(--ma-ink)">
                             @{review.user.username}
                             {isOwn ? (
-                              <span className="ml-1 text-xs font-normal text-[#555]">
+                              <span className="ml-1 text-xs font-normal text-(--ma-muted)">
                                 (você)
                               </span>
                             ) : null}
                           </p>
-                          <p className="text-xs text-[#555]">
+                          <p className="text-xs text-(--ma-muted)">
                             {formatReviewDate(review.createdAt)}
                           </p>
                         </div>
                         <StarRating value={review.score} />
                       </div>
-                      <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-black">
+                      <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-(--ma-ink)">
                         {review.body}
                       </p>
                       {isOwn ? (
@@ -422,7 +422,7 @@ export default function ReviewsSection({ item }: ReviewsSectionProps) {
                           <button
                             type="button"
                             onClick={() => startEdit(review)}
-                            className="cursor-pointer border-0 bg-transparent p-0 text-[#1d4ed8] underline"
+                            className="cursor-pointer border-0 bg-transparent p-0 text-(--ma-accent) underline"
                           >
                             Editar
                           </button>
@@ -430,7 +430,7 @@ export default function ReviewsSection({ item }: ReviewsSectionProps) {
                             type="button"
                             disabled={deletingId === review.id}
                             onClick={() => void handleDelete(review.id)}
-                            className="cursor-pointer border-0 bg-transparent p-0 text-[#cc0000] underline disabled:opacity-60"
+                            className="cursor-pointer border-0 bg-transparent p-0 text-(--ma-danger) underline disabled:opacity-60"
                           >
                             {deletingId === review.id
                               ? "Excluindo…"

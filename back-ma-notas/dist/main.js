@@ -5,7 +5,7 @@ async function bootstrap() {
     const app = await NestFactory.create(AppModule);
     app.setGlobalPrefix('api');
     app.enableCors({
-        origin: process.env.CORS_ORIGIN?.split(',') ?? ['https://manotas.santosdev.com.br/'],
+        origin: process.env.CORS_ORIGIN?.split(',') ?? ['https://manotas.santosdev.com.br'],
     });
     app.useGlobalPipes(new ValidationPipe({
         whitelist: true,

@@ -8,9 +8,9 @@ type MediaNotFoundProps = {
 export default function MediaNotFound({ kindLabel }: MediaNotFoundProps) {
   return (
     <PortalFrame title={kindLabel}>
-      <div className="border border-[#999] bg-white p-4 shadow-[2px_2px_8px_rgba(0,0,0,0.15)]">
-        <h1 className="font-serif text-xl text-black">Não encontrado</h1>
-        <p className="mt-2 text-sm text-[#555]">
+      <div className="border border-(--ma-line) bg-(--ma-surface) p-4 shadow-(--ma-card-shadow)">
+        <h1 className="font-serif text-xl text-(--ma-ink)">Não encontrado</h1>
+        <p className="mt-2 text-sm text-(--ma-muted)">
           Este item não existe ou não está mais disponível na API.
         </p>
         <p className="mt-4 text-sm">

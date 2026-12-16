@@ -72,6 +72,8 @@ User Shelves / Tracking: Ability to save media items under status categories (WA
 
 Reviews & Ratings: Create, read, update, and delete (CRUD) user reviews (star rating + text) linked to a MediaItem (supports both albums and single tracks for music).
 
+Mood Recommendations: Home widget ("Não sei o que ver ou ouvir") that asks Gemini for 3 suggestions based on the user's local hour and current weather (Open-Meteo, browser geolocation, optional). Suggestions are resolved through the existing search providers and cached in Redis. Never persisted.
+
 User Profile & Basic Metrics: Display user's saved shelves, review history, and a simple monthly completion counter (Prisma count query for items completed in the current month).
 
 6. Out of Scope (Do NOT Implement Yet)
@@ -86,7 +88,7 @@ Social graph features (following, blocking, user-to-user taste comparison, activ
 
 Gamification (watering plants, badges, streaks) or payment gateways / subscriptions.
 
-Automated recommendation engines ("What should I read/watch next?", "Song of the day") or upcoming movie release calendars.
+Automated recommendation engines beyond the hour/weather widget ("Song of the day", taste-based recommendations) or upcoming movie release calendars.
 
 Bulk text import parsing or YouTube timestamp annotations.
 
