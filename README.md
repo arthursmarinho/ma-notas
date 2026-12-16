@@ -1,12 +1,8 @@
 # MA-Reviews
 
-Hub cultural full-stack para buscar, organizar e avaliar livros, filmes/séries, músicas (álbuns e faixas) e vídeos do YouTube.
+Projeto dedicado à minha eterna namorada, Milena.
 
-Projeto dedicado à minha eterna namorada, Milena — começamos a ler muitos livros e queríamos um lugar especial para guardar memórias e reviews (também de séries, filmes e músicas).
-
-Pra sempre te amarei, meu amor!
-
-<img src="https://umwsrnswiddcfshobxss.supabase.co/storage/v1/object/public/Images/GitHub%20read.me/Milena.jpeg" height="250px" width="250px" alt="Milena" />
+Pela necessidade de um um único lugar para guardar minhas reviews de filmes e músicas e por não saber o que combina com um dia chuvoso ou ensolarado, criei o MA reviews, local onde você pode dar notas e selecionar o que quer assistir, ler ou ouvir(Youtube, filmes e séries, músicas e livros).
 
 ## Stack
 
