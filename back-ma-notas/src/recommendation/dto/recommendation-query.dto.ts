@@ -12,6 +12,11 @@ import {
 import type { RecommendationCategory } from '../recommendation.types.js';
 
 export const MOOD_MAX_LENGTH = 140;
+export const FEEDBACK_MAX_LENGTH = 200;
+export const REJECTED_TITLE_MAX_LENGTH = 200;
+
+const normalizeText = ({ value }: { value: unknown }) =>
+  typeof value === 'string' ? value.trim().replace(/\s+/g, ' ') : value;
 
 enum RecommendationCategoryDto {
   books = 'books',
@@ -44,10 +49,20 @@ export class RecommendationQueryDto {
   lon?: number;
 
   @IsOptional()
-  @Transform(({ value }: { value: unknown }) =>
-    typeof value === 'string' ? value.trim().replace(/\s+/g, ' ') : value,
-  )
+  @Transform(normalizeText)
   @IsString()
   @MaxLength(MOOD_MAX_LENGTH)
   mood?: string;
+
+  @IsOptional()
+  @Transform(normalizeText)
+  @IsString()
+  @MaxLength(REJECTED_TITLE_MAX_LENGTH)
+  rejectedTitle?: string;
+
+  @IsOptional()
+  @Transform(normalizeText)
+  @IsString()
+  @MaxLength(FEEDBACK_MAX_LENGTH)
+  feedback?: string;
 }

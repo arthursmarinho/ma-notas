@@ -43,7 +43,7 @@ const COPY: Record<
 };
 
 const inputClassName =
-  "h-7 w-full border border-(--ma-panel-line) bg-(--ma-panel-input) px-1.5 text-sm text-(--ma-ink) outline-none focus:border-(--ma-panel-link) disabled:opacity-60";
+  "h-7 w-full border border-(--ma-line) bg-(--ma-surface-alt) px-1.5 text-sm text-(--ma-ink) outline-none focus:border-(--ma-accent) disabled:opacity-60";
 
 export default function AuthForm({ mode, redirectTo = "/" }: AuthFormProps) {
   const router = useRouter();
@@ -90,8 +90,8 @@ export default function AuthForm({ mode, redirectTo = "/" }: AuthFormProps) {
 
   return (
     <PortalFrame title="MA-REVIEWS">
-      <div className="mx-auto max-w-[320px] border border-(--ma-panel-line) bg-(--ma-panel) p-4 text-(--ma-ink-inverse) shadow-(--ma-card-shadow)">
-        <h1 className="font-serif text-lg text-(--ma-ink-inverse)">{copy.title}</h1>
+      <div className="mx-auto max-w-[320px] border border-(--ma-line) bg-(--ma-surface) p-4 text-(--ma-ink) shadow-(--ma-card-shadow)">
+        <h1 className="font-serif text-lg text-(--ma-ink)">{copy.title}</h1>
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-3">
           {mode === "register" ? (
@@ -99,7 +99,7 @@ export default function AuthForm({ mode, redirectTo = "/" }: AuthFormProps) {
               <div>
                 <label
                   htmlFor="auth-email"
-                  className="mb-1 block text-[11px] text-(--ma-ink-inverse)"
+                  className="mb-1 block text-[11px] text-(--ma-ink)"
                 >
                   Email
                 </label>
@@ -120,7 +120,7 @@ export default function AuthForm({ mode, redirectTo = "/" }: AuthFormProps) {
               <div>
                 <label
                   htmlFor="auth-username"
-                  className="mb-1 block text-[11px] text-(--ma-ink-inverse)"
+                  className="mb-1 block text-[11px] text-(--ma-ink)"
                 >
                   Username
                 </label>
@@ -143,10 +143,10 @@ export default function AuthForm({ mode, redirectTo = "/" }: AuthFormProps) {
           ) : (
             <div>
               <div className="mb-1 flex items-baseline gap-1.5 text-[11px]">
-                <label htmlFor="auth-identifier" className="text-(--ma-ink-inverse)">
+                <label htmlFor="auth-identifier" className="text-(--ma-ink)">
                   Email or username
                 </label>
-                <span className="text-[10px] text-(--ma-panel-link)">(forgot?)</span>
+                <span className="text-[10px] text-(--ma-link)">(forgot?)</span>
               </div>
               <input
                 id="auth-identifier"
@@ -165,11 +165,11 @@ export default function AuthForm({ mode, redirectTo = "/" }: AuthFormProps) {
 
           <div>
             <div className="mb-1 flex items-baseline gap-1.5 text-[11px]">
-              <label htmlFor="auth-password" className="text-(--ma-ink-inverse)">
+              <label htmlFor="auth-password" className="text-(--ma-ink)">
                 Password
               </label>
               {mode === "login" ? (
-                <span className="text-[10px] text-(--ma-panel-link)">(forgot?)</span>
+                <span className="text-[10px] text-(--ma-link)">(forgot?)</span>
               ) : null}
             </div>
             <input
@@ -200,14 +200,14 @@ export default function AuthForm({ mode, redirectTo = "/" }: AuthFormProps) {
               <>
                 <Link
                   href={altHref}
-                  className="flex-1 border border-(--ma-panel-link-line) bg-(--ma-panel) px-2 py-1.5 text-center text-[11px] leading-tight text-(--ma-panel-link) no-underline hover:bg-(--ma-panel-hi)"
+                  className="flex-1 border border-(--ma-line) bg-(--ma-surface) px-2 py-1.5 text-center text-[11px] leading-tight text-(--ma-link) no-underline hover:bg-(--ma-surface-alt)"
                 >
                   Create an account
                 </Link>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="cursor-pointer border border-(--ma-panel-link-line) bg-(--ma-panel) px-3 py-1.5 text-[11px] text-(--ma-panel-link) hover:bg-(--ma-panel-hi) disabled:opacity-60"
+                  className="cursor-pointer border border-(--ma-line) bg-(--ma-surface) px-3 py-1.5 text-[11px] text-(--ma-link) hover:bg-(--ma-surface-alt) disabled:opacity-60"
                 >
                   {submitting ? "…" : copy.submit}
                 </button>
@@ -217,13 +217,13 @@ export default function AuthForm({ mode, redirectTo = "/" }: AuthFormProps) {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="flex-1 cursor-pointer border border-(--ma-panel-link-line) bg-(--ma-panel) px-2 py-1.5 text-[11px] text-(--ma-panel-link) hover:bg-(--ma-panel-hi) disabled:opacity-60"
+                  className="flex-1 cursor-pointer border border-(--ma-line) bg-(--ma-surface) px-2 py-1.5 text-[11px] text-(--ma-link) hover:bg-(--ma-surface-alt) disabled:opacity-60"
                 >
                   {submitting ? "…" : copy.submit}
                 </button>
                 <Link
                   href={altHref}
-                  className="border border-(--ma-panel-link-line) bg-(--ma-panel) px-3 py-1.5 text-center text-[11px] text-(--ma-panel-link) no-underline hover:bg-(--ma-panel-hi)"
+                  className="border border-(--ma-line) bg-(--ma-surface) px-3 py-1.5 text-center text-[11px] text-(--ma-link) no-underline hover:bg-(--ma-surface-alt)"
                 >
                   Log in
                 </Link>
@@ -232,9 +232,9 @@ export default function AuthForm({ mode, redirectTo = "/" }: AuthFormProps) {
           </div>
         </form>
 
-        <p className="mt-4 text-[11px] text-(--ma-ink-inverse)/60">
+        <p className="mt-4 text-[11px] text-(--ma-muted)">
           {copy.altPrompt}{" "}
-          <Link href={altHref} className="text-(--ma-panel-link)">
+          <Link href={altHref}>
             {copy.altLabel}
           </Link>
         </p>

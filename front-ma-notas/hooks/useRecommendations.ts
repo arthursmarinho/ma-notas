@@ -12,6 +12,8 @@ const GEOLOCATION_TIMEOUT_MS = 6000;
 
 type Coordinates = { lat: number; lon: number };
 
+type Refinement = { rejectedTitle: string; feedback: string };
+
 function requestCoordinates(): Promise<Coordinates | null> {
   if (typeof navigator === "undefined" || !navigator.geolocation) {
     return Promise.resolve(null);
@@ -45,8 +47,15 @@ export function useRecommendations() {
   const coordinatesRef = useRef<Promise<Coordinates | null> | null>(null);
   const requestIdRef = useRef(0);
 
-  async function selectCategory(next: RecommendationCategory, mood = "") {
+  const moodRef = useRef("");
+
+  async function load(
+    next: RecommendationCategory,
+    mood: string,
+    refinement: Refinement | null,
+  ) {
     const requestId = ++requestIdRef.current;
+    moodRef.current = mood;
     setCategory(next);
     setRecommendations([]);
     setIndex(0);
@@ -62,6 +71,14 @@ export function useRecommendations() {
         hour: new Date().getHours(),
         ...coordinates,
         ...(mood.trim() ? { mood: mood.trim() } : {}),
+        ...(refinement
+          ? {
+              rejectedTitle: refinement.rejectedTitle,
+              ...(refinement.feedback.trim()
+                ? { feedback: refinement.feedback.trim() }
+                : {}),
+            }
+          : {}),
       });
       if (requestId !== requestIdRef.current) return;
 
@@ -79,6 +96,19 @@ export function useRecommendations() {
     }
   }
 
+  function selectCategory(next: RecommendationCategory, mood = "") {
+    return load(next, mood, null);
+  }
+
+  function refine(feedback: string) {
+    const rejected = recommendations[index];
+    if (!category || !rejected) return Promise.resolve();
+    return load(category, moodRef.current, {
+      rejectedTitle: rejected.item.title,
+      feedback,
+    });
+  }
+
   function showNext() {
     if (recommendations.length === 0) return;
     setIndex((current) => (current + 1) % recommendations.length);
@@ -93,6 +123,7 @@ export function useRecommendations() {
     loading,
     error,
     selectCategory,
+    refine,
     showNext,
   };
 }

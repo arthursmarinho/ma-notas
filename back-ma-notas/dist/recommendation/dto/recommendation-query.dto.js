@@ -10,6 +10,9 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 import { Transform, Type } from 'class-transformer';
 import { IsEnum, IsInt, IsNumber, IsOptional, IsString, Max, MaxLength, Min, } from 'class-validator';
 export const MOOD_MAX_LENGTH = 140;
+export const FEEDBACK_MAX_LENGTH = 200;
+export const REJECTED_TITLE_MAX_LENGTH = 200;
+const normalizeText = ({ value }) => typeof value === 'string' ? value.trim().replace(/\s+/g, ' ') : value;
 var RecommendationCategoryDto;
 (function (RecommendationCategoryDto) {
     RecommendationCategoryDto["books"] = "books";
@@ -22,6 +25,8 @@ export class RecommendationQueryDto {
     lat;
     lon;
     mood;
+    rejectedTitle;
+    feedback;
 }
 __decorate([
     IsEnum(RecommendationCategoryDto),
@@ -52,9 +57,23 @@ __decorate([
 ], RecommendationQueryDto.prototype, "lon", void 0);
 __decorate([
     IsOptional(),
-    Transform(({ value }) => typeof value === 'string' ? value.trim().replace(/\s+/g, ' ') : value),
+    Transform(normalizeText),
     IsString(),
     MaxLength(MOOD_MAX_LENGTH),
     __metadata("design:type", String)
 ], RecommendationQueryDto.prototype, "mood", void 0);
+__decorate([
+    IsOptional(),
+    Transform(normalizeText),
+    IsString(),
+    MaxLength(REJECTED_TITLE_MAX_LENGTH),
+    __metadata("design:type", String)
+], RecommendationQueryDto.prototype, "rejectedTitle", void 0);
+__decorate([
+    IsOptional(),
+    Transform(normalizeText),
+    IsString(),
+    MaxLength(FEEDBACK_MAX_LENGTH),
+    __metadata("design:type", String)
+], RecommendationQueryDto.prototype, "feedback", void 0);
 //# sourceMappingURL=recommendation-query.dto.js.map

@@ -10,6 +10,10 @@ export interface RecommendationContext {
     weather: WeatherSnapshot | null;
     mood: string | null;
 }
+export interface RecommendationRefinement {
+    rejectedTitle: string;
+    feedback: string | null;
+}
 export interface AiSuggestion {
     title: string;
     creator: string;

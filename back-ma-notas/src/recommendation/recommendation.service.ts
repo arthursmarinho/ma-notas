@@ -10,6 +10,7 @@ import type {
   Recommendation,
   RecommendationCategory,
   RecommendationContext,
+  RecommendationRefinement,
   RecommendationResponse,
 } from './recommendation.types.js';
 import { WeatherService } from './weather.service.js';
@@ -46,13 +47,21 @@ export class RecommendationService {
       mood: query.mood || null,
     };
 
-    const cacheKey = this.buildCacheKey(category, context);
+    const refinement: RecommendationRefinement | null = query.rejectedTitle
+      ? { rejectedTitle: query.rejectedTitle, feedback: query.feedback || null }
+      : null;
+
+    const cacheKey = this.buildCacheKey(category, context, refinement);
     const cached = await this.redis.getJson<RecommendationResponse>(cacheKey);
     if (cached) {
       return { ...cached, cached: true };
     }
 
-    const suggestions = await this.gemini.suggest(category, context);
+    const suggestions = await this.gemini.suggest(
+      category,
+      context,
+      refinement,
+    );
     const resolved = await Promise.all(
       suggestions.map((suggestion) => this.resolve(category, suggestion)),
     );
@@ -61,7 +70,10 @@ export class RecommendationService {
       category,
       context,
       recommendations: this.dedupe(
-        resolved.filter((item): item is Recommendation => item !== null),
+        resolved.filter(
+          (item): item is Recommendation =>
+            item !== null && !this.isRejected(item, refinement),
+        ),
       ),
       cached: false,
     };
@@ -93,6 +105,18 @@ export class RecommendationService {
     return item ? { reason: suggestion.reason, item } : null;
   }
 
+  private isRejected(
+    recommendation: Recommendation,
+    refinement: RecommendationRefinement | null,
+  ): boolean {
+    if (!refinement) return false;
+    const normalize = (text: string) => text.trim().toLocaleLowerCase('pt-BR');
+    return (
+      normalize(recommendation.item.title) ===
+      normalize(refinement.rejectedTitle)
+    );
+  }
+
   private dedupe(recommendations: Recommendation[]): Recommendation[] {
     const seen = new Set<string>();
     return recommendations.filter(({ item }) => {
@@ -106,15 +130,20 @@ export class RecommendationService {
   private buildCacheKey(
     category: RecommendationCategory,
     context: RecommendationContext,
+    refinement: RecommendationRefinement | null,
   ): string {
     const weatherKey = context.weather
       ? `${Math.round(context.weather.temperatureC / 3) * 3}:${context.weather.condition}`
       : 'unknown';
-    const moodKey = context.mood
-      ? createHash('sha1')
-          .update(context.mood.toLocaleLowerCase('pt-BR'))
-          .digest('hex')
-          .slice(0, 12)
+    const personalization = [
+      context.mood,
+      refinement?.rejectedTitle,
+      refinement?.feedback,
+    ]
+      .map((part) => part?.toLocaleLowerCase('pt-BR') ?? '')
+      .join('|');
+    const moodKey = personalization.replace(/\|/g, '')
+      ? createHash('sha1').update(personalization).digest('hex').slice(0, 12)
       : 'none';
     return `${RECOMMENDATION_CACHE_PREFIX}:${category}:${context.hour}:${encodeURIComponent(weatherKey)}:${moodKey}`;
   }

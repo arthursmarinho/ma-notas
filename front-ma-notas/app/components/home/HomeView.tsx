@@ -9,12 +9,7 @@ import RecommendationWidget from "./RecommendationWidget";
 import SearchBox from "./SearchBox";
 import SearchResults from "./SearchResults";
 
-const STICKERS = [
-  { emoji: "📚", label: "livros", rotate: "-rotate-6" },
-  { emoji: "🎬", label: "filmes", rotate: "rotate-3" },
-  { emoji: "🎧", label: "músicas", rotate: "-rotate-2" },
-  { emoji: "▶️", label: "vídeos", rotate: "rotate-6" },
-];
+
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return <h2 className="text-sm text-(--ma-muted)">{"// "}{children}</h2>;
@@ -28,17 +23,6 @@ export default function HomeView() {
     <div className="mx-auto grid max-w-6xl gap-10 px-6 py-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-14">
       <div className="min-w-0">
         <section className="flex flex-col items-center gap-7 text-center lg:items-start lg:pt-6 lg:text-left">
-          <div className="flex gap-3">
-            {STICKERS.map((sticker) => (
-              <span
-                key={sticker.label}
-                title={sticker.label}
-                className={`flex size-14 items-center justify-center rounded-2xl border border-(--ma-line) bg-(--ma-surface) text-2xl shadow-(--ma-card-shadow) transition-transform hover:rotate-0 sm:size-16 sm:text-3xl ${sticker.rotate}`}
-              >
-                {sticker.emoji}
-              </span>
-            ))}
-          </div>
 
           <div>
             <p className="text-sm text-(--ma-muted)">

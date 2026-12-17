@@ -42,17 +42,20 @@ let RecommendationService = class RecommendationService {
             weather,
             mood: query.mood || null,
         };
-        const cacheKey = this.buildCacheKey(category, context);
+        const refinement = query.rejectedTitle
+            ? { rejectedTitle: query.rejectedTitle, feedback: query.feedback || null }
+            : null;
+        const cacheKey = this.buildCacheKey(category, context, refinement);
         const cached = await this.redis.getJson(cacheKey);
         if (cached) {
             return { ...cached, cached: true };
         }
-        const suggestions = await this.gemini.suggest(category, context);
+        const suggestions = await this.gemini.suggest(category, context, refinement);
         const resolved = await Promise.all(suggestions.map((suggestion) => this.resolve(category, suggestion)));
         const response = {
             category,
             context,
-            recommendations: this.dedupe(resolved.filter((item) => item !== null)),
+            recommendations: this.dedupe(resolved.filter((item) => item !== null && !this.isRejected(item, refinement))),
             cached: false,
         };
         if (response.recommendations.length > 0) {
@@ -70,6 +73,13 @@ let RecommendationService = class RecommendationService {
             .find((candidate) => candidate !== undefined);
         return item ? { reason: suggestion.reason, item } : null;
     }
+    isRejected(recommendation, refinement) {
+        if (!refinement)
+            return false;
+        const normalize = (text) => text.trim().toLocaleLowerCase('pt-BR');
+        return (normalize(recommendation.item.title) ===
+            normalize(refinement.rejectedTitle));
+    }
     dedupe(recommendations) {
         const seen = new Set();
         return recommendations.filter(({ item }) => {
@@ -80,15 +90,19 @@ let RecommendationService = class RecommendationService {
             return true;
         });
     }
-    buildCacheKey(category, context) {
+    buildCacheKey(category, context, refinement) {
         const weatherKey = context.weather
             ? `${Math.round(context.weather.temperatureC / 3) * 3}:${context.weather.condition}`
             : 'unknown';
-        const moodKey = context.mood
-            ? createHash('sha1')
-                .update(context.mood.toLocaleLowerCase('pt-BR'))
-                .digest('hex')
-                .slice(0, 12)
+        const personalization = [
+            context.mood,
+            refinement?.rejectedTitle,
+            refinement?.feedback,
+        ]
+            .map((part) => part?.toLocaleLowerCase('pt-BR') ?? '')
+            .join('|');
+        const moodKey = personalization.replace(/\|/g, '')
+            ? createHash('sha1').update(personalization).digest('hex').slice(0, 12)
             : 'none';
         return `${RECOMMENDATION_CACHE_PREFIX}:${category}:${context.hour}:${encodeURIComponent(weatherKey)}:${moodKey}`;
     }

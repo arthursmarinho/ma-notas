@@ -14,6 +14,11 @@ export interface RecommendationContext {
   mood: string | null;
 }
 
+export interface RecommendationRefinement {
+  rejectedTitle: string;
+  feedback: string | null;
+}
+
 export interface AiSuggestion {
   title: string;
   creator: string;

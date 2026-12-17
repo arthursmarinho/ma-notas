@@ -6,10 +6,10 @@ import { useState, type FormEvent } from "react";
 import { resolveAuthError, useAuth } from "@/app/providers/AuthProvider";
 
 const STYLE = {
-  box: "rounded-2xl bg-(--ma-panel) p-5 text-(--ma-panel-ink)",
-  input: "h-10 w-full rounded-lg border border-(--ma-panel-line) bg-(--ma-panel-hi) px-3 text-sm text-(--ma-panel-ink) outline-none focus:border-(--ma-panel-link)",
-  submit: "w-full cursor-pointer rounded-lg bg-(--ma-panel-link) px-4 py-2.5 text-sm font-semibold text-(--ma-panel) disabled:opacity-60",
-  label: "text-xs text-(--ma-panel-muted)",
+  box: "rounded-3xl border border-(--ma-line) bg-(--ma-surface) p-5 text-(--ma-ink) shadow-(--ma-card-shadow)",
+  input: "h-10 w-full rounded-lg border border-(--ma-line) bg-(--ma-surface-alt) px-3 text-sm text-(--ma-ink) outline-none focus:border-(--ma-accent)",
+  submit: "w-full cursor-pointer rounded-lg bg-(--ma-accent) px-4 py-2.5 text-sm font-semibold text-(--ma-ink-inverse) hover:bg-(--ma-accent-strong) disabled:opacity-60",
+  label: "text-xs text-(--ma-muted)",
 };
 
 export default function QuickLogin() {
@@ -72,7 +72,7 @@ export default function QuickLogin() {
       </button>
       <p className="text-center text-xs opacity-80">
         Novo por aqui?{" "}
-        <Link href="/register" className="text-(--ma-panel-link) hover:text-(--ma-panel-link-hi)">
+        <Link href="/register">
           Criar conta
         </Link>
       </p>

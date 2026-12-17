@@ -12,6 +12,7 @@ export declare class RecommendationService {
     constructor(redis: RedisService, weather: WeatherService, gemini: GeminiService, search: SearchService);
     recommend(query: RecommendationQueryDto): Promise<RecommendationResponse>;
     private resolve;
+    private isRejected;
     private dedupe;
     private buildCacheKey;
 }

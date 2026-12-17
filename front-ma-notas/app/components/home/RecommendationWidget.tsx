@@ -86,6 +86,116 @@ function toggleMood(mood: string, label: string): string {
   return next.join(", ").slice(0, MOOD_MAX_LENGTH);
 }
 
+const FEEDBACK_MAX_LENGTH = 200;
+
+const FEEDBACK_SHORTCUTS = [
+  "já conheço",
+  "muito pesado",
+  "muito leve",
+  "não é meu estilo",
+  "quero algo mais novo",
+];
+
+function SuggestionFeedback({
+  onRefine,
+}: {
+  onRefine: (feedback: string) => void;
+}) {
+  const [answer, setAnswer] = useState<"yes" | "no" | null>(null);
+  const [feedback, setFeedback] = useState("");
+
+  if (answer === "yes") {
+    return (
+      <p className="mt-3 rounded-xl bg-(--ma-accent-soft) px-3 py-2 text-xs text-(--ma-accent)">
+        Que bom! Aproveite 🎉
+      </p>
+    );
+  }
+
+  return (
+    <div className="mt-3 rounded-xl border border-(--ma-line) p-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-xs font-semibold text-(--ma-ink)">
+          Essa sugestão fez sentido?
+        </p>
+        <div className="flex gap-1.5" role="group" aria-label="Avaliar sugestão">
+          {(
+            [
+              { value: "yes", label: "👍 Sim" },
+              { value: "no", label: "👎 Não" },
+            ] as const
+          ).map((option) => (
+            <button
+              key={option.value}
+              type="button"
+              aria-pressed={answer === option.value}
+              onClick={() => setAnswer(option.value)}
+              className={`cursor-pointer rounded-full border px-3 py-1 text-xs ${
+                answer === option.value
+                  ? "border-(--ma-accent) bg-(--ma-accent-soft) text-(--ma-accent)"
+                  : "border-(--ma-line) text-(--ma-muted) hover:text-(--ma-ink)"
+              }`}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {answer === "no" ? (
+        <form
+          className="mt-3"
+          onSubmit={(event) => {
+            event.preventDefault();
+            onRefine(feedback);
+          }}
+        >
+          <label
+            htmlFor="recommendation-feedback"
+            className="mb-1.5 block text-xs text-(--ma-muted)"
+          >
+            O que podemos melhorar? (opcional)
+          </label>
+          <textarea
+            id="recommendation-feedback"
+            rows={2}
+            maxLength={FEEDBACK_MAX_LENGTH}
+            value={feedback}
+            onChange={(event) => setFeedback(event.target.value)}
+            placeholder="ex.: já vi esse, queria algo mais leve e curto"
+            className="w-full resize-none rounded-xl border border-(--ma-line) bg-(--ma-surface-alt) px-3 py-2 text-sm text-(--ma-ink) outline-none placeholder:text-(--ma-muted) focus:border-(--ma-accent)"
+          />
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {FEEDBACK_SHORTCUTS.map((shortcut) => (
+              <button
+                key={shortcut}
+                type="button"
+                onClick={() =>
+                  setFeedback((current) =>
+                    (current.trim() ? `${current.trim()}, ${shortcut}` : shortcut).slice(
+                      0,
+                      FEEDBACK_MAX_LENGTH,
+                    ),
+                  )
+                }
+                className="cursor-pointer rounded-full border border-(--ma-line) px-2.5 py-1 text-xs text-(--ma-muted) hover:text-(--ma-ink)"
+              >
+                {shortcut}
+              </button>
+            ))}
+          </div>
+          <button
+            type="submit"
+            className={`mt-3 w-full px-3 py-2 text-xs ${PRIMARY_BUTTON}`}
+          >
+            Sugerir outra coisa
+          </button>
+        </form>
+      ) : null}
+    </div>
+  );
+}
+
 function formatContext(context: RecommendationContext): string {
   const weather = context.weather
     ? ` · ${context.weather.temperatureC}°C, ${context.weather.condition}`
@@ -294,7 +404,13 @@ function RecommendationDialog({
               ) : error ? (
                 <p className="text-sm text-(--ma-danger)">{error}</p>
               ) : current ? (
-                <RecommendationCard recommendation={current} />
+                <>
+                  <RecommendationCard recommendation={current} />
+                  <SuggestionFeedback
+                    key={`${current.item.type}:${current.item.externalId}`}
+                    onRefine={(feedback) => void recommendations.refine(feedback)}
+                  />
+                </>
               ) : null}
             </div>
 
@@ -310,7 +426,7 @@ function RecommendationDialog({
                     onClick={recommendations.showNext}
                     className={`px-3 py-1.5 text-[11px] ${PRIMARY_BUTTON}`}
                   >
-                    Outra sugestão
+                    Próxima →
                   </button>
                 ) : null}
               </div>

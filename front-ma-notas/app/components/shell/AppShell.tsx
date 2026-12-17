@@ -44,13 +44,6 @@ export default function AppShell({ children }: { children: ReactNode }) {
       </header>
 
       <main className="flex-1 pt-6">{children}</main>
-
-      <footer className="mx-auto w-full max-w-6xl px-6 py-10 text-xs text-(--ma-muted)">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-(--ma-line) pt-6">
-          <span>© MA-Reviews</span>
-          <span>Feito com Next.js, NestJS e muito café ☕</span>
-        </div>
-      </footer>
     </div>
   );
 }

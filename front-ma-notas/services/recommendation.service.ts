@@ -10,6 +10,8 @@ export interface RecommendationParams {
   lat?: number;
   lon?: number;
   mood?: string;
+  rejectedTitle?: string;
+  feedback?: string;
 }
 
 export async function getRecommendations(
