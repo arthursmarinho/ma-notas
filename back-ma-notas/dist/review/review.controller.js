@@ -28,6 +28,9 @@ let ReviewController = class ReviewController {
     list(query) {
         return this.reviewService.listReviews(query);
     }
+    listLastReviewed() {
+        return this.reviewService.listLastReviewed();
+    }
     update(user, id, updateReviewDto) {
         return this.reviewService.updateReview(user.sub, id, updateReviewDto);
     }
@@ -51,6 +54,13 @@ __decorate([
     __metadata("design:paramtypes", [ListReviewsQueryDto]),
     __metadata("design:returntype", void 0)
 ], ReviewController.prototype, "list", null);
+__decorate([
+    Public(),
+    Get('last-rewiewed'),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", void 0)
+], ReviewController.prototype, "listLastReviewed", null);
 __decorate([
     Put(':id'),
     __param(0, CurrentUser()),

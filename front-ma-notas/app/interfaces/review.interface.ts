@@ -25,6 +25,7 @@ export interface Review {
   updatedAt: string;
   user: ReviewUser;
   mediaItem: ReviewMediaItem;
+  type: MediaType;
 }
 
 export interface CreateReviewPayload {

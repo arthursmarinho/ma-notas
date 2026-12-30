@@ -37,6 +37,12 @@ export class ReviewController {
     return this.reviewService.listReviews(query);
   }
 
+  @Public()
+  @Get('last-rewiewed')
+  listLastReviewed() {
+    return this.reviewService.listLastReviewed();
+  }
+
   @Put(':id')
   update(
     @CurrentUser() user: JwtPayload,

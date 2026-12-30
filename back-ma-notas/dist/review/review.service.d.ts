@@ -7,6 +7,16 @@ export declare class ReviewService {
     private readonly prisma;
     constructor(prisma: PrismaService);
     createReview(userId: number, dto: CreateReviewDto): Promise<ReviewResponse>;
+    listLastReviewed(): Promise<{
+        id: number;
+        createdAt: Date;
+        updatedAt: Date;
+        score: number;
+        body: string;
+        movieTitle: string;
+        userId: number;
+        mediaItemId: number;
+    }[]>;
     listReviews(query: ListReviewsQueryDto): Promise<ReviewResponse[]>;
     listForUser(userId: number): Promise<ReviewResponse[]>;
     updateReview(userId: number, reviewId: number, dto: UpdateReviewDto): Promise<ReviewResponse>;

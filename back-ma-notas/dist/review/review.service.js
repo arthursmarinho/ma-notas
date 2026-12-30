@@ -78,6 +78,13 @@ let ReviewService = class ReviewService {
             throw error;
         }
     }
+    async listLastReviewed() {
+        const obj = await this.prisma.review.findMany({
+            take: 5,
+            orderBy: { createdAt: 'desc' },
+        });
+        return obj;
+    }
     async listReviews(query) {
         const hasType = query.type !== undefined;
         const hasExternalId = query.externalId !== undefined;

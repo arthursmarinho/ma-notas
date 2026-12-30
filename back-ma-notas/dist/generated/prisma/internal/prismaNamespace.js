@@ -67,6 +67,7 @@ export const ShelfEntryScalarFieldEnum = {
 };
 export const ReviewScalarFieldEnum = {
     id: 'id',
+    movieTitle: 'movieTitle',
     score: 'score',
     body: 'body',
     createdAt: 'createdAt',

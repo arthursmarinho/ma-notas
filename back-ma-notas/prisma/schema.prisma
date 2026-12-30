@@ -71,6 +71,7 @@ model ShelfEntry {
 
 model Review {
   id          Int       @id @default(autoincrement())
+  movieTitle  String    @default("")
   score       Int
   body        String
   createdAt   DateTime  @default(now())

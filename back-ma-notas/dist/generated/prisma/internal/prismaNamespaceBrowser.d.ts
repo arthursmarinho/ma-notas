@@ -59,6 +59,7 @@ export declare const ShelfEntryScalarFieldEnum: {
 export type ShelfEntryScalarFieldEnum = (typeof ShelfEntryScalarFieldEnum)[keyof typeof ShelfEntryScalarFieldEnum];
 export declare const ReviewScalarFieldEnum: {
     readonly id: "id";
+    readonly movieTitle: "movieTitle";
     readonly score: "score";
     readonly body: "body";
     readonly createdAt: "createdAt";

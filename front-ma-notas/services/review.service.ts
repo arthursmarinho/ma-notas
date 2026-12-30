@@ -16,6 +16,11 @@ export async function listReviewsForMedia(
   return response.data;
 }
 
+export async function listLastReviewed() {
+  const response = await api.get<Review[]>("/review/last-rewiewed");
+  return response.data;
+}
+
 export async function createReview(
   payload: CreateReviewPayload,
 ): Promise<Review> {
